@@ -369,6 +369,8 @@ jobs:
             if [ "$i" -lt 3 ]; then sleep $((i * 10)); fi
           done
           if [ "$ok" != "1" ]; then
+            # причина отказа — только строки самого git/GitHub (тем в них нет): 18.12 сбой остался без объяснения
+            grep -E '^(remote:|error:|fatal:| ! )' out/logs/git.log | tail -n 6 | sed 's/^/::warning title=git::/' || true
             echo "::error title=Данные не сохранены::изменения остались только в копии на раннере (смотри артефакт state-backup)"
             exit 1
           fi

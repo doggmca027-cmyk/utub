@@ -164,6 +164,13 @@ jobs:
         if: ${{ !cancelled() && steps.pydeps.outcome == 'success' }}
         run: python scripts/quiet.py smoke_upload -- python scripts/smoke.py publish
 
+      # Тесты шифрования на Linux. Без файла ключа проекта: тесты делают временные репозитории со своими ключами.
+      # Вывод — только итог и имена упавших тестов (тем и текстов проекта там нет).
+      - name: Тесты шифрования
+        id: crypt
+        if: ${{ !cancelled() && steps.unlock.outcome == 'success' && steps.pydeps.outcome == 'success' }}
+        run: env -u REPO_CRYPT_KEY_FILE python scripts/test_crypt.py --quiet
+
       # Последним: делает пробный локальный коммит на раннере.
       - name: Фильтр шифрования - add, commit, pull --rebase, push --dry-run
         id: gitstep
@@ -175,6 +182,6 @@ jobs:
         run: |
           {
             echo "### smoke"
-            echo "channels=${{ steps.channels.outcome }} voice=${{ steps.voice.outcome }} render=${{ steps.render.outcome }} upload=${{ steps.upload.outcome }} git=${{ steps.gitstep.outcome }}"
+            echo "channels=${{ steps.channels.outcome }} voice=${{ steps.voice.outcome }} render=${{ steps.render.outcome }} upload=${{ steps.upload.outcome }} crypt=${{ steps.crypt.outcome }} git=${{ steps.gitstep.outcome }}"
             grep -h -E '^(OK |ОШИБКА|каналов)' out/logs/smoke_*.log 2>/dev/null | sed 's/^/- /' || true
           } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,27 @@
+# Создано scripts/repo_crypt.py gen-attributes — не править руками (маски — PATTERNS в этом скрипте).
+# Файлы по этим маскам лежат в git зашифрованными; ключ — секрет REPO_CRYPT_KEY.
+config/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+channels/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+ideas/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+research/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+data/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+logs/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+published/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+reports/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+specs/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+docs/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+audio/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+review/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+ready/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+scripts/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+video/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+assets/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+.claude/** filter=repocrypt diff=repocrypt merge=repocrypt -text
+requirements.txt filter=repocrypt diff=repocrypt merge=repocrypt -text
+CLAUDE.md filter=repocrypt diff=repocrypt merge=repocrypt -text
+PLAN.md filter=repocrypt diff=repocrypt merge=repocrypt -text
+scripts/repo_crypt.py -filter -diff -merge
+**/.gitattributes -filter -diff
+**/.gitkeep -filter -diff
+*.mp4 -filter -diff
+*.wav -filter -diff

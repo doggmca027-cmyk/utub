@@ -1,0 +1,164 @@
+name: comments
+
+# ИИ-автоответчик на комментарии YouTube для всех каналов с comments.enabled в channels/<код>/channel.json (подробно — docs/COMMENTS_SETUP.md).
+# Видео-конвейер (daily/weekly) не затрагивается: своя очередь (concurrency: comments), свои секреты, свой счётчик квоты (data/comments_state.json).
+# Расписание: 09:00 и 21:00 UTC. По расписанию боевой режим включается ТОЛЬКО переменной репозитория COMMENTS_MODE=live; пока она не задана,
+# расписание работает как dry-run (ничего не публикуется). Вручную: Actions → comments → Run workflow → dry_run (по умолчанию включён).
+#
+# РЕПОЗИТОРИЙ МОЖЕТ БЫТЬ ПУБЛИЧНЫМ: расшифровка — как в daily (секрет REPO_CRYPT_KEY → файл ключа вне репозитория); в лог и Summary
+# идут только коды каналов и счётчики (без текстов комментариев и ответов, без токенов); секреты — только из GitHub Secrets.
+on:
+  schedule:
+    - cron: "0 9 * * *"
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "dry_run — сгенерировать ответы и показать только количество, НИЧЕГО не публиковать (для первой проверки). Снять галочку — боевой прогон"
+        type: boolean
+        default: true
+
+# Отдельная очередь: с daily/weekly/smoke не пересекается. Второй прогон комментариев ждёт первого (не отменяет).
+concurrency:
+  group: comments
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  comments:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Получить репозиторий
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 50
+
+      # --- расшифровка: как в daily. Нет ключа — понятная ошибка, дальше ничего не идёт ---
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан (Settings → Secrets and variables → Actions). Прогон остановлен."
+            exit 1
+          fi
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Режим (dry-run или боевой)
+        id: mode
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_DRY: ${{ inputs.dry_run }}
+          VAR_MODE: ${{ vars.COMMENTS_MODE }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            dry="$INPUT_DRY"
+          elif [ "$VAR_MODE" = "live" ]; then
+            dry=false
+          else
+            dry=true
+          fi
+          echo "dry=$dry" >> "$GITHUB_OUTPUT"
+          echo "режим: dry_run=$dry"
+
+      - name: Python 3.11
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Python-пакеты (только requests)
+        run: python -m pip install --quiet requests==2.34.2
+
+      # Ключ появляется на диске только здесь — ПОСЛЕ установки чужих пакетов (их установочные скрипты файла не застанут).
+      - name: Ключ шифрования файлом для следующих шагов (вне репозитория, права 600)
+        id: cryptkey
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
+
+      # Весь вывод скрипта — коды каналов и счётчики. Сбой одного канала другие не останавливает (код выхода 1 — была ошибка).
+      - name: Автоответчик на комментарии
+        id: replier
+        timeout-minutes: 15
+        env:
+          DRY: ${{ steps.mode.outputs.dry }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          YT_REFRESH_TOKEN_3: ${{ secrets.YT_REFRESH_TOKEN_3 }}
+          YT_REFRESH_TOKEN_4: ${{ secrets.YT_REFRESH_TOKEN_4 }}
+          YT_REFRESH_TOKEN_5: ${{ secrets.YT_REFRESH_TOKEN_5 }}
+          YT_REFRESH_TOKEN_6: ${{ secrets.YT_REFRESH_TOKEN_6 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          args=(--summary-file "$GITHUB_STEP_SUMMARY")
+          if [ "$DRY" = "true" ]; then args+=(--dry-run); fi
+          python scripts/comment_replier/run.py "${args[@]}"
+
+      # Счётчик квоты и память «уже отвечено» — в зашифрованный data/comments_state.json (в git всё шифруется фильтром).
+      - name: Сохранить состояние (data/comments_state.json)
+        if: always() && steps.unlock.outcome == 'success'
+        run: |
+          if [ ! -f data/comments_state.json ]; then
+            echo "Состояния нет — сохранять нечего."
+            exit 0
+          fi
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add -A -- data/comments_state.json
+          if [ -d data/requests ]; then git add -A -- data/requests; fi   # просьбы зрителей (шаг 3.2): только очищенные темы и хэши авторов, в git шифруется
+          if git diff --cached --quiet; then
+            echo "Состояние не менялось."
+            exit 0
+          fi
+          git commit -q -m "Облако: автоответчик комментариев, состояние квоты"
+          # В main пишут и другие прогоны (daily) и компьютер владельца: перед отправкой подтягиваем чужие коммиты, до 3 попыток.
+          mkdir -p out/logs
+          ok=0
+          for i in 1 2 3; do
+            if git pull -q --rebase --autostash origin main >> out/logs/git.log 2>&1; then
+              if git push -q origin HEAD:main >> out/logs/git.log 2>&1; then
+                ok=1
+                break
+              fi
+            elif [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              git rebase --abort
+              echo "::error title=Конфликт данных::конфликт при сохранении состояния комментариев, нужен человек"
+              exit 1
+            fi
+            echo "Сохранить не удалось (попытка $i из 3)."
+            if [ "$i" -lt 3 ]; then sleep $((i * 10)); fi
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error title=Состояние не сохранено::изменения остались только на раннере"
+            exit 1
+          fi
+          echo "Состояние сохранено."
+
+      - name: "Статус: расшифровка не удалась"
+        if: always() && steps.unlock.outcome != 'success'
+        run: |
+          echo "Статус: ошибка — репозиторий не расшифрован (нет или неверен ключ REPO_CRYPT_KEY), ничего не опубликовано" >> "$GITHUB_STEP_SUMMARY"

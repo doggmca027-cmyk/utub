@@ -1,0 +1,180 @@
+name: smoke
+
+# Сквозная проверка облака БЕЗ публикации и БЕЗ изменений в main. Запускается только вручную (после любой правки workflows/, scripts/,
+# config/, video/ — правило в CLAUDE.md). Проверяет цепочку целиком, каждый шаг независимо (видно ВСЕ поломки за один прогон):
+#   расшифровка → схема всех channels/*/channel.json (+ ideas/<код>_ideas.csv) → озвучка пробной фразы каждого канала + WER →
+#   рендер фикстуры + контролёр → данные Upload-Post без сети → git add/commit с фильтром шифрования + pull --rebase + push --dry-run.
+# Ключ сервиса отправки сюда не передаётся вообще: отправить ролик физически нечем. push — только с --dry-run.
+# Новый канал отдельной правки не требует: все шаги идут по channels/*/channel.json (scripts/smoke.py).
+on:
+  workflow_dispatch:
+
+# Та же очередь, что у daily и weekly: одновременно с ними не идёт (ждёт, не отменяет).
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+
+# contents: write — как у daily: пробный коммит и «git push --dry-run» ходят в репозиторий с правом записи (в main ничего не уходит).
+permissions:
+  contents: write
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25   # цель — до 5 минут при тёплых кэшах; первый прогон без кэшей дольше
+    steps:
+      - name: Получить репозиторий
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан (Settings → Secrets and variables → Actions)."
+            exit 1
+          fi
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Схема всех каналов
+        id: channels
+        run: python3 scripts/quiet.py smoke_channels -- python3 scripts/smoke.py channels
+
+      - name: Системные пакеты (ffmpeg, espeak-ng, шрифт, библиотеки браузера Remotion)
+        id: apt
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-noto-color-emoji \
+            libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev \
+            libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          ffmpeg -version > /dev/null
+
+      - name: Python 3.12
+        id: py
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Python-пакеты
+        id: pydeps
+        run: |
+          python -m pip install torch==2.6.0 --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+
+      - name: Node 24
+        id: node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+
+      - name: Node-пакеты
+        id: npmdeps
+        working-directory: video
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      # Ключ появляется на диске только здесь — ПОСЛЕ установки чужих пакетов (их установочные скрипты файла не застанут).
+      - name: Ключ шифрования файлом для следующих шагов (вне репозитория, права 600)
+        id: cryptkey
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
+
+      # Кэши — те же ключи, что у daily: браузер Remotion и модели не скачиваются заново.
+      - name: Кэш браузера Remotion
+        id: browsercache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: video/node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('video/package-lock.json') }}
+
+      - name: Браузер Remotion
+        id: browser
+        working-directory: video
+        run: npx remotion browser ensure
+
+      - name: Сохранить кэш браузера
+        if: steps.browser.outcome == 'success' && steps.browsercache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: video/node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('video/package-lock.json') }}
+
+      - name: Ключ кэша моделей
+        id: modelkey
+        run: echo "key=models-$(python scripts/fetch_models.py --key | tail -n 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Кэш моделей
+        id: modelcache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models
+          key: ${{ steps.modelkey.outputs.key }}
+          restore-keys: models-
+
+      - name: Модели (whisper и запасные голоса Kokoro)
+        id: models
+        run: python scripts/quiet.py models -- python scripts/fetch_models.py
+
+      - name: Сохранить кэш моделей
+        if: steps.models.outcome == 'success' && steps.modelcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models
+          key: ${{ steps.modelkey.outputs.key }}
+
+      # --- проверки: каждая идёт, даже если предыдущая упала (кроме случая, когда не поставилось окружение) ---
+      - name: Озвучка пробной фразы каждого канала + WER
+        id: voice
+        if: ${{ !cancelled() && steps.models.outcome == 'success' }}
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: python scripts/quiet.py smoke_voice -- python scripts/smoke.py voice
+
+      - name: Рендер фикстуры + контролёр качества
+        id: render
+        if: ${{ !cancelled() && steps.browser.outcome == 'success' && steps.pydeps.outcome == 'success' }}
+        run: |
+          export REMOTION_CONCURRENCY="$(nproc)"
+          python scripts/quiet.py smoke_render -- python scripts/smoke.py render
+
+      - name: Данные Upload-Post без сети (загрузка не выполняется)
+        id: upload
+        if: ${{ !cancelled() && steps.pydeps.outcome == 'success' }}
+        run: python scripts/quiet.py smoke_upload -- python scripts/smoke.py publish
+
+      # Последним: делает пробный локальный коммит на раннере.
+      - name: Фильтр шифрования - add, commit, pull --rebase, push --dry-run
+        id: gitstep
+        if: ${{ !cancelled() && steps.unlock.outcome == 'success' && steps.pydeps.outcome == 'success' }}
+        run: python scripts/quiet.py smoke_git -- python scripts/smoke.py git
+
+      - name: Итог в Summary (только короткие строки статуса, без тем и текстов)
+        if: always()
+        run: |
+          {
+            echo "### smoke"
+            echo "channels=${{ steps.channels.outcome }} voice=${{ steps.voice.outcome }} render=${{ steps.render.outcome }} upload=${{ steps.upload.outcome }} git=${{ steps.gitstep.outcome }}"
+            grep -h -E '^(OK |ОШИБКА|каналов)' out/logs/smoke_*.log 2>/dev/null | sed 's/^/- /' || true
+          } >> "$GITHUB_STEP_SUMMARY"

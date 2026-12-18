@@ -1,0 +1,56 @@
+name: pulse
+
+# Пульс: раз в месяц служебный коммит. В публичном репозитории GitHub отключает расписания, если 60 дней не было активности;
+# этот коммит (не чаще чем раз в 30 дней — проверяет сам скрипт) не даёт daily и weekly «уснуть». Ничего не расшифровывает,
+# секретов не использует, в файлах данных ничего не меняет: пишет только дату в .github/pulse.txt.
+on:
+  schedule:
+    - cron: "17 4 1 * *"
+    - cron: "17 4 15 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Общая очередь с daily и weekly: два прогона одновременно в main не пишут.
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  pulse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Получить репозиторий
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Служебный коммит (если последний пульс старше 30 дней)
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          last="$(cat .github/pulse.txt 2>/dev/null || echo 1970-01-01)"
+          age=$(( ( $(date +%s) - $(date -d "$last" +%s 2>/dev/null || echo 0) ) / 86400 ))
+          if [ "$age" -lt 30 ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            echo "Пульс был $age дн. назад — коммит не нужен."
+            exit 0
+          fi
+          date -u +%Y-%m-%d > .github/pulse.txt
+          git add .github/pulse.txt
+          git commit -q -m "Служебный коммит: пульс"
+          for i in 1 2 3; do
+            if git pull -q --rebase origin main && git push -q origin HEAD:main; then
+              echo "Пульс записан."
+              exit 0
+            fi
+            sleep $((i * 10))
+          done
+          echo "::error title=Пульс::не удалось отправить служебный коммит"
+          exit 1

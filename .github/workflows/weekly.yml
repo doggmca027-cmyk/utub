@@ -1,0 +1,302 @@
+name: weekly
+
+# Недельные сценарии: claude партиями по 4 пишет 14 сценариев (18, если в очереди меньше 4) в data/queue/<канал>/ (scripts/weekly.py).
+# Партия — до 8 минут и 15 ходов, все партии канала вместе до $3; веба нет, писать claude может только в очередь.
+# Ежедневный daily.yml берёт их из очереди, claude не вызывает и этот workflow не запускает.
+# Расписание (UTC): вторник 13:30 — основной запуск (через 30 минут после сброса недельного лимита Claude) и лёгкая проверка
+# каждый час в :30 (с 15.12.2026 — раньше 02:30 и 14:30: после лимита Claude прогон не ждал полсуток). Решает всегда scripts/weekly.py gate (job «check», без claude и без установки чего-либо), по каждому каналу
+# отдельно: его день (weekly_day в channels/<канал>/channel.json) после 13:30, прошлый прогон не удался или в его очереди меньше 6;
+# не раньше его retry_after из data/cloud_state.json и не больше одной удачной генерации канала в сутки.
+# Канал в другой день сюда крон-строки не просит: его подхватит проверка в 14:30.
+#
+# РЕПОЗИТОРИЙ МОЖЕТ БЫТЬ ПУБЛИЧНЫМ: важные файлы лежат в git зашифрованными (первый шаг каждой задачи — расшифровка ключом из
+# секрета REPO_CRYPT_KEY; нет ключа — понятная ошибка, ничего не делается); тексты заданий для claude лежат в config/prompts/ (шифруется);
+# в публичный лог и Summary идёт только короткий статус, полный отчёт — в зашифрованный reports/ и в Telegram.
+# Запуск только по расписанию и вручную (никаких pull_request), права минимальные, секреты не печатаются.
+on:
+  schedule:
+    - cron: "30 13 * * 2"
+    - cron: "30 * * * *"   # каждый час: лёгкая проверка ворот (job check, ~10 с); после сброса лимита Claude прогон стартует сам в ближайшие 30–60 минут
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Код канала (папка в channels/), например it. Пусто — все включённые каналы"
+        type: string
+        default: ""
+      probe_hook:
+        description: "Проверить защитный хук в живом claude -p (лишний вызов claude, около 5 центов). Обычно не нужно"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+env:
+  CLAUDE_CODE_VERSION: "2.1.337"   # версия, на которой проверены вызовы claude; обновить — поменять здесь
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # Меньше минуты-двух: только копия репозитория, расшифровка и стандартный python раннера. В общую очередь с daily не встаёт,
+  # чтобы частые проверки не вытеснили ожидающий прогон daily.
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.gate.outputs.run }}
+      channels: ${{ steps.gate.outputs.channels }}
+    steps:
+      - name: Получить репозиторий
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан (Settings → Secrets and variables → Actions). Генерация остановлена."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Ворота (нужен ли прогон)
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          CHANNEL: ${{ inputs.channel }}
+        run: python3 scripts/quiet.py gate -- python3 scripts/weekly.py gate --event "$EVENT" --channel "$CHANNEL"
+
+  weekly:
+    needs: check
+    if: needs.check.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170   # до 3 каналов по ~45 минут
+    # Общая очередь с daily: два прогона одновременно в main не пишут.
+    concurrency:
+      group: daily-publish
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - name: Отметить начало
+        run: echo "JOB_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+
+      - name: Получить репозиторий
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main   # свежий main, даже если прогон ждал в очереди
+          fetch-depth: 50
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан (Settings → Secrets and variables → Actions). Генерация остановлена."
+            exit 1
+          fi
+          if [ -z "$ARTIFACT_PASSWORD" ]; then
+            echo "::error title=Нет пароля архивов::секрет ARTIFACT_PASSWORD не задан. Генерация остановлена."
+            exit 1
+          fi
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY -u ARTIFACT_PASSWORD "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
+          echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      # Ещё раз на свежем main: пока ждали очереди, всё могло измениться. Пакеты проекта для сценариев не нужны.
+      - name: Ворота на свежих данных
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          CHANNEL: ${{ inputs.channel }}
+        run: python3 scripts/quiet.py gate -- python3 scripts/weekly.py gate --event "$EVENT" --channel "$CHANNEL"
+
+      - name: Node 24
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Claude Code CLI
+        id: claudecli
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          claude --version
+
+      # Без доверия к папке claude -p не применяет разрешения проекта (.claude/settings.json) и пишет предупреждение.
+      - name: Доверие Claude Code к папке проекта
+        id: trust
+        if: steps.gate.outputs.run == 'true'
+        run: python3 scripts/quiet.py trust -- python3 scripts/cloud.py trust
+
+      # .claude/settings.json запускает хук командой «powershell.exe -NoProfile -ExecutionPolicy Bypass -File …/guard.ps1».
+      # На Linux такой программы нет: ставим тонкую обёртку powershell.exe -> pwsh. Сам хук и settings.json не меняются.
+      # Самопроверка запускает хук напрямую, claude не вызывает.
+      - name: "Хук под pwsh (обёртка powershell.exe → pwsh) и самопроверка"
+        id: hookself
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          pwsh --version
+          sudo tee /usr/local/bin/powershell.exe > /dev/null <<'WRAP'
+          #!/usr/bin/env bash
+          args=()
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              -ExecutionPolicy|-ep|-ex) shift; [ $# -gt 0 ] && shift ;;
+              *) args+=("$1"); shift ;;
+            esac
+          done
+          exec pwsh "${args[@]}"
+          WRAP
+          sudo chmod +x /usr/local/bin/powershell.exe
+          python3 scripts/quiet.py hook-selftest -- python3 scripts/cloud.py hook-selftest
+
+      # Только по галке при ручном запуске, никогда по расписанию: это отдельный вызов claude.
+      - name: Живая проверка хука (claude -p пробует запретную команду)
+        id: probe
+        if: steps.gate.outputs.run == 'true' && github.event_name == 'workflow_dispatch' && inputs.probe_hook
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python3 scripts/quiet.py probe-hook -- python3 scripts/cloud.py probe-hook
+
+      # Весь вывод (темы, названия, тексты сценариев) уходит в out/logs/weekly.log -> зашифрованный reports/; в лог Actions — одна строка.
+      - name: "Недельные сценарии (claude партиями по 4, каналы по очереди)"
+        id: weekly
+        if: steps.gate.outputs.run == 'true'
+        timeout-minutes: 150   # до 5 партий по 8 минут на канал и запас
+        env:
+          CHANNELS: ${{ steps.gate.outputs.channels }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # только чтение статистики своих роликов (scripts/performance.py); пусто — обучение на данных пропускается; claude этот ключ не получает
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          # удержание и подписки из YouTube Analytics (scripts/analytics.py, только чтение); нет секретов или доступа — шаг пропускается; claude их не получает
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          # запасные имена для новых каналов (channel.json → comments.refresh_secret): код править не нужно; незаданный секрет — пустая строка
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          YT_REFRESH_TOKEN_3: ${{ secrets.YT_REFRESH_TOKEN_3 }}
+          YT_REFRESH_TOKEN_4: ${{ secrets.YT_REFRESH_TOKEN_4 }}
+          YT_REFRESH_TOKEN_5: ${{ secrets.YT_REFRESH_TOKEN_5 }}
+          YT_REFRESH_TOKEN_6: ${{ secrets.YT_REFRESH_TOKEN_6 }}
+        run: python3 scripts/quiet.py weekly -- python3 scripts/weekly.py run --channels "$CHANNELS"
+
+      - name: Отметить срыв до claude (пауза перед новой попыткой)
+        if: failure() && steps.gate.outputs.run == 'true' && steps.weekly.outcome == 'skipped' && steps.unlock.outcome == 'success'
+        env:
+          CHANNELS: ${{ steps.gate.outputs.channels }}
+        run: python3 scripts/quiet.py failed -- python3 scripts/weekly.py failed --channels "$CHANNELS"
+
+      # Полный отчёт и логи шагов — в reports/ (в git зашифровано) до коммита данных.
+      - name: Полный отчёт в зашифрованный reports/
+        id: archive
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUTCOMES: >-
+            claudecli=${{ steps.claudecli.outcome }} trust=${{ steps.trust.outcome }} hookself=${{ steps.hookself.outcome }}
+            probe=${{ steps.probe.outcome }} weekly=${{ steps.weekly.outcome }}
+        run: python3 scripts/weekly.py archive --run-url "$RUN_URL" --outcomes "$OUTCOMES"
+
+      # Ключ появляется на диске только здесь — ПОСЛЕ установки чужих пакетов (их установочные скрипты файла не застанут).
+      - name: Ключ шифрования файлом для следующих шагов (вне репозитория, права 600)
+        id: cryptkey
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
+
+      - name: Сохранить очередь в репозиторий (data/, ideas/, logs/, reports/; в git всё шифруется)
+        id: commit
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          # фильтр шифрования уже подключён шагом «Расшифровать репозиторий»: git add кладёт в индекс только шифртекст
+          mkdir -p reports out
+          git add -A -- data ideas logs reports
+          if git diff --cached --quiet; then
+            echo "Данные не менялись — коммит не нужен."
+            exit 0
+          fi
+          python3 scripts/weekly.py message --run-url "$RUN_URL" > out/commit_msg.txt
+          git commit -q -F out/commit_msg.txt
+          # В main пишут двое (облако и компьютер владельца): перед отправкой всегда подтягиваем чужие коммиты.
+          # вывод git (в нём бывают имена файлов с темами) — в файл, не в публичный лог
+          mkdir -p out/logs
+          ok=0
+          for i in 1 2 3; do
+            if git pull -q --rebase --autostash origin main >> out/logs/git.log 2>&1; then
+              if git push -q origin HEAD:main >> out/logs/git.log 2>&1; then
+                ok=1
+                break
+              fi
+            elif [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              echo "conflict=true" >> "$GITHUB_OUTPUT"
+              git rebase --abort
+              echo "::error title=Конфликт данных::конфликт данных, нужен человек (копия — в артефакте state-backup)"
+              exit 1
+            fi
+            echo "Сохранить не удалось (попытка $i из 3)."
+            if [ "$i" -lt 3 ]; then sleep $((i * 10)); fi
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error title=Данные не сохранены::сценарии остались только в копии на раннере (смотри артефакт state-backup)"
+            exit 1
+          fi
+          echo "Данные сохранены в репозиторий."
+
+      - name: Копия данных на случай неудачного сохранения (архив с паролем)
+        id: backup
+        if: always() && steps.commit.outcome == 'failure'
+        env:
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          mkdir -p out/art/backup
+          "$RC_PY" scripts/artifact_pack.py pack out/art/backup/state.zip data ideas logs reports
+
+      - name: Копия данных — артефакт (архив с паролем)
+        if: always() && steps.backup.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: state-backup-${{ github.run_id }}
+          path: out/art/backup/state.zip
+          retention-days: 5
+
+      - name: "Отчёт: короткий статус в Summary, полный — в Telegram, если настроен"
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          OUTCOMES: >-
+            claudecli=${{ steps.claudecli.outcome }} trust=${{ steps.trust.outcome }} hookself=${{ steps.hookself.outcome }}
+            probe=${{ steps.probe.outcome }} weekly=${{ steps.weekly.outcome }} commit=${{ steps.commit.outcome }}
+            conflict=${{ steps.commit.outputs.conflict }}
+        run: >-
+          python3 scripts/weekly.py report --run-url "$RUN_URL" --outcomes "$OUTCOMES" --summary-file "$GITHUB_STEP_SUMMARY"
+
+      - name: "Отчёт: расшифровка не удалась (без ключа ничего не сделано)"
+        if: always() && steps.unlock.outcome != 'success'
+        run: |
+          echo "Статус: ошибка — репозиторий не расшифрован (нет или неверен ключ REPO_CRYPT_KEY / ARTIFACT_PASSWORD), сценарии не писались" >> "$GITHUB_STEP_SUMMARY"

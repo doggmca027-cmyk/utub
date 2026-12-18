@@ -30,4 +30,7 @@ client_secret*.json
 __pycache__/
 site-legal/
 # кэш фото Wikimedia (scripts/photos.py): скачивается заново при рендере
-assets/photos/
+assets/photos/*
+# кроме банка одобренных фото: его проверяли глазами, облако берёт фото из него
+!assets/photos/approved.json
+!assets/photos/approved/

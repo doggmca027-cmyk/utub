@@ -113,6 +113,7 @@ jobs:
           INPUT_MODE: ${{ inputs.mode }}
           VAR_MODE: ${{ vars.DAILY_MODE }}
           INPUT_RELEASE: ${{ inputs.release }}
+          PLAN_DAYS_IN: ${{ inputs.days }}
         run: python3 scripts/quiet.py gate -- python3 scripts/cloud.py gate --event "$EVENT" --mode "$INPUT_MODE" --var-mode "$VAR_MODE" --release "$INPUT_RELEASE"
 
       # Ручной запуск: сразу короткое сообщение в Telegram — видно, что связь с ботом работает, ещё до долгой работы.

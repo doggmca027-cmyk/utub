@@ -64,7 +64,15 @@ export const MapProj: React.FC<{ scene: SceneProps }> = ({ scene }) => {
   const world = useWorld();
   const cv = useRef<HTMLCanvasElement>(null);
 
-  const rings = useMemo(() => (world ? world.map((c) => ({ c, polys: c.polys.map((poly) => poly.map(mkRing)) })) : []), [world]);
+  const rings = useMemo(() => (world ? world.map((c) => {
+    const polys = c.polys.map((poly) => poly.map(mkRing));
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; // рамка по обеим проекциям (Меркатор и Equal Earth)
+    for (const poly of polys) for (const r of poly) for (const arr of [r.a, r.b]) for (let i = 0; i < arr.length; i += 2) {
+      if (arr[i] < x0) x0 = arr[i]; if (arr[i] > x1) x1 = arr[i];
+      if (arr[i + 1] < y0) y0 = arr[i + 1]; if (arr[i + 1] > y1) y1 = arr[i + 1];
+    }
+    return { c, polys, bb: [x0, x1, y0, y1] as [number, number, number, number] };
+  }) : []), [world]);
   const grat = useMemo(() => {
     const lines: Ring[] = [];
     for (let lat = -75; lat <= 75; lat += 15) lines.push(mkRing(Array.from({ length: 73 }, (_, i) => [-180 + i * 5, lat])));
@@ -113,15 +121,22 @@ export const MapProj: React.FC<{ scene: SceneProps }> = ({ scene }) => {
   const dragLat = d.drag && dragState ? keyed(sec, d.drag.lat.map((k: any) => ({ t: k.t, v: k.v === "home" ? dragState.cen[1] : k.v }))) : 0;
 
   useLayoutEffect(() => {
-    const ctx = cv.current?.getContext("2d");
+    // willReadFrequently: программный (CPU) растр холста; без него Chrome на раннере без видеокарты растрирует через эмуляцию GPU, это в разы медленнее
+    const ctx = cv.current?.getContext("2d", { willReadFrequently: true });
     if (!ctx || !world) return;
     ctx.clearRect(0, 0, W, H);
+    // без временных массивов; вершины ближе 0,5 px к предыдущей не добавляют ничего видимого и пропускаются
+    const sx0 = W / 2 - cam.cx * cam.k, sy0 = H / 2 + cam.cy * cam.k, kk = cam.k;
     const drawRing = (r: Ring) => {
-      const n = r.a.length / 2;
+      const A = r.a, B = r.b, n = A.length / 2;
+      let lx = 1e9, ly = 1e9;
       for (let i = 0; i < n; i++) {
-        const [x, y] = toScr(mix(r.a[i * 2], r.b[i * 2], morph), mix(r.a[i * 2 + 1], r.b[i * 2 + 1], morph));
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        const j = i * 2;
+        const x = sx0 + (A[j] + (B[j] - A[j]) * morph) * kk;
+        const y = sy0 - (A[j + 1] + (B[j + 1] - A[j + 1]) * morph) * kk;
+        if (i === 0) { ctx.moveTo(x, y); lx = x; ly = y; continue; }
+        if (Math.abs(x - lx) + Math.abs(y - ly) < 0.5 && i < n - 1) continue;
+        ctx.lineTo(x, y); lx = x; ly = y;
       }
       ctx.closePath();
     };
@@ -133,7 +148,9 @@ export const MapProj: React.FC<{ scene: SceneProps }> = ({ scene }) => {
         ctx.beginPath();
         const n = g.a.length / 2;
         for (let i = 0; i < n; i++) {
-          const [x, y] = toScr(mix(g.a[i * 2], g.b[i * 2], morph), mix(g.a[i * 2 + 1], g.b[i * 2 + 1], morph));
+          const j = i * 2;
+          const x = sx0 + (g.a[j] + (g.b[j] - g.a[j]) * morph) * kk;
+          const y = sy0 - (g.a[j + 1] + (g.b[j + 1] - g.a[j + 1]) * morph) * kk;
           if (i === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
@@ -142,7 +159,10 @@ export const MapProj: React.FC<{ scene: SceneProps }> = ({ scene }) => {
     }
     // страны
     ctx.lineJoin = "round";
-    for (const { c, polys } of rings) {
+    for (const { c, polys, bb } of rings) {
+      // страна целиком за кадром (с запасом): не рисуем; рамка охватывает обе проекции, значит любая промежуточная форма внутри неё
+      const x1 = sx0 + bb[0] * kk, x2 = sx0 + bb[1] * kk, y1 = sy0 - bb[3] * kk, y2 = sy0 - bb[2] * kk;
+      if (x2 < -40 || x1 > W + 40 || y2 < -40 || y1 > H + 40) continue;
       ctx.beginPath();
       for (const poly of polys) for (const r of poly) drawRing(r);
       ctx.fillStyle = C.land;

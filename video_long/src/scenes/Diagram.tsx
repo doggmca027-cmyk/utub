@@ -32,8 +32,9 @@ export const Diagram: React.FC<{ scene: SceneProps }> = ({ scene }) => {
       {nodes.map((n0: any, i: number) => {
         const n = byId[n0.id];
         const a = tw(sec, n.at, n.at + 0.6, eo);
+        const vis = Math.max(0.14, a);
         return (
-          <div key={i} style={{ position: "absolute", left: n.x - n.w / 2, top: n.y - n.h / 2, width: n.w, height: n.h, opacity: a, transform: `scale(${0.86 + 0.14 * a})`, background: "rgba(14,26,52,0.92)", border: `4px solid ${n.color}`, borderRadius: 24, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", boxShadow: `0 0 36px ${n.color}44`, padding: 14, textAlign: "center" }}>
+          <div key={i} style={{ position: "absolute", left: n.x - n.w / 2, top: n.y - n.h / 2, width: n.w, height: n.h, opacity: vis, transform: `scale(${0.92 + 0.08 * a})`, background: a > 0.05 ? "rgba(14,26,52,0.92)" : "rgba(14,26,52,0.4)", border: `4px ${a > 0.05 ? "solid" : "dashed"} ${n.color}`, borderRadius: 24, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", boxShadow: a > 0.05 ? `0 0 36px ${n.color}44` : "none", padding: 14, textAlign: "center" }}>
             <div style={{ fontSize: 40, fontWeight: 800, color: C.ink, lineHeight: 1.1 }}>{n.label}</div>
             {n.sub ? <div style={{ marginTop: 8, fontSize: 26, fontWeight: 700, color: n.color }}>{n.sub}</div> : null}
           </div>

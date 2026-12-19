@@ -39,7 +39,7 @@ export const Shapes: React.FC<{ scene: SceneProps }> = ({ scene }) => {
 
   const cy = d.y ?? 470;
   useLayoutEffect(() => {
-    const ctx = cv.current?.getContext("2d");
+    const ctx = cv.current?.getContext("2d", { willReadFrequently: true });
     if (!ctx || !lay) return;
     ctx.clearRect(0, 0, W, H);
     for (const e of lay) {

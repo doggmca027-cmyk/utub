@@ -1,6 +1,10 @@
 # Long Studio — ОДИН тестовый ролик, только ручной запуск (workflow_dispatch). Расписания нет, массового производства нет.
-# Вся генерация (факты, озвучка, 3D/2D-рендер, монтаж, звук, QC) идёт на раннере GitHub; компьютер владельца не участвует.
+# Вся генерация (факты, озвучка, 3D/2D-рендер, монтаж, звук, QC) идёт на раннерах GitHub; компьютер владельца не участвует.
 # Ничего не публикует и ничего не коммитит в репозиторий: права только на чтение, результат — артефакт прогона.
+#
+# Схема (параллельный рендер): prepare (факты, голос, раскадровка) → render × 4 (каждый шард — свои сцены, равные по нагрузке)
+#   → finish (звук, монтаж, QC). Клипы сцен кладутся в артефакты и в кэш сцен; повторный запуск с теми же данными берёт готовые клипы из
+#   кэша Actions и рендерит только изменившееся. Если один шард упал — остальные не отменяются, а повтор доснимает недостающее.
 name: long-pilot
 
 on:
@@ -18,15 +22,74 @@ concurrency:
   group: long-pilot
   cancel-in-progress: false
 
+env:
+  PROJECT: ${{ inputs.project }}
+  SHARDS: "4"
+
 jobs:
-  build:
-    runs-on: ubuntu-24.04            # публичный репозиторий: 4 vCPU, 16 ГБ ОЗУ, 14 ГБ диска, минуты бесплатные
-    timeout-minutes: 340             # максимум GitHub — 360 минут на задачу
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
     steps:
       - name: Код
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Репозиторий публичный: scripts/, config/, docs/ лежат в git зашифрованными. Расшифровка — существующим секретом REPO_CRYPT_KEY (как в daily.yml).
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан. Прогон остановлен."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Системные пакеты (ffmpeg)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-long.txt
+
+      - name: Python-пакеты
+        run: pip install -r requirements-long.txt
+
+      - name: Подготовка (данные сцен, факты, сценарий, голос, раскадровка)
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python -X utf8 scripts/long_studio.py prepare --project "$PROJECT"
+
+      - name: Артефакт подготовки (план, факты, голос)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: prep-${{ inputs.project }}
+          path: |
+            out/long/pilot/${{ inputs.project }}/**
+            out/long/cache/tts/**
+          if-no-files-found: error
+          retention-days: 3
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04            # публичный репозиторий: 4 vCPU, 16 ГБ ОЗУ, минуты бесплатные
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false               # упавший шард не отменяет остальные: их клипы сохранятся в кэше для повтора
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - name: Код
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
       - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
         env:
           REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
@@ -46,7 +109,6 @@ jobs:
             libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev \
             libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
-          ffmpeg -version | head -1
           echo "ядер: $(nproc), ОЗУ: $(free -g | awk '/Mem:/{print $2}') ГБ, диск свободно: $(df -h . | awk 'NR==2{print $4}')"
 
       - name: Python 3.12
@@ -68,11 +130,114 @@ jobs:
         working-directory: video_long
         run: npm ci --no-audit --no-fund
 
-      - name: Сборка ролика (факты → сценарий → озвучка → рендер → монтаж → QC)
+      - name: Взять результат подготовки
+        uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+        with:
+          name: prep-${{ inputs.project }}
+          path: out/long
+
+      # Кэш клипов сцен между запусками. Ключ содержит хеш всего, что влияет на картинку; точное попадание не нужно —
+      # внутри кэша каждый клип проверяется по собственному ключу (содержимое сцены + код компонента + профиль).
+      - name: Кэш клипов сцен
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/long/cache/scenes
+          key: long-scenes-${{ inputs.project }}-${{ hashFiles('video_long/src/**', 'video_long/render_scenes.mjs', 'video_long/package-lock.json') }}-s${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: |
+            long-scenes-${{ inputs.project }}-${{ hashFiles('video_long/src/**', 'video_long/render_scenes.mjs', 'video_long/package-lock.json') }}-s${{ matrix.shard }}-
+
+      - name: Рендер шарда ${{ matrix.shard }} из 4
         env:
           LONG_GL: swangle
           PYTHONUNBUFFERED: "1"
-        run: python -X utf8 scripts/long_studio.py all --project "${{ inputs.project }}"
+        run: python -X utf8 scripts/long_studio.py render --project "$PROJECT" --shard "${{ matrix.shard }}/$SHARDS"
+
+      - name: Сохранить кэш клипов
+        if: always()
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/long/cache/scenes
+          key: long-scenes-${{ inputs.project }}-${{ hashFiles('video_long/src/**', 'video_long/render_scenes.mjs', 'video_long/package-lock.json') }}-s${{ matrix.shard }}-${{ github.run_id }}
+
+      - name: Артефакт — клипы шарда
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: clips-${{ inputs.project }}-${{ matrix.shard }}
+          path: |
+            out/long/cache/scenes/*.mp4
+            !out/long/cache/scenes/*.part.mp4
+            out/long/pilot/${{ inputs.project }}/report/render*.json
+            out/long/pilot/${{ inputs.project }}/report/cache_stats*.json
+            out/long/pilot/${{ inputs.project }}/report/timings*.json
+          if-no-files-found: warn
+          retention-days: 3
+
+  finish:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Код
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан. Прогон остановлен."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Системные пакеты (ffmpeg)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
+
+      - name: Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-long.txt
+
+      - name: Python-пакеты
+        run: pip install -r requirements-long.txt
+
+      - name: Node 24 (нужен только для общих проверок данных сцен)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Взять результат подготовки
+        uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+        with:
+          name: prep-${{ inputs.project }}
+          path: out/long
+
+      - name: Взять клипы всех шардов
+        uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
+        with:
+          pattern: clips-${{ inputs.project }}-*
+          path: out/long/clips_in
+
+      - name: Разложить клипы по кэшу сцен
+        run: |
+          mkdir -p out/long/cache/scenes out/long/pilot/${{ inputs.project }}/report/shards
+          find out/long/clips_in -name '*.mp4' -exec mv {} out/long/cache/scenes/ \;
+          find out/long/clips_in -name '*.json' -exec cp --backup=numbered {} out/long/pilot/${{ inputs.project }}/report/shards/ \;
+          echo "клипов в кэше: $(ls out/long/cache/scenes/*.mp4 | wc -l)"
+
+      - name: Звук, монтаж, QC
+        env:
+          LONG_GL: swangle
+          PYTHONUNBUFFERED: "1"
+        run: python -X utf8 scripts/long_studio.py finish --project "$PROJECT"
 
       - name: Сводка размеров и времени
         if: always()

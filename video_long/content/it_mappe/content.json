@@ -31,7 +31,7 @@
         "pins": [{"lon": -42, "lat": 72, "label": "Groenlandia", "at": "w:Groenlandia+0.2", "color": "#FFC24B", "dx": 24, "dy": -70}, {"lon": 20, "lat": 4, "label": "Africa", "at": "w:Africa+0.2", "color": "#3FD0E0", "dx": 30, "dy": -70}]
       },
       "texts": [{"kind": "title", "text": "La mappa mente?", "sub": "Groenlandia contro Africa", "at": 0.6, "until": "w:Come", "y": 740}],
-      "transition": {"type": "fade", "dur": 0.5}, "sfx": [{"name": "riser", "at": 0.0}]
+      "transition": {"type": "smoothleft", "dur": 0.55}, "sfx": [{"name": "riser", "at": 0.0}]
     },
     {
       "id": "s02_map", "type": "map", "chapter": "Il problema",
@@ -47,7 +47,7 @@
         "highlights": [{"iso3": "GRL", "color": "#FFC24B", "from": "w:Groenlandia"}, {"group": "AFRICA", "color": "#3FD0E0", "from": "w:azzurro"}],
         "labels": [{"iso3": "GRL", "text": "Groenlandia", "at": "w:Groenlandia", "color": "#FFC24B", "dy": 70}, {"group": "AFRICA", "text": "Africa", "at": "w:azzurro", "color": "#3FD0E0"}]
       },
-      "texts": [{"kind": "stat", "text": "+{{GEO_GRL_AFR_PCT:d0}}%", "sub": "sulla carta la Groenlandia supera l'Africa", "at": "w:misuriamo", "until": "w:Secondo", "y": 150, "color": "#FFC24B"}],
+      "texts": [{"kind": "stat", "text": "+{{GEO_GRL_AFR_PCT:d0}}%", "sub": "sulla carta la Groenlandia supera l'Africa", "at": "w:misuriamo", "until": "end", "y": 165, "color": "#FFC24B"}],
       "transition": {"type": "wipeleft", "dur": 0.5}
     },
     {
@@ -72,9 +72,9 @@
       "visual_intent": "Grande numero con anello che mostra la quota della Groenlandia sull'Africa.",
       "objects": ["numero 14", "anello percentuale"],
       "camera_behavior": "fissa", "animation": "conteggio da zero, riempimento dell'anello",
-      "data": {"value": {"$": "AFR_OVER_GRL", "round": 0}, "dec": 0, "prefix": "×", "caption": "quanto è più grande l'Africa", "ring": {"$": "GRL_PCT_AFR", "mult": 0.01}, "color": "#FFC24B", "t0": 0.3, "t1": 2.4, "sub": "La Groenlandia è appena il {{GRL_PCT_AFR:d0}}% dell'Africa", "sub_at": "w:Detto"},
+      "data": {"value": {"$": "AFR_OVER_GRL", "round": 0}, "dec": 0, "prefix": "×", "caption": "quanto è più grande l'Africa", "ring": {"$": "GRL_PCT_AFR", "mult": 0.01}, "color": "#FFC24B", "t0": 0.3, "t1": 2.4, "sub": "La Groenlandia è appena il {{GRL_PCT_AFR:d0}}% dell'Africa", "sub_at": "w:Detto", "blocks": 14, "block_label": "14 Groenlandie dentro l'Africa"},
       "texts": [],
-      "transition": {"type": "fade", "dur": 0.5}, "sfx": [{"name": "ding", "at": 2.3}]
+      "transition": {"type": "radial", "dur": 0.55}, "sfx": [{"name": "ding", "at": 2.3}]
     },
     {
       "id": "s05_question", "type": "diagram", "chapter": "Il problema",
@@ -83,11 +83,11 @@
       "visual_intent": "Schema causa-effetto: sfera → foglio → deformazione.",
       "objects": ["schema a tre nodi"], "camera_behavior": "fissa", "animation": "nodi e frecce in sequenza",
       "data": {"nodes": [
-        {"id": "a", "label": "Pianeta rotondo", "sub": "una sfera", "x": 340, "y": 480, "color": "#3FD0E0", "at": "w:rotondo"},
-        {"id": "b", "label": "Foglio piatto", "sub": "un piano", "x": 960, "y": 480, "color": "#FFC24B", "at": "w:piatto"},
-        {"id": "c", "label": "Qualcosa si deforma", "sub": "angoli, aree o distanze", "x": 1580, "y": 480, "color": "#FF6B5E", "at": "w:deformato", "w": 420}
+        {"id": "a", "label": "Pianeta rotondo", "sub": "una sfera", "x": 340, "y": 440, "color": "#3FD0E0", "at": "w:rotondo"},
+        {"id": "b", "label": "Foglio piatto", "sub": "un piano", "x": 960, "y": 440, "color": "#FFC24B", "at": "w:piatto"},
+        {"id": "c", "label": "Qualcosa si deforma", "sub": "angoli, aree o distanze", "x": 1580, "y": 440, "color": "#FF6B5E", "at": "w:deformato", "w": 420}
       ], "edges": [{"from": "a", "to": "b", "at": "w:piatto+0.2", "label": "disegnare"}, {"from": "b", "to": "c", "at": "w:deformato+0.2", "label": "per forza"}]},
-      "texts": [{"kind": "title", "text": "Che cosa si sacrifica?", "at": "w:vera", "x": 96, "y": 700}],
+      "texts": [{"kind": "title", "text": "Che cosa si sacrifica?", "at": "w:piatto", "x": 96, "y": 680}],
       "transition": {"type": "fadeblack", "dur": 0.7}, "pause_after": 0.9
     },
     {
@@ -96,7 +96,7 @@
       "key_message": "Apertura del primo capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
       "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
       "data": {"mode": "chapter", "number": "01", "lines": [{"text": "Capitolo uno", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "Il mare e la bussola", "at": "w:Il", "color": "#FFC24B"}]},
-      "texts": [], "transition": {"type": "fade", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+      "texts": [], "transition": {"type": "wiperight", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
     },
     {
       "id": "s07_mercatore", "type": "timeline", "chapter": "Il mare e la bussola",
@@ -161,7 +161,7 @@
       "key_message": "Apertura del secondo capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
       "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
       "data": {"mode": "chapter", "number": "02", "lines": [{"text": "Capitolo due", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "La matematica dell'illusione", "at": "w:La", "color": "#3FD0E0", "size": 104}]},
-      "texts": [], "transition": {"type": "fade", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+      "texts": [], "transition": {"type": "slideright", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
     },
     {
       "id": "s12_formula", "type": "chart", "chapter": "La matematica dell'illusione",
@@ -187,14 +187,19 @@
           "lon": [{"t": 0, "v": "home"}, {"t": "end", "v": "home"}],
           "lat": [{"t": 0, "v": "home"}, {"t": "w:Qui", "v": "home"}, {"t": "w:equatore", "v": 0}, {"t": "w:Se#2", "v": 0}, {"t": "w:sessanta", "v": 60}, {"t": "w:settanta", "v": 70}, {"t": "end", "v": 70}]}
       },
-      "texts": [], "transition": {"type": "fade", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": "w:equatore"}]
+      "texts": [], "transition": {"type": "smoothright", "dur": 0.55}, "sfx": [{"name": "whoosh", "at": "w:equatore"}]
     },
     {
       "id": "s14_infinity", "type": "number", "chapter": "La matematica dell'illusione",
       "narration": "Ai poli, poi, la formula esplode. A novanta gradi il coseno vale zero, e dividere per zero non si può: l'ingrandimento diventa infinito. Per questo la carta di Mercatore non può mostrare i poli, e le mappe online si fermano a circa {{WEBMERC_LIMIT:d0}} gradi di latitudine.",
       "key_message": "Ai poli l'ingrandimento diverge: le mappe web si fermano a circa 85° di latitudine.",
       "visual_intent": "Simbolo di infinito con anello.", "objects": ["simbolo ∞"], "camera_behavior": "fissa", "animation": "comparsa con alone",
-      "data": {"text": "∞", "size": 300, "caption": "ingrandimento ai poli", "ring": 1, "color": "#FF6B5E", "t0": 0.3, "t1": 2.0, "sub": "mappe web: limite a circa {{WEBMERC_LIMIT:d0}}° di latitudine", "sub_at": "w:Per"},
+      "data": {"text": "∞", "size": 300, "caption": "ingrandimento ai poli", "ring": 1, "color": "#FF6B5E", "t0": 0.3, "t1": 2.0, "sub": "mappe web: limite a circa {{WEBMERC_LIMIT:d0}}° di latitudine", "sub_at": "w:Per", "pills": [
+        {"label": "60° di latitudine", "value": "×4", "color": "#3FD0E0", "at": 0.4},
+        {"label": "80° di latitudine", "value": "×33", "color": "#FFC24B", "at": 1.1},
+        {"label": "85,05° (Web Mercator)", "value": "limite mappe", "color": "#FF9F5E", "at": "w:online"},
+        {"label": "90° (Poli, cos 90° = 0)", "value": "∞", "color": "#FF6B5E", "at": "w:novanta"}
+      ]},
       "texts": [], "transition": {"type": "fadeblack", "dur": 0.7}, "pause_after": 0.9
     },
     {
@@ -203,7 +208,7 @@
       "key_message": "Apertura del terzo capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
       "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
       "data": {"mode": "chapter", "number": "03", "lines": [{"text": "Capitolo tre", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "Le dimensioni vere", "at": "w:Le", "color": "#5BE3A0"}]},
-      "texts": [], "transition": {"type": "fade", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+      "texts": [], "transition": {"type": "slideup", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
     },
     {
       "id": "s16_greenland_moves", "type": "map", "chapter": "Le dimensioni vere",
@@ -281,7 +286,7 @@
       "key_message": "Apertura del quarto capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
       "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
       "data": {"mode": "chapter", "number": "04", "lines": [{"text": "Capitolo quattro", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "Altre mappe, altre scelte", "at": "w:Altre#1", "color": "#9C8CFF"}]},
-      "texts": [], "transition": {"type": "fade", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+      "texts": [], "transition": {"type": "wipedown", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
     },
     {
       "id": "s21_projections", "type": "timeline", "chapter": "Altre mappe, altre scelte",
@@ -326,6 +331,7 @@
         "cam": [{"t": 0, "lon": -70, "lat": 26, "dist": 3.7}, {"t": "end", "lon": 70, "lat": 18, "dist": 3.5}]
       },
       "texts": [
+        {"kind": "label", "text": "Ogni proiezione è un compromesso", "at": 0.5, "until": "w:angoli", "x": 960, "y": 175, "color": "#93A4C3"},
         {"kind": "callout", "text": "angoli", "at": "w:angoli", "until": "end", "x": 470, "y": 190, "color": "#3FD0E0"},
         {"kind": "callout", "text": "aree", "at": "w:aree", "until": "end", "x": 960, "y": 190, "color": "#FFC24B"},
         {"kind": "callout", "text": "distanze", "at": "w:distanze", "until": "end", "x": 1450, "y": 190, "color": "#5BE3A0"}
@@ -338,7 +344,7 @@
       "key_message": "Apertura del quinto capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
       "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
       "data": {"mode": "chapter", "number": "05", "lines": [{"text": "Capitolo cinque", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "E l'Italia?", "at": "w:E", "color": "#5BE3A0", "size": 150}]},
-      "texts": [], "transition": {"type": "fade", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+      "texts": [], "transition": {"type": "zoomin", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
     },
     {
       "id": "s25_italy_scandinavia", "type": "shapes", "chapter": "E l'Italia?",
@@ -368,9 +374,9 @@
         "morph": [{"t": 0, "v": 0}, {"t": "w:meno", "v": 0}, {"t": "end", "v": 1}],
         "highlights": [{"iso3": "ITA", "color": "#5BE3A0", "from": 0.4}, {"iso3": "SWE", "color": "#FFC24B", "from": "w:Scandinavia"}, {"iso3": "FIN", "color": "#3FD0E0", "from": "w:Scandinavia"}, {"iso3": "NOR", "color": "#9C8CFF", "from": "w:Scandinavia"}],
         "labels": [
-          {"iso3": "ITA", "text": "Italia", "sub": "×{{GEO_INF_ITA:d1}}", "at": "w:Italia", "until": "w:meno", "color": "#5BE3A0"},
-          {"iso3": "SWE", "text": "Svezia", "sub": "×{{GEO_INF_SWE:d1}}", "at": "w:Svezia", "until": "w:meno", "color": "#FFC24B", "dy": 40},
-          {"iso3": "FIN", "text": "Finlandia", "sub": "×{{GEO_INF_FIN:d1}}", "at": "w:Finlandia", "until": "w:meno", "color": "#3FD0E0", "dy": -10}
+          {"iso3": "ITA", "text": "Italia", "sub": "×{{GEO_INF_ITA:d1}}", "at": "w:Italia", "until": "w:meno+1.2", "color": "#5BE3A0", "dy": 45},
+          {"iso3": "SWE", "text": "Svezia", "sub": "×{{GEO_INF_SWE:d1}}", "at": "w:Svezia", "until": "w:meno+1.2", "color": "#FFC24B", "dx": -145, "dy": 10},
+          {"iso3": "FIN", "text": "Finlandia", "sub": "×{{GEO_INF_FIN:d1}}", "at": "w:Finlandia", "until": "w:meno+1.2", "color": "#3FD0E0", "dx": 140, "dy": -20}
         ]
       },
       "texts": [{"kind": "label", "text": "fattore di ingrandimento sulla carta", "at": "w:Il#1", "until": "w:meno", "x": 960, "y": 150, "color": "#93A4C3"}],
@@ -393,7 +399,7 @@
         {"label": "Africa", "value": {"$": "GEO_INF_AFR"}, "at": "w:Africa", "color": "#3FD0E0"},
         {"label": "Brasile", "iso2": "br", "value": {"$": "GEO_INF_BRA"}, "at": "w:Brasile"}
       ]},
-      "texts": [], "transition": {"type": "fade", "dur": 0.5}, "sfx": [{"name": "pop", "at": "w:Groenlandia"}, {"name": "pop", "at": "w:Italia"}, {"name": "pop", "at": "w:Brasile"}]
+      "texts": [], "transition": {"type": "smoothleft", "dur": 0.55}, "sfx": [{"name": "pop", "at": "w:Groenlandia"}, {"name": "pop", "at": "w:Italia"}, {"name": "pop", "at": "w:Brasile"}]
     },
     {
       "id": "s28_lesson", "type": "diagram", "chapter": "E l'Italia?",
@@ -402,13 +408,13 @@
       "visual_intent": "Schema domande → mappa adatta.",
       "objects": ["schema 3 domande, 3 risposte"], "camera_behavior": "fissa", "animation": "coppie domanda-risposta in sequenza",
       "data": {"nodes": [
-        {"id": "q1", "label": "Vuoi navigare?", "x": 340, "y": 330, "color": "#93A4C3", "at": "w:navigare", "w": 400, "h": 130},
-        {"id": "q2", "label": "Vuoi confrontare le dimensioni?", "x": 960, "y": 330, "color": "#93A4C3", "at": "w:dimensioni", "w": 460, "h": 150},
-        {"id": "q3", "label": "Vuoi vedere tutto?", "x": 1580, "y": 330, "color": "#93A4C3", "at": "w:globo-1.2", "w": 400, "h": 130},
-        {"id": "a1", "label": "Mercatore", "sub": "rotte e angoli", "x": 340, "y": 640, "color": "#FFC24B", "at": "w:navigare+0.5", "w": 400, "h": 150},
+        {"id": "q1", "label": "Vuoi navigare?", "x": 340, "y": 330, "color": "#93A4C3", "at": "w:chiediti", "w": 400, "h": 130},
+        {"id": "q2", "label": "Vuoi confrontare le dimensioni?", "x": 960, "y": 330, "color": "#93A4C3", "at": "w:domanda", "w": 460, "h": 150},
+        {"id": "q3", "label": "Vuoi vedere tutto?", "x": 1580, "y": 330, "color": "#93A4C3", "at": "w:diversa", "w": 400, "h": 130},
+        {"id": "a1", "label": "Mercatore", "sub": "rotte e angoli", "x": 340, "y": 640, "color": "#FFC24B", "at": "w:navigare", "w": 400, "h": 150},
         {"id": "a2", "label": "Equal Earth", "sub": "aree corrette", "x": 960, "y": 640, "color": "#5BE3A0", "at": "w:altra", "w": 400, "h": 150},
         {"id": "a3", "label": "Il globo", "sub": "tutto, ma poco pratico", "x": 1580, "y": 640, "color": "#3FD0E0", "at": "w:globo", "w": 440, "h": 150}
-      ], "edges": [{"from": "q1", "to": "a1", "at": "w:navigare+0.5"}, {"from": "q2", "to": "a2", "at": "w:altra"}, {"from": "q3", "to": "a3", "at": "w:globo"}]},
+      ], "edges": [{"from": "q1", "to": "a1", "at": "w:navigare+0.3"}, {"from": "q2", "to": "a2", "at": "w:altra"}, {"from": "q3", "to": "a3", "at": "w:globo"}]},
       "texts": [], "transition": {"type": "circleclose", "dur": 0.6}
     },
     {
@@ -427,14 +433,18 @@
         ]
       },
       "texts": [{"kind": "stat", "text": "×{{AFR_OVER_GRL:d0}}", "sub": "Africa rispetto alla Groenlandia", "at": "w:quattordici", "until": "end", "y": 130, "color": "#FFC24B"}],
-      "transition": {"type": "fade", "dur": 0.6}
+      "transition": {"type": "radial", "dur": 0.6}
     },
     {
       "id": "s30_outro", "type": "typo", "chapter": "",
       "narration": "E tu, quale Paese ti sembrava molto più grande, o molto più piccolo, di quanto sia in realtà? Scrivilo nei commenti, e continua a seguire Mondo a Confronto.",
       "key_message": "Domanda finale e invito ai commenti.", "visual_intent": "Tipografia di chiusura con crediti.",
       "objects": ["domanda finale", "crediti"], "camera_behavior": "fissa", "animation": "parole che salgono",
-      "data": {"mode": "outro", "lines": [{"text": "Quale Paese ti ha sorpreso di più?", "at": 0.3, "size": 92}, {"text": "Scrivilo nei commenti", "at": "w:Scrivilo", "color": "#FFC24B", "size": 80}, {"text": "Dati: Wikipedia · Terra: NASA Earth Observatory · Confini: Natural Earth · Bandiere: flag-icons", "at": "w:Mondo", "color": "#93A4C3", "size": 30}]},
+      "data": {"mode": "outro", "badge": "Mondo a Confronto · Dati verificati", "summary": [
+        {"label": "Groenlandia", "iso2": "gl", "value": "{{A_GRL:m1}} mln km²", "color": "#FFC24B", "at": 0.2},
+        {"label": "Italia", "iso2": "it", "value": "{{A_ITA:n}} km²", "color": "#5BE3A0", "at": 0.45},
+        {"label": "Africa", "value": "{{AFRICA:m1}} mln km²", "color": "#3FD0E0", "at": 0.7}
+      ], "lines": [{"text": "Quale Paese ti ha sorpreso di più?", "at": 0.3, "size": 84}, {"text": "Scrivilo nei commenti", "at": "w:Scrivilo", "color": "#FFC24B", "size": 74}, {"text": "Dati: Wikipedia · Terra: NASA Earth Observatory · Confini: Natural Earth · Bandiere: flag-icons", "at": "w:Mondo", "color": "#93A4C3", "size": 28}]},
       "texts": [], "transition": {"type": "fade", "dur": 0.5}, "pause_after": 1.2
     }
   ]

@@ -215,7 +215,7 @@ export const Globe: React.FC<{ scene: SceneProps }> = ({ scene }) => {
     const key = hl.map((h) => Math.round(tw(sec, h.from, h.from + 0.8) * 20) + "_" + (h.to != null ? Math.round(tw(sec, h.to - 0.5, h.to) * 20) : 0)).join("|");
     if (key !== t.key) {
       t.key = key;
-      drawOverlay(t.ocv.getContext("2d")!, world, hl, sec, lon0);
+      drawOverlay(t.ocv.getContext("2d", { willReadFrequently: true })!, world, hl, sec, lon0);
       t.oTex.needsUpdate = true;
     }
     t.mat.uniforms.uMorph.value = morph;

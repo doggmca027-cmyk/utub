@@ -9,3 +9,4 @@ edge-tts
 num2words
 faster-whisper
 pyspellchecker
+psutil

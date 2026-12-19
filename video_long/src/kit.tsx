@@ -156,9 +156,9 @@ export const Overlay: React.FC<{ texts: TextItem[]; chapter?: string }> = ({ tex
         }
         if (t.kind === "stat") {
           return (
-            <div key={i} style={{ position: "absolute", right: t.align === "left" ? undefined : t.x ?? 96, left: t.align === "left" ? t.x ?? 96 : undefined, top: t.y ?? 250, opacity: o, transform: `translateX(${(1 - a) * 60}px)`, textAlign: "right" }}>
-              <div style={{ fontSize: 120, fontWeight: 800, color: col, lineHeight: 1, textShadow: "0 6px 30px rgba(0,0,0,0.6)" }}>{t.text}</div>
-              {t.sub ? <div style={{ marginTop: 10, fontSize: 34, fontWeight: 700, color: C.mute }}>{t.sub}</div> : null}
+            <div key={i} style={{ position: "absolute", right: t.align === "left" ? undefined : t.x ?? 96, left: t.align === "left" ? t.x ?? 96 : undefined, top: t.y ?? 250, opacity: o, transform: `translateX(${(1 - a) * 60}px)`, textAlign: t.align === "left" ? "left" : "right", background: "rgba(6,11,23,0.78)", border: `2px solid ${col}66`, borderRadius: 18, padding: "14px 26px", boxShadow: "0 10px 30px rgba(0,0,0,0.55)" }}>
+              <div style={{ fontSize: 108, fontWeight: 800, color: col, lineHeight: 1, textShadow: "0 6px 30px rgba(0,0,0,0.6)" }}>{t.text}</div>
+              {t.sub ? <div style={{ marginTop: 10, fontSize: 32, fontWeight: 700, color: C.ink }}>{t.sub}</div> : null}
             </div>
           );
         }

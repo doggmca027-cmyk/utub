@@ -1,0 +1,65 @@
+# Long ↔ общая очередь публикаций: облачная проверка БЕЗ боевых записей. Только ручной запуск (workflow_dispatch), права только на чтение.
+# Что делает: (1) тесты брони Long через публичный интерфейс reserve на ВРЕМЕННОМ git-репозитории (origin + два клона внутри раннера);
+# (2) охранник long_guard; (3) дрейран по настоящей data/videos.json: слот Long считается в КОПИИ в памяти, и проверяется, что планировщик
+# Shorts (publish.taken_slots/free_slot) видит этот слот занятым. В main ничего не пишется, в Upload-Post ничего не отправляется,
+# publishing_enabled не трогается, видео не передаётся.
+name: long-queue-check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: long-queue-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Код
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Репозиторий публичный: scripts/, config/, data/ лежат в git зашифрованными. Расшифровка — существующим секретом REPO_CRYPT_KEY (как в long_pilot.yml).
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан. Прогон остановлен."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Python-пакеты (минимум)
+        run: pip install requests jsonschema tzdata numpy pillow
+
+      - name: Тесты брони Long в общей очереди (временный git-репозиторий)
+        run: python -X utf8 scripts/test_long_queue.py
+
+      - name: Тесты лимита 2 в сутки и публикации (макет Upload-Post)
+        run: python -X utf8 scripts/test_long_schedule_limits.py
+
+      - name: Охранник Long (статическая проверка исходников)
+        run: |
+          python -X utf8 - <<'PY'
+          import sys
+          sys.path.insert(0, "scripts")
+          import long_guard as g
+          p = g.scan_sources()
+          print("нарушений:", len(p), p)
+          sys.exit(1 if p else 0)
+          PY
+
+      - name: Дрейран по настоящей очереди (только чтение)
+        run: python -X utf8 scripts/test_long_queue_dryrun.py

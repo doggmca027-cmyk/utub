@@ -1,0 +1,175 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_verdict",
+ "story": "prediction",
+ "topic": "piranha_black vs hazelnut",
+ "hook": "¿Puede una piraña negra romper una avellana?",
+ "topic_score": 8,
+ "outcome": "holds",
+ "items": [
+  {
+   "name": "Piraña negra",
+   "kind": "photo",
+   "photo_query": "black piranha",
+   "value": 33,
+   "unit": "kgf",
+   "note": "pez silvestre, 37 cm, 1,1 kg"
+  },
+  {
+   "name": "Avellana",
+   "kind": "photo",
+   "photo_query": "hazelnut",
+   "value": 44,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Haz tu apuesta.",
+   "show": "¿TU APUESTA?",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Piraña negra contra una avellana.",
+   "show": "MORDIDA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Su objetivo: una avellana.",
+   "show": "OBJETIVO",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Calentamiento. Casi sin fuerza todavía.",
+   "show": "4 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 4,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Subimos un escalón. El agarre se aprieta.",
+   "show": "8 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 8,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "A mitad de camino. Mira el contador.",
+   "show": "13 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 13,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Más fuerte. Los números no paran.",
+   "show": "17 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 17,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "La presión sube rápido.",
+   "show": "21 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 21,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Ya casi a fuerza máxima.",
+   "show": "25 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 25,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "El contador está cerca del máximo.",
+   "show": "30 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 30,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Fuerza máxima. La presión aumenta.",
+   "show": "33 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 33,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "¿Se rompe o aguanta?",
+   "show": "¿ROMPE O AGUANTA?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "¡Ni un rasguño! De media: 44 kilogramos de fuerza.",
+   "show": "DE MEDIA: 44 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "Ahora imagina algo más grande…",
+ "metadata": {
+  "youtube_description": "¿Acertaste antes del final?\nFuerza: Grubich et al. 2012. Umbral: Schüler et al. 2014 (+ Valentini et al. 2006).\nAnimación basada en mediciones publicadas, no una prueba real.\n#animales #ciencia",
+  "tags": [
+   "animales",
+   "fuerza",
+   "ciencia",
+   "Piraña negra",
+   "Avellana"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Black piranha: 320 N (wild; 36.8 cm, 1.12 kg (largest fish tested))",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3526859"
+  },
+  {
+   "claim": "Hazelnut (in shell): 431 N (SD ±127; max 729; 149-769 across varieties and axes)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "ases_r005",
+ "channel": "ases",
+ "replaces": "ases_023",
+ "structure": "escalation_ladder",
+ "hook_type": "challenge",
+ "duration_type": "duel",
+ "created": "2026-12-20"
+}

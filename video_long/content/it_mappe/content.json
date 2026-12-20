@@ -26,11 +26,12 @@
       "camera_behavior": "orbita lenta dal Nord Atlantico verso l'Africa",
       "animation": "evidenziazione dei territori sincronizzata alle parole, pin con etichette",
       "data": {
-        "cam": [{"t": 0, "lon": -50, "lat": 50, "dist": 4.8}, {"t": "w:Eppure", "lon": -22, "lat": 38, "dist": 4.0}, {"t": "w:Come", "lon": 10, "lat": 20, "dist": 3.5}, {"t": "end", "lon": 14, "lat": 16, "dist": 3.7}],
-        "highlights": [{"iso3": "GRL", "color": "#FFC24B", "from": "w:Groenlandia"}, {"group": "AFRICA", "color": "#3FD0E0", "from": "w:Africa"}],
-        "pins": [{"lon": -42, "lat": 72, "label": "Groenlandia", "at": "w:Groenlandia+0.2", "color": "#FFC24B", "dx": 24, "dy": -70}, {"lon": 20, "lat": 4, "label": "Africa", "at": "w:Africa+0.2", "color": "#3FD0E0", "dx": 30, "dy": -70}]
+        "cam": [{"t": 0, "lon": -50, "lat": 50, "dist": 4.8}, {"t": "w:Eppure", "lon": -22, "lat": 38, "dist": 4.0}, {"t": "w:Come", "lon": 10, "lat": 20, "dist": 3.5}, {"t": "w:fonti", "lon": -8, "lat": 40, "dist": 3.8}, {"t": "end", "lon": 12, "lat": 42, "dist": 3.1}],
+        "highlights": [{"iso3": "GRL", "color": "#FFC24B", "from": "w:Groenlandia"}, {"group": "AFRICA", "color": "#3FD0E0", "from": "w:Africa"}, {"iso3": "ITA", "color": "#7CE7A0", "from": "w:l'Italia"}],
+        "pins": [{"lon": -42, "lat": 72, "label": "Groenlandia", "at": "w:Groenlandia+0.2", "color": "#FFC24B", "dx": 24, "dy": -70}, {"lon": 20, "lat": 4, "label": "Africa", "at": "w:Africa+0.2", "color": "#3FD0E0", "dx": 30, "dy": -70}, {"lon": 12.5, "lat": 42, "label": "Italia", "at": "w:l'Italia+0.2", "color": "#7CE7A0", "dx": -40, "dy": -70}]
       },
-      "texts": [{"kind": "title", "text": "La mappa mente?", "sub": "Groenlandia contro Africa", "at": 0.6, "until": "w:Come", "y": 740}],
+      "texts": [{"kind": "title", "text": "La mappa mente?", "sub": "Groenlandia contro Africa", "at": 0.6, "until": "w:Eppure", "y": 24},
+                {"kind": "stat", "text": "×{{AFR_OVER_GRL:d0}}", "sub": "Africa rispetto alla Groenlandia", "at": "w:quattordici", "until": "w:Come", "y": 250, "color": "#3FD0E0"}],
       "transition": {"type": "smoothleft", "dur": 0.55}, "sfx": [{"name": "riser", "at": 0.0}]
     },
     {
@@ -304,8 +305,8 @@
     },
     {
       "id": "s22_equal_earth", "type": "map", "chapter": "Altre mappe, altre scelte",
-      "narration": "Guarda cosa succede quando passiamo dalla proiezione di Mercatore a Equal Earth. La Groenlandia si rimpicciolisce, l'Africa si allarga, e i cerchi di prima diventano tutti uguali. Le forme cambiano un po', ma le dimensioni sono finalmente confrontabili a colpo d'occhio.",
-      "key_message": "Con Equal Earth le aree sono corrette: i cerchi di Tissot diventano tutti uguali.",
+      "narration": "Guarda cosa succede quando passiamo dalla proiezione di Mercatore a Equal Earth. La Groenlandia si rimpicciolisce, l'Africa si allarga, e i cerchi di prima diventano ellissi, tutte della stessa area. Le forme cambiano un po', ma le dimensioni sono finalmente confrontabili a colpo d'occhio.",
+      "key_message": "Con Equal Earth le aree sono corrette: i cerchi di Tissot diventano ellissi della stessa area.",
       "visual_intent": "Morphing reale da Mercatore a Equal Earth sugli stessi poligoni, con cerchi di Tissot.",
       "objects": ["mappa", "Groenlandia", "Africa", "Russia", "cerchi di Tissot"], "camera_behavior": "inquadratura mondiale, leggera deriva",
       "animation": "interpolazione vertice per vertice delle due proiezioni",

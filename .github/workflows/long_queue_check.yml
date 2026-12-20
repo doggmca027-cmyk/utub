@@ -78,25 +78,23 @@ jobs:
       - name: Python-пакеты (минимум)
         run: pip install requests jsonschema tzdata numpy pillow cryptography==51.0.1
 
-      # Читаем шифртекст из live-main как байты и расшифровываем расшифровщиком из checkout 1. Код из live-main не запускается.
+      # Шифртекст из live-main (stdin) расшифровывается штатной командой расшифровщика из checkout 1 (smudge: stdin → stdout, тот же интерфейс,
+      # что у git-фильтра). Код из live-main не запускается; Python-модули Shorts не импортируются.
       - name: Живая очередь — расшифровать копию (только чтение main)
         env:
           REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
         run: |
+          mkdir -p "$RUNNER_TEMP/live"
+          python -X utf8 scripts/repo_crypt.py smudge < live-main/data/videos.json > "$RUNNER_TEMP/live/videos.json"
+          chmod 400 "$RUNNER_TEMP/live/videos.json"
           python -X utf8 - <<'PY'
-          import hashlib, json, os, subprocess, sys
+          import hashlib, json, os, subprocess
           from pathlib import Path
-          sys.path.insert(0, "scripts")
-          import repo_crypt as rc  # из checkout 1 (long-opt)
-          src = Path("live-main/data/videos.json")
-          raw = src.read_bytes()
-          plain = rc.decrypt(raw, rc.load_master())
+          raw = Path("live-main/data/videos.json").read_bytes()
+          plain = Path(os.environ["LIVE_QUEUE"]).read_bytes()
+          assert plain != raw and not plain.startswith(b"\x00RCRYPT1"), "очередь не расшифрована"
           db = json.loads(plain.decode("utf-8"))
           assert isinstance(db, list), "очередь неожиданного формата"
-          out = Path(os.environ["LIVE_QUEUE"])
-          out.parent.mkdir(parents=True, exist_ok=True)
-          out.write_bytes(plain)
-          out.chmod(0o400)
           rev = subprocess.run(["git", "-C", "live-main", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
           state = {"cipher_sha": hashlib.sha256(raw).hexdigest(), "plain_sha": hashlib.sha256(plain).hexdigest(), "rev": rev, "records": len(db)}
           Path(os.environ["RUNNER_TEMP"], "live_state.json").write_text(json.dumps(state), encoding="utf-8")

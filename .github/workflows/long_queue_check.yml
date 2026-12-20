@@ -1,0 +1,149 @@
+# Long ↔ общая очередь публикаций: облачная проверка БЕЗ боевых записей. Только ручной запуск (workflow_dispatch), права только на чтение.
+#
+# Два раздельных checkout:
+#   1) КОД — явно ветка long-opt (ref: long-opt): все скрипты и тесты запускаются только из неё;
+#   2) ДАННЫЕ — main в изолированную папку live-main, только файл data/videos.json (sparse), только чтение. Из неё НЕ запускается ни Python,
+#      ни shell; в неё ничего не пишется; commit, push, reserve и sync к ней не применяются. Файл расшифровывается расшифровщиком из
+#      checkout 1 в копию в $RUNNER_TEMP и сверяется с исходником контрольной суммой в конце.
+# Единственный секрет — REPO_CRYPT_KEY (только расшифровка; в логи, артефакты и файлы не попадает). Ключей Upload-Post/YouTube здесь нет.
+# Что проверяется: тесты брони Long через публичный интерфейс reserve на ВРЕМЕННЫХ git-репозиториях внутри раннера (их origin — локальная
+# папка, настоящий remote недоступен: токен только на чтение и persist-credentials: false); охранник long_guard; дрейран по живой очереди
+# (слот Long считается в копии в памяти). В main ничего не пишется, в Upload-Post и YouTube ничего не отправляется, publishing_enabled не трогается.
+# Вывод дрейрана фильтруется: в публичный лог идут только «канал: OK/ОШИБКА» и итог, без слотов и содержимого очереди.
+name: long-queue-check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: long-queue-check
+  cancel-in-progress: false
+
+env:
+  GIT_TERMINAL_PROMPT: "0"
+  LIVE_QUEUE: ${{ runner.temp }}/live/videos.json
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Код — checkout 1, ветка long-opt (исполняемое только отсюда)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: long-opt
+          persist-credentials: false
+
+      - name: Ревизия кода (должна быть long-opt)
+        run: |
+          branch="$(git rev-parse --abbrev-ref HEAD)"
+          rev="$(git rev-parse HEAD)"
+          echo "код: ветка ${branch}, ревизия ${rev}"
+          echo "Код (исполняемое): ветка ${branch}, ревизия \`${rev}\`" >> "$GITHUB_STEP_SUMMARY"
+          git fetch --quiet origin long-opt
+          [ "$rev" = "$(git rev-parse FETCH_HEAD)" ] || { echo "::error::checkout не на вершине long-opt"; exit 1; }
+
+      # Репозиторий публичный: scripts/, config/, data/ лежат в git зашифрованными. Расшифровка — существующим секретом REPO_CRYPT_KEY (как в long_pilot.yml).
+      - name: Расшифровать код (секрет REPO_CRYPT_KEY)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан. Прогон остановлен."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Данные — checkout 2, main, только data/videos.json, только чтение
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: live-main
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout: data/videos.json
+          sparse-checkout-cone-mode: false
+
+      - name: Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Python-пакеты (минимум)
+        run: pip install requests jsonschema tzdata numpy pillow cryptography==51.0.1
+
+      # Читаем шифртекст из live-main как байты и расшифровываем расшифровщиком из checkout 1. Код из live-main не запускается.
+      - name: Живая очередь — расшифровать копию (только чтение main)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          python -X utf8 - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, "scripts")
+          import repo_crypt as rc  # из checkout 1 (long-opt)
+          src = Path("live-main/data/videos.json")
+          raw = src.read_bytes()
+          plain = rc.decrypt(raw, rc.load_master())
+          db = json.loads(plain.decode("utf-8"))
+          assert isinstance(db, list), "очередь неожиданного формата"
+          out = Path(os.environ["LIVE_QUEUE"])
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_bytes(plain)
+          out.chmod(0o400)
+          rev = subprocess.run(["git", "-C", "live-main", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+          state = {"cipher_sha": hashlib.sha256(raw).hexdigest(), "plain_sha": hashlib.sha256(plain).hexdigest(), "rev": rev, "records": len(db)}
+          Path(os.environ["RUNNER_TEMP"], "live_state.json").write_text(json.dumps(state), encoding="utf-8")
+          print(f"очередь main: ревизия {rev}, записей {len(db)}, sha256 {state['plain_sha'][:12]}…")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(f"Данные очереди (только чтение): main, ревизия `{rev}`, записей {len(db)}\n")
+          PY
+
+      - name: Тесты брони Long в общей очереди (временные git-репозитории)
+        run: python -X utf8 scripts/test_long_queue.py
+
+      - name: Тесты лимита суток и публикации (макет Upload-Post)
+        run: python -X utf8 scripts/test_long_schedule_limits.py
+
+      - name: Охранник Long (статическая проверка исходников)
+        run: |
+          python -X utf8 - <<'PY'
+          import sys
+          sys.path.insert(0, "scripts")
+          import long_guard as g
+          p = g.scan_sources()
+          print("нарушений:", len(p), p)
+          sys.exit(1 if p else 0)
+          PY
+
+      # Только чтение копии очереди. В лог — лишь статус по каналам (слоты и содержимое очереди в публичный лог не выводятся).
+      - name: Дрейран по живой очереди main (только чтение)
+        shell: bash
+        run: |
+          python -X utf8 scripts/test_long_queue_dryrun.py --queue "$LIVE_QUEUE" \
+            | sed -E -n 's/^(it|us|as|ases|gm) \[[^]]*\]: .*-> (OK|ОШИБКА)$/\1: \2/p; s/^(ИТОГ: .*)$/\1/p; s/^очередь: ([0-9]+) записей.*$/очередь: \1 записей/p'
+
+      - name: Очередь не изменена (контрольные суммы, git status, ревизии)
+        run: |
+          python -X utf8 - <<'PY'
+          import hashlib, json, os, subprocess, sys
+          from pathlib import Path
+          st = json.loads(Path(os.environ["RUNNER_TEMP"], "live_state.json").read_text(encoding="utf-8"))
+          cipher = hashlib.sha256(Path("live-main/data/videos.json").read_bytes()).hexdigest()
+          plain = hashlib.sha256(Path(os.environ["LIVE_QUEUE"]).read_bytes()).hexdigest()
+          g = lambda *a: subprocess.run(["git", "-C", "live-main", *a], capture_output=True, text=True, check=True).stdout.strip()
+          problems = []
+          if cipher != st["cipher_sha"]: problems.append("шифртекст очереди в live-main изменился")
+          if plain != st["plain_sha"]: problems.append("расшифрованная копия очереди изменилась")
+          if g("status", "--porcelain"): problems.append("git status live-main не пуст")
+          if g("rev-parse", "HEAD") != st["rev"]: problems.append("ревизия live-main изменилась")
+          print("очередь не изменена:" , "ДА" if not problems else problems)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write("Очередь не изменена: " + ("да" if not problems else "НЕТ " + "; ".join(problems)) + "\n")
+          sys.exit(1 if problems else 0)
+          PY

@@ -7,13 +7,9 @@
 #   кэша Actions и рендерит только изменившееся. Если один шард упал — остальные не отменяются, а повтор доснимает недостающее.
 name: long-pilot
 
+# Проект ЗАФИКСИРОВАН (it_mappe): входных параметров нет, передать другой проект при запуске нельзя. Все три стадии берут его из env.PROJECT.
 on:
   workflow_dispatch:
-    inputs:
-      project:
-        description: "Проект из video_long/content (по умолчанию it_mappe)"
-        default: "it_mappe"
-        required: true
 
 permissions:
   contents: read
@@ -23,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PROJECT: ${{ inputs.project }}
+  PROJECT: "it_mappe"
   SHARDS: "4"
 
 jobs:
@@ -71,9 +67,9 @@ jobs:
       - name: Артефакт подготовки (план, факты, голос)
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: prep-${{ inputs.project }}
+          name: prep-${{ env.PROJECT }}
           path: |
-            out/long/pilot/${{ inputs.project }}/**
+            out/long/pilot/${{ env.PROJECT }}/**
             out/long/cache/tts/**
           if-no-files-found: error
           retention-days: 3
@@ -133,7 +129,7 @@ jobs:
       - name: Взять результат подготовки
         uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
         with:
-          name: prep-${{ inputs.project }}
+          name: prep-${{ env.PROJECT }}
           path: out/long
 
       # Кэш клипов сцен между запусками. Ключ содержит хеш всего, что влияет на картинку; точное попадание не нужно —
@@ -142,9 +138,9 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: out/long/cache/scenes
-          key: long-scenes-${{ inputs.project }}-${{ hashFiles('video_long/src/**', 'video_long/render_scenes.mjs', 'video_long/package-lock.json') }}-s${{ matrix.shard }}-${{ github.run_id }}
+          key: long-scenes-${{ env.PROJECT }}-${{ hashFiles('video_long/src/**', 'video_long/render_scenes.mjs', 'video_long/package-lock.json') }}-s${{ matrix.shard }}-${{ github.run_id }}
           restore-keys: |
-            long-scenes-${{ inputs.project }}-${{ hashFiles('video_long/src/**', 'video_long/render_scenes.mjs', 'video_long/package-lock.json') }}-s${{ matrix.shard }}-
+            long-scenes-${{ env.PROJECT }}-${{ hashFiles('video_long/src/**', 'video_long/render_scenes.mjs', 'video_long/package-lock.json') }}-s${{ matrix.shard }}-
 
       - name: Рендер шарда ${{ matrix.shard }} из 4
         env:
@@ -157,19 +153,19 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: out/long/cache/scenes
-          key: long-scenes-${{ inputs.project }}-${{ hashFiles('video_long/src/**', 'video_long/render_scenes.mjs', 'video_long/package-lock.json') }}-s${{ matrix.shard }}-${{ github.run_id }}
+          key: long-scenes-${{ env.PROJECT }}-${{ hashFiles('video_long/src/**', 'video_long/render_scenes.mjs', 'video_long/package-lock.json') }}-s${{ matrix.shard }}-${{ github.run_id }}
 
       - name: Артефакт — клипы шарда
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: clips-${{ inputs.project }}-${{ matrix.shard }}
+          name: clips-${{ env.PROJECT }}-${{ matrix.shard }}
           path: |
             out/long/cache/scenes/*.mp4
             !out/long/cache/scenes/*.part.mp4
-            out/long/pilot/${{ inputs.project }}/report/render*.json
-            out/long/pilot/${{ inputs.project }}/report/cache_stats*.json
-            out/long/pilot/${{ inputs.project }}/report/timings*.json
+            out/long/pilot/${{ env.PROJECT }}/report/render*.json
+            out/long/pilot/${{ env.PROJECT }}/report/cache_stats*.json
+            out/long/pilot/${{ env.PROJECT }}/report/timings*.json
           if-no-files-found: warn
           retention-days: 3
 
@@ -217,20 +213,20 @@ jobs:
       - name: Взять результат подготовки
         uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
         with:
-          name: prep-${{ inputs.project }}
+          name: prep-${{ env.PROJECT }}
           path: out/long
 
       - name: Взять клипы всех шардов
         uses: actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3 # v8.0.0
         with:
-          pattern: clips-${{ inputs.project }}-*
+          pattern: clips-${{ env.PROJECT }}-*
           path: out/long/clips_in
 
       - name: Разложить клипы по кэшу сцен
         run: |
-          mkdir -p out/long/cache/scenes out/long/pilot/${{ inputs.project }}/report/shards
+          mkdir -p out/long/cache/scenes out/long/pilot/${{ env.PROJECT }}/report/shards
           find out/long/clips_in -name '*.mp4' -exec mv {} out/long/cache/scenes/ \;
-          find out/long/clips_in -name '*.json' -exec cp --backup=numbered {} out/long/pilot/${{ inputs.project }}/report/shards/ \;
+          find out/long/clips_in -name '*.json' -exec cp --backup=numbered {} out/long/pilot/${{ env.PROJECT }}/report/shards/ \;
           echo "клипов в кэше: $(ls out/long/cache/scenes/*.mp4 | wc -l)"
 
       - name: Звук, монтаж, QC
@@ -242,19 +238,19 @@ jobs:
       - name: Сводка размеров и времени
         if: always()
         run: |
-          du -sh out/long/pilot/${{ inputs.project }}/* 2>/dev/null || true
-          ls -la out/long/pilot/${{ inputs.project }}/final 2>/dev/null || true
+          du -sh out/long/pilot/${{ env.PROJECT }}/* 2>/dev/null || true
+          ls -la out/long/pilot/${{ env.PROJECT }}/final 2>/dev/null || true
           df -h . | tail -1
 
       - name: Артефакт — ролик, отчёты, кадры, лицензии
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: long-${{ inputs.project }}
+          name: long-${{ env.PROJECT }}
           path: |
-            out/long/pilot/${{ inputs.project }}/final/*.mp4
-            out/long/pilot/${{ inputs.project }}/report/**
-            out/long/pilot/${{ inputs.project }}/plan.json
-            out/long/pilot/${{ inputs.project }}/subs.ass
+            out/long/pilot/${{ env.PROJECT }}/final/*.mp4
+            out/long/pilot/${{ env.PROJECT }}/report/**
+            out/long/pilot/${{ env.PROJECT }}/plan.json
+            out/long/pilot/${{ env.PROJECT }}/subs.ass
           if-no-files-found: warn
           retention-days: 14

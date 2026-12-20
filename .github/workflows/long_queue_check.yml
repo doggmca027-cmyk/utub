@@ -24,7 +24,7 @@ concurrency:
 
 env:
   GIT_TERMINAL_PROMPT: "0"
-  LIVE_QUEUE: ${{ runner.temp }}/live/videos.json
+  # LIVE_QUEUE (копия очереди в $RUNNER_TEMP) задаётся шагом ниже через GITHUB_ENV: контекст runner на уровне workflow недоступен.
 
 jobs:
   check:
@@ -39,6 +39,7 @@ jobs:
 
       - name: Ревизия кода (должна быть long-opt)
         run: |
+          echo "LIVE_QUEUE=$RUNNER_TEMP/live/videos.json" >> "$GITHUB_ENV"
           branch="$(git rev-parse --abbrev-ref HEAD)"
           rev="$(git rev-parse HEAD)"
           echo "код: ветка ${branch}, ревизия ${rev}"

@@ -1,0 +1,175 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_verdict",
+ "story": "prediction",
+ "topic": "loggerhead_max vs macadamia",
+ "hook": "Can a loggerhead sea turtle crack a macadamia nut?",
+ "topic_score": 8,
+ "outcome": "holds",
+ "items": [
+  {
+   "name": "Loggerhead sea turtle",
+   "kind": "photo",
+   "photo_query": "loggerhead sea turtle",
+   "value": 180,
+   "unit": "kgf",
+   "note": "adult, shell ~90 cm"
+  },
+  {
+   "name": "Macadamia",
+   "kind": "photo",
+   "photo_query": "macadamia nut",
+   "value": 241,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Make your call first.",
+   "show": "YOUR CALL?",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Loggerhead sea turtle against a macadamia nut.",
+   "show": "BITE",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "The target: a macadamia nut.",
+   "show": "TARGET",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Real lab data from a published study.",
+   "show": "REAL DATA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Testing means slowly squeezing it between two plates.",
+   "show": "THE TEST",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "A gentle start. A light squeeze.",
+   "show": "27 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 27,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Pressure builds. A little more.",
+   "show": "54 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 54,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Now it is getting serious.",
+   "show": "81 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 81,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Stronger now. The numbers keep rising.",
+   "show": "108 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 108,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Nearly everything it has.",
+   "show": "135 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 135,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "One step from the limit.",
+   "show": "162 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 162,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Full power. The pressure is building.",
+   "show": "180 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 180,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Break or hold?",
+   "show": "BREAK OR HOLD?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "It holds! On average: 241 kilograms of force.",
+   "show": "AVERAGE: 241 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "Same test, new challenger…",
+ "metadata": {
+  "youtube_description": "Did you call it before the end?\nForce: Marshall et al. 2012. Threshold: Schüler et al. 2014.\nAnimation based on published measurements, not a live test.\n#animals #science",
+  "tags": [
+   "animals",
+   "force",
+   "science",
+   "Loggerhead sea turtle",
+   "Macadamia"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Loggerhead sea turtle: 1766 N (adult; ~90 cm straight carapace length)",
+   "source": "https://doi.org/10.1242/jeb.074385"
+  },
+  {
+   "claim": "Macadamia nut (in shell): 2364 N (SD ±645 (1719-3009); max 3926)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "as_v2_006",
+ "v1_id": "as_r006",
+ "version": 2,
+ "channel": "as",
+ "replaces": "as_022",
+ "voiced": true
+}

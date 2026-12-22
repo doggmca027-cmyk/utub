@@ -1,0 +1,175 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_attack",
+ "story": "anatomy",
+ "topic": "croc_cuban vs macadamia",
+ "hook": "Can a Cuban crocodile crack a macadamia nut?",
+ "topic_score": 8,
+ "outcome": "holds",
+ "items": [
+  {
+   "name": "Cuban crocodile",
+   "kind": "photo",
+   "photo_query": "cuban crocodile",
+   "value": 215,
+   "unit": "kgf",
+   "note": "adult avg, 2.1 m"
+  },
+  {
+   "name": "Macadamia",
+   "kind": "photo",
+   "photo_query": "macadamia nut",
+   "value": 241,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Measured at the back teeth.",
+   "show": "BACK TEETH",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Cuban crocodile versus a macadamia nut.",
+   "show": "BITE",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Facing a macadamia nut.",
+   "show": "TARGET",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Real lab data from a published study.",
+   "show": "REAL DATA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Testing means slowly squeezing it between two plates.",
+   "show": "THE TEST",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "A gentle start. A light squeeze.",
+   "show": "32 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 32,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Pressure builds. A little more.",
+   "show": "64 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 64,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Now it is getting serious.",
+   "show": "97 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 97,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Stronger now. The numbers keep rising.",
+   "show": "129 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 129,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Nearly everything it has.",
+   "show": "161 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 161,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "One step from the limit.",
+   "show": "194 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 194,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Full power. Nothing eased off.",
+   "show": "215 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 215,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Break or hold?",
+   "show": "BREAK OR HOLD?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "It holds! On average: 241 kilograms of force.",
+   "show": "AVERAGE: 241 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "And the next opponent is…",
+ "metadata": {
+  "youtube_description": "Did you call it before the end?\nForce: Erickson et al. 2012. Threshold: Schüler et al. 2014.\nAnimation based on published measurements, not a live test.\n#animals #science",
+  "tags": [
+   "animals",
+   "force",
+   "science",
+   "Cuban crocodile",
+   "Macadamia"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Cuban crocodile: 2107 N (adults; mean 2.14 m, 52 kg)",
+   "source": "https://doi.org/10.1371/journal.pone.0031781"
+  },
+  {
+   "claim": "Macadamia nut (in shell): 2364 N (SD ±645 (1719-3009); max 3926)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "as_v2_004",
+ "v1_id": "as_r004",
+ "version": 2,
+ "channel": "as",
+ "replaces": "as_009",
+ "voiced": true
+}

@@ -1,0 +1,132 @@
+{
+ "engine": "viral",
+ "format": "x_vs_y",
+ "topic": "Texas vs France area",
+ "hook": "Is Texas bigger than France?",
+ "topic_score": 9,
+ "structure": "setup_twist",
+ "hook_type": "challenge",
+ "items": [
+  {
+   "name": "Texas",
+   "kind": "photo",
+   "photo_query": "File:Flag of Texas.svg",
+   "value": 268596,
+   "unit": "sq mi",
+   "iso2": "us-tx"
+  },
+  {
+   "name": "France",
+   "kind": "flag",
+   "iso2": "fr",
+   "value": 213000,
+   "unit": "sq mi"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "One is just a single American state.",
+   "show": "ONE STATE",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "The other is a whole European country.",
+   "show": "A COUNTRY",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "France has Paris, the Alps and the Louvre.",
+   "show": "PARIS & ALPS",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Texas has cowboys, oil fields and endless highways.",
+   "show": "COWBOYS & OIL",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Your gut says a country must be bigger.",
+   "show": "YOUR GUT?",
+   "focus": -1
+  },
+  {
+   "role": "heat",
+   "say": "But a border does not decide size!",
+   "show": "SIZE ≠ BORDER",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "France holds about sixty eight million people.",
+   "show": "68 MILLION",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Texas holds far fewer, about thirty million.",
+   "show": "30 MILLION",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Think of it as pure land, mile by mile.",
+   "show": "PURE LAND",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Yet land area flips the whole story.",
+   "show": "LAND AREA",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "Texas is bigger by fifty five thousand square miles!",
+   "show": "TEXAS WINS",
+   "focus": 0
+  }
+ ],
+ "answer": 0,
+ "outro": "And the next state is…",
+ "metadata": {
+  "youtube_description": "Did you think a country beats a state?\n#geography #texas",
+  "tags": [
+   "texas",
+   "france",
+   "geography",
+   "area"
+  ],
+  "first_comment": "Which state should we measure next?"
+ },
+ "facts": [
+  {
+   "claim": "Texas total area is 268,596 square miles",
+   "source": "https://en.wikipedia.org/wiki/Texas"
+  },
+  {
+   "claim": "Metropolitan France covers about 213,000 square miles",
+   "source": "https://en.wikipedia.org/wiki/Metropolitan_France"
+  },
+  {
+   "claim": "France has about 68 million people",
+   "source": "https://en.wikipedia.org/wiki/Demographics_of_France"
+  },
+  {
+   "claim": "Texas has about 30 million people",
+   "source": "https://en.wikipedia.org/wiki/Texas"
+  }
+ ],
+ "id": "us_v4_001",
+ "channel": "us",
+ "replaces": "us_048",
+ "created": "2026-12-20",
+ "v1_id": "us_r001",
+ "version": 4,
+ "cine": true,
+ "v_src": "us_v2_001"
+}

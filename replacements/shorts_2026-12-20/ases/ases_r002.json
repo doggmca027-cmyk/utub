@@ -1,0 +1,175 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_meter",
+ "story": "prediction",
+ "topic": "macaw_scarlet vs pecan",
+ "hook": "¿Puede una guacamaya roja romper una nuez pecana?",
+ "topic_score": 8,
+ "outcome": "holds",
+ "items": [
+  {
+   "name": "Guacamaya roja",
+   "kind": "photo",
+   "photo_query": "scarlet macaw",
+   "value": 23,
+   "unit": "kgf",
+   "note": "promedio de 5 aves, 1 kg"
+  },
+  {
+   "name": "Nuez pecana",
+   "kind": "photo",
+   "photo_query": "pecan",
+   "value": 33,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Haz tu apuesta.",
+   "show": "¿TU APUESTA?",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Guacamaya roja contra una nuez pecana.",
+   "show": "PICO",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Su objetivo: una nuez pecana.",
+   "show": "OBJETIVO",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Un inicio suave. Un apretón ligero.",
+   "show": "3 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 3,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "La presión sube. Un poco más.",
+   "show": "6 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 6,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Ahora va en serio.",
+   "show": "9 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 9,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "La presión sube rápido.",
+   "show": "12 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 12,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Más fuerte. Los números no paran.",
+   "show": "15 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 15,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Casi todo lo que tiene.",
+   "show": "18 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 18,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "A un paso del límite.",
+   "show": "21 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 21,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Fuerza máxima. Nada afloja.",
+   "show": "23 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 23,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "¿Se rompe o aguanta?",
+   "show": "¿ROMPE O AGUANTA?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "¡Ni un rasguño! De media: 33 kilogramos de fuerza.",
+   "show": "DE MEDIA: 33 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "Ahora imagina algo más grande…",
+ "metadata": {
+  "youtube_description": "¿Acertaste antes del final?\nFuerza: Harrison et al. 2024. Umbral: Schüler et al. 2014.\nAnimación basada en mediciones publicadas, no una prueba real.\n#animales #ciencia",
+  "tags": [
+   "animales",
+   "fuerza",
+   "ciencia",
+   "Guacamaya roja",
+   "Nuez pecana"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Scarlet macaw: 225 N (species mean; mean mass 1001 g)",
+   "source": "https://doi.org/10.1111/joa.14144"
+  },
+  {
+   "claim": "Pecan (in shell): 323 N (SD ±114; max 433)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "ases_r002",
+ "channel": "ases",
+ "replaces": "ases_009",
+ "structure": "escalation_ladder",
+ "hook_type": "challenge",
+ "duration_type": "duel",
+ "created": "2026-12-20"
+}

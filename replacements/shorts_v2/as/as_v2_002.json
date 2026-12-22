@@ -1,0 +1,175 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_meter",
+ "story": "prediction",
+ "topic": "macaw_greenwinged vs hazelnut",
+ "hook": "Can a green-winged macaw crack a hazelnut?",
+ "topic_score": 8,
+ "outcome": "holds",
+ "items": [
+  {
+   "name": "Green-winged macaw",
+   "kind": "photo",
+   "photo_query": "green-winged macaw",
+   "value": 36,
+   "unit": "kgf",
+   "note": "average of 9 birds, 1.1 kg"
+  },
+  {
+   "name": "Hazelnut",
+   "kind": "photo",
+   "photo_query": "hazelnut",
+   "value": 44,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Make your call first.",
+   "show": "YOUR CALL?",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Green-winged macaw versus a hazelnut.",
+   "show": "BEAK",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Up against a hazelnut.",
+   "show": "TARGET",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Real lab data from a published study.",
+   "show": "REAL DATA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Testing means slowly squeezing it between two plates.",
+   "show": "THE TEST",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Warm-up. Barely any force yet.",
+   "show": "5 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 5,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Stepping it up. The grip tightens.",
+   "show": "11 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 11,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Halfway there. Watch the counter.",
+   "show": "16 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 16,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "The pressure is climbing fast.",
+   "show": "22 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 22,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Almost at full power now.",
+   "show": "27 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 27,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "The counter is close to its maximum.",
+   "show": "32 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 32,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Full power. The pressure is building.",
+   "show": "36 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 36,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Break or hold?",
+   "show": "BREAK OR HOLD?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "Not a scratch! On average: 44 kilograms of force.",
+   "show": "AVERAGE: 44 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "Same test, new challenger…",
+ "metadata": {
+  "youtube_description": "Did you call it before the end?\nForce: Harrison et al. 2024. Threshold: Schüler et al. 2014 (+ Valentini et al. 2006).\nAnimation based on published measurements, not a live test.\n#animals #science",
+  "tags": [
+   "animals",
+   "force",
+   "science",
+   "Green-winged macaw",
+   "Hazelnut"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Green-winged macaw: 350 N (species mean; mean mass 1141 g)",
+   "source": "https://doi.org/10.1111/joa.14144"
+  },
+  {
+   "claim": "Hazelnut (in shell): 431 N (SD ±127; max 729; 149-769 across varieties and axes)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "as_v2_002",
+ "v1_id": "as_r002",
+ "version": 2,
+ "channel": "as",
+ "replaces": "as_007",
+ "voiced": true
+}

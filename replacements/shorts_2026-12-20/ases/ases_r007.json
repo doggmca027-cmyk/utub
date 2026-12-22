@@ -1,0 +1,175 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_meter",
+ "story": "anatomy",
+ "topic": "mantis_peacock_min vs pecan",
+ "hook": "¿Puede el golpe más débil de un camarón mantis romper una nuez pecana?",
+ "topic_score": 8,
+ "outcome": "break",
+ "items": [
+  {
+   "name": "Camarón mantis pavo real",
+   "kind": "photo",
+   "photo_query": "peacock mantis shrimp",
+   "value": 41,
+   "unit": "kgf",
+   "note": "golpe más débil registrado"
+  },
+  {
+   "name": "Nuez pecana",
+   "kind": "photo",
+   "photo_query": "pecan",
+   "value": 33,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Medido en el garrote de golpe.",
+   "show": "GARROTE",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Camarón mantis pavo real contra una nuez pecana.",
+   "show": "GOLPE",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Su objetivo: una nuez pecana.",
+   "show": "OBJETIVO",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Calentamiento. Casi sin fuerza todavía.",
+   "show": "4 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 4,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Subimos un escalón. El agarre se aprieta.",
+   "show": "8 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 8,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "A mitad de camino. Mira el contador.",
+   "show": "13 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 13,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Más fuerte. Los números no paran.",
+   "show": "17 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 17,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "La presión sube rápido.",
+   "show": "21 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 21,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Ya casi a fuerza máxima.",
+   "show": "25 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 25,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "El contador está cerca del máximo.",
+   "show": "30 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 30,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Fuerza máxima. La presión no deja de subir.",
+   "show": "41 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 41,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "¿Se rompe o aguanta?",
+   "show": "¿ROMPE O AGUANTA?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "¡Crac! De media: 33 kilogramos de fuerza.",
+   "show": "DE MEDIA: 33 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "Y el próximo rival es…",
+ "metadata": {
+  "youtube_description": "¿Acertaste antes del final?\nFuerza: Patek & Caldwell 2005. Umbral: Schüler et al. 2014.\nAnimación basada en mediciones publicadas, no una prueba real.\n#animales #ciencia",
+  "tags": [
+   "animales",
+   "fuerza",
+   "ciencia",
+   "Camarón mantis pavo real",
+   "Nuez pecana"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Peacock mantis shrimp: 400 N (low end of recorded impact range 400-1501 N)",
+   "source": "https://doi.org/10.1242/jeb.01831"
+  },
+  {
+   "claim": "Pecan (in shell): 323 N (SD ±114; max 433)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "ases_r007",
+ "channel": "ases",
+ "replaces": "ases_026",
+ "structure": "escalation_ladder",
+ "hook_type": "challenge",
+ "duration_type": "duel",
+ "created": "2026-12-20"
+}

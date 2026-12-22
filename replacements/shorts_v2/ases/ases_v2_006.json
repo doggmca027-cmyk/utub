@@ -1,0 +1,180 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_attack",
+ "story": "escalate",
+ "topic": "croc_nile vs macadamia",
+ "hook": "¿Puede un cocodrilo del Nilo romper una nuez de macadamia?",
+ "topic_score": 8,
+ "outcome": "break",
+ "items": [
+  {
+   "name": "Cocodrilo del Nilo",
+   "kind": "photo",
+   "photo_query": "nile crocodile",
+   "value": 310,
+   "unit": "kgf",
+   "note": "adulto prom., 2,5 m"
+  },
+  {
+   "name": "Macadamia",
+   "kind": "photo",
+   "photo_query": "macadamia nut",
+   "value": 241,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Cocodrilo del Nilo contra una nuez de macadamia.",
+   "show": "MORDIDA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Un inicio suave. Un apretón ligero.",
+   "show": "31 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 31,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "La presión sube. Un poco más.",
+   "show": "62 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 62,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Ahora va en serio.",
+   "show": "93 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 93,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Contra una nuez de macadamia.",
+   "show": "OBJETIVO",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Datos reales de laboratorio, de un estudio científico publicado.",
+   "show": "DATOS REALES",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "La prueba: presión lenta entre dos placas metálicas.",
+   "show": "LA PRUEBA",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "La presión sube rápido.",
+   "show": "124 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 124,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Más fuerte. Los números no paran.",
+   "show": "155 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 155,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Casi todo lo que tiene.",
+   "show": "186 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 186,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "A un paso del límite.",
+   "show": "217 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 217,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Fuerza máxima. La presión aumenta.",
+   "show": "310 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 310,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "¿Se rompe o aguanta?",
+   "show": "¿ROMPE O AGUANTA?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "¡Crac! De media: 241 kilogramos de fuerza.",
+   "show": "DE MEDIA: 241 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "Misma prueba, otro reto…",
+ "metadata": {
+  "youtube_description": "¿Acertaste antes del final?\nFuerza: Erickson et al. 2012. Umbral: Schüler et al. 2014.\nAnimación basada en mediciones publicadas, no una prueba real.\n#animales #ciencia",
+  "tags": [
+   "animales",
+   "fuerza",
+   "ciencia",
+   "Cocodrilo del Nilo",
+   "Macadamia"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Nile crocodile: 3043 N (adults; mean 2.50 m, 86 kg)",
+   "source": "https://doi.org/10.1371/journal.pone.0031781"
+  },
+  {
+   "claim": "Macadamia nut (in shell): 2364 N (SD ±645 (1719-3009); max 3926)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "ases_v2_006",
+ "v1_id": "ases_r006",
+ "version": 2,
+ "channel": "ases",
+ "replaces": "ases_025",
+ "voiced": true
+}

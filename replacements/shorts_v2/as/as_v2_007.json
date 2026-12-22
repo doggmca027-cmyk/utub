@@ -1,0 +1,180 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_attack",
+ "story": "escalate",
+ "topic": "alligator_chinese vs almond",
+ "hook": "Can a Chinese alligator crack an almond in its shell?",
+ "topic_score": 8,
+ "outcome": "break",
+ "items": [
+  {
+   "name": "Chinese alligator",
+   "kind": "photo",
+   "photo_query": "chinese alligator",
+   "value": 110,
+   "unit": "kgf",
+   "note": "adult avg, 1.5 m"
+  },
+  {
+   "name": "Almond",
+   "kind": "photo",
+   "photo_query": "almond",
+   "value": 91,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Chinese alligator versus an almond.",
+   "show": "BITE",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "A gentle start. A light squeeze.",
+   "show": "12 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 12,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Pressure builds. A little more.",
+   "show": "23 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 23,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Now it is getting serious.",
+   "show": "35 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 35,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Facing an almond.",
+   "show": "TARGET",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Real lab data from a published study.",
+   "show": "REAL DATA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Testing means slowly squeezing it between two plates.",
+   "show": "THE TEST",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "The pressure is climbing fast.",
+   "show": "47 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 47,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Stronger now. The numbers keep rising.",
+   "show": "58 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 58,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Nearly everything it has.",
+   "show": "70 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 70,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "One step from the limit.",
+   "show": "82 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 82,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Full power. The pressure keeps rising.",
+   "show": "110 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 110,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Break or hold?",
+   "show": "BREAK OR HOLD?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "Snap! On average: 91 kilograms of force.",
+   "show": "AVERAGE: 91 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "Same test, new challenger…",
+ "metadata": {
+  "youtube_description": "Did you call it before the end?\nForce: Erickson et al. 2012. Threshold: Schüler et al. 2014.\nAnimation based on published measurements, not a live test.\n#animals #science",
+  "tags": [
+   "animals",
+   "force",
+   "science",
+   "Chinese alligator",
+   "Almond"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Chinese alligator: 1084 N (adults; mean 1.50 m, 14 kg)",
+   "source": "https://doi.org/10.1371/journal.pone.0031781"
+  },
+  {
+   "claim": "Almond (in shell): 895 N (SD ±181; max 1221)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "as_v2_007",
+ "v1_id": "as_r007",
+ "version": 2,
+ "channel": "as",
+ "replaces": "as_023",
+ "voiced": true
+}

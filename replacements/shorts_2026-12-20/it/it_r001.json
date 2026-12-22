@@ -1,0 +1,123 @@
+{
+ "engine": "viral",
+ "format": "x_vs_y",
+ "topic": "Popolazione Italia e Spagna",
+ "hook": "Più abitanti: Italia o Spagna?",
+ "topic_score": 9,
+ "structure": "setup_twist",
+ "hook_type": "choice",
+ "items": [
+  {
+   "name": "Italia",
+   "kind": "flag",
+   "iso2": "it",
+   "value": 59,
+   "unit": "mln"
+  },
+  {
+   "name": "Spagna",
+   "kind": "flag",
+   "iso2": "es",
+   "value": 49,
+   "unit": "mln"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "La Spagna sembra molto più grande dell'Italia.",
+   "show": "SPAGNA PIÙ GRANDE?",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Ha più di una volta e mezza il territorio.",
+   "show": "TERRITORIO ×1,5",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Ma lo spazio non decide chi ha più persone.",
+   "show": "SPAZIO ≠ PERSONE",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Guarda i numeri veri, uno accanto all'altro.",
+   "show": "NUMERI VERI",
+   "focus": -1
+  },
+  {
+   "role": "heat",
+   "say": "Qui molti sbagliano la risposta, davvero!",
+   "show": "ATTENZIONE!",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Pensa a Roma, Milano, Napoli e Torino.",
+   "show": "CITTÀ ITALIANE",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Ora pensa a Madrid, Barcellona e Valencia.",
+   "show": "CITTÀ SPAGNOLE",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Qui conta chi vive davvero in quel territorio.",
+   "show": "CHI CI VIVE",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Eppure alla fine decidono solo i numeri.",
+   "show": "SOLO NUMERI",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Fai la tua scelta prima del finale.",
+   "show": "SCEGLI ORA",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "Vince l'Italia: quasi sessanta milioni contro quarantanove!",
+   "show": "ITALIA: 59 MLN",
+   "focus": 0
+  }
+ ],
+ "answer": 0,
+ "outro": "E contro la Francia…",
+ "metadata": {
+  "youtube_description": "Chi ha più abitanti tra Italia e Spagna? Dillo nei commenti!\n#italia #geografia",
+  "tags": [
+   "italia",
+   "spagna",
+   "abitanti",
+   "geografia"
+  ],
+  "first_comment": "Lo sapevi che l'Italia ha più abitanti?"
+ },
+ "facts": [
+  {
+   "claim": "L'Italia ha circa 59 milioni di abitanti",
+   "source": "https://en.wikipedia.org/wiki/Demographics_of_Italy"
+  },
+  {
+   "claim": "La Spagna ha circa 49 milioni di abitanti",
+   "source": "https://en.wikipedia.org/wiki/Demographics_of_Spain"
+  },
+  {
+   "claim": "La Spagna misura circa 506000 km², l'Italia circa 301000 km²",
+   "source": "https://en.wikipedia.org/wiki/Spain"
+  }
+ ],
+ "id": "it_r001",
+ "channel": "it",
+ "replaces": "it_058",
+ "created": "2026-12-20"
+}

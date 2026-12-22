@@ -1,0 +1,121 @@
+{
+ "engine": "viral",
+ "format": "x_vs_y",
+ "topic": "Superficie Italia e Francia",
+ "hook": "Più grande: Italia o Francia?",
+ "topic_score": 9,
+ "structure": "setup_twist",
+ "hook_type": "choice",
+ "items": [
+  {
+   "name": "Italia",
+   "kind": "flag",
+   "iso2": "it",
+   "value": 301,
+   "unit": "mila km²"
+  },
+  {
+   "name": "Francia",
+   "kind": "flag",
+   "iso2": "fr",
+   "value": 551,
+   "unit": "mila km²"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "L'Italia è lunga e piena di coste.",
+   "show": "ITALIA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "La Francia sembra un grande esagono.",
+   "show": "FRANCIA: ESAGONO",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Sulla mappa le due sembrano vicine.",
+   "show": "SULLA MAPPA",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "L'Italia ha Roma, le Alpi e il mare.",
+   "show": "ROMA E ALPI",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "La Francia ha Parigi, la Senna e il Rodano.",
+   "show": "PARIGI E LOIRA",
+   "focus": 1
+  },
+  {
+   "role": "heat",
+   "say": "Qui l'occhio inganna quasi tutti!",
+   "show": "ATTENZIONE!",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Metti i due territori uno sopra l'altro.",
+   "show": "SOVRAPPOSTI",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Conta solo la superficie, chilometro per chilometro.",
+   "show": "SOLO SUPERFICIE",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Una delle due è quasi il doppio dell'altra.",
+   "show": "QUASI IL DOPPIO",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Fai la tua scelta prima del finale.",
+   "show": "SCEGLI ORA",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "Vince la Francia: è quasi il doppio dell'Italia!",
+   "show": "FRANCIA: 551 MILA KM²",
+   "focus": 1
+  }
+ ],
+ "answer": 1,
+ "outro": "E contro la Germania…",
+ "metadata": {
+  "youtube_description": "Quale paese è più grande, Italia o Francia? Dillo nei commenti!\n#italia #geografia",
+  "tags": [
+   "italia",
+   "francia",
+   "superficie",
+   "geografia"
+  ],
+  "first_comment": "Lo sapevi che la Francia è quasi il doppio dell'Italia?"
+ },
+ "facts": [
+  {
+   "claim": "L'Italia misura circa 301000 km²",
+   "source": "https://en.wikipedia.org/wiki/Italy"
+  },
+  {
+   "claim": "La Francia metropolitana misura circa 551000 km²",
+   "source": "https://en.wikipedia.org/wiki/France"
+  }
+ ],
+ "created": "2026-12-21",
+ "id": "it_v4_002",
+ "channel": "it",
+ "version": 4,
+ "cine": true,
+ "v_src": "it_v3_002"
+}

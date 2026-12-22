@@ -94,7 +94,7 @@ jobs:
         run: |
           set +e
           last=$(date -u -d "$FIRST_DAY + $((DAYS)) days" +%F)
-          "$RC_PY" scripts/youtube_sync.py --from "$FIRST_DAY" --to "$last" --report "$RUNNER_TEMP/yt_sync.json" > "$RUNNER_TEMP/yt.txt"
+          "$RC_PY" scripts/youtube_sync.py --from "$FIRST_DAY" --to "$last" --detail --report "$RUNNER_TEMP/yt_sync.json" > "$RUNNER_TEMP/yt.txt"
           code=$?
           head -c 3000 "$RUNNER_TEMP/yt.txt"  # только счётчики по каналам (без названий роликов)
           { echo '### Сверка с YouTube (только чтение)'; echo '```'; head -c 6000 "$RUNNER_TEMP/yt.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

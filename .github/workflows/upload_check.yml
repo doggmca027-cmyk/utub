@@ -73,6 +73,7 @@ jobs:
           "$RC_PY" scripts/upload_plan.py --from "$FIRST_DAY" --days "$DAYS" > "$RUNNER_TEMP/plan.txt"
           code=$?
           { echo '### Репетиция загрузки Upload-Post (ничего не отправлено)'; echo '```'; cat "$RUNNER_TEMP/plan.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/plan.txt"  # в лог тоже: только слоты и имена файлов очереди, без тем и ключей
           if [ "$code" -ne 0 ]; then echo "::warning title=План::есть предупреждения (не хватает сценариев, лишние ролики или общий профиль) — см. Summary"; fi
           exit 0
 
@@ -95,5 +96,6 @@ jobs:
           last=$(date -u -d "$FIRST_DAY + $((DAYS)) days" +%F)
           "$RC_PY" scripts/youtube_sync.py --from "$FIRST_DAY" --to "$last" --report "$RUNNER_TEMP/yt_sync.json" > "$RUNNER_TEMP/yt.txt"
           code=$?
+          head -c 3000 "$RUNNER_TEMP/yt.txt"  # только счётчики по каналам (без названий роликов)
           { echo '### Сверка с YouTube (только чтение)'; echo '```'; head -c 6000 "$RUNNER_TEMP/yt.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit 0

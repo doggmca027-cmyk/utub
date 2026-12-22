@@ -1,0 +1,99 @@
+name: upload_check
+
+# РЕПЕТИЦИЯ загрузки через Upload-Post: ТОЛЬКО ВРУЧНУЮ, ТОЛЬКО ЧТЕНИЕ. Показывает, какие ролики очереди займут какие слоты (UTC и час канала) на выбранные дни.
+# Ключ UPLOAD_POST_API_KEY в этот workflow НЕ передаётся: отправить, спросить статус или историю Upload-Post отсюда физически нечем.
+# В репозиторий ничего не пишется (права contents: read), ничего не публикуется. Значения секретов не печатаются.
+# Настоящая загрузка — только daily.yml (режим publish) и только после отдельного разрешения владельца; см. docs/UPLOAD_POST_2026-12-24.md.
+on:
+  workflow_dispatch:
+    inputs:
+      first_day:
+        description: "Первый день плана (ГГГГ-ММ-ДД)"
+        type: string
+        default: "2026-12-22"
+      days:
+        description: "Сколько дней показать"
+        type: string
+        default: "3"
+      verify_youtube:
+        description: "Заодно сверить с YouTube (только чтение: какие ролики реально запланированы, их publishAt). Нужны токены каналов"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upload-check
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Получить репозиторий (свежий main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ] || [ -z "$ARTIFACT_PASSWORD" ]; then
+            echo "::error title=Нет ключей::секреты REPO_CRYPT_KEY и ARTIFACT_PASSWORD должны быть заданы."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY -u ARTIFACT_PASSWORD "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+          echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Тесты репетиции (без сети)
+        run: $RC_PY scripts/test_upload_plan.py
+
+      - name: План загрузки (только чтение, без ключа Upload-Post)
+        env:
+          FIRST_DAY: ${{ inputs.first_day }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          set +e
+          "$RC_PY" scripts/upload_plan.py --from "$FIRST_DAY" --days "$DAYS" > "$RUNNER_TEMP/plan.txt"
+          code=$?
+          { echo '### Репетиция загрузки Upload-Post (ничего не отправлено)'; echo '```'; cat "$RUNNER_TEMP/plan.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -ne 0 ]; then echo "::warning title=План::есть предупреждения (не хватает сценариев, лишние ролики или общий профиль) — см. Summary"; fi
+          exit 0
+
+      # Сверка с YouTube — только по желанию и только чтение (videos.list: privacyStatus, publishAt). Токены каналов нужны для приватных запланированных
+      # роликов; без флага --apply-moves скрипт ничего в YouTube не меняет и не удаляет. Квота: ~1 единица на запрос списка.
+      - name: Сверка с YouTube (только чтение, по желанию)
+        if: inputs.verify_youtube == true
+        env:
+          FIRST_DAY: ${{ inputs.first_day }}
+          DAYS: ${{ inputs.days }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+        run: |
+          set +e
+          last=$(date -u -d "$FIRST_DAY + $((DAYS)) days" +%F)
+          "$RC_PY" scripts/youtube_sync.py --from "$FIRST_DAY" --to "$last" --report "$RUNNER_TEMP/yt_sync.json" > "$RUNNER_TEMP/yt.txt"
+          code=$?
+          { echo '### Сверка с YouTube (только чтение)'; echo '```'; head -c 6000 "$RUNNER_TEMP/yt.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit 0

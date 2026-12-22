@@ -1,0 +1,20 @@
+{
+  "name": "long-video-scenes",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Сцены Long (1920x1080): Remotion + Three.js + d3-geo. Отдельно от video/ (Shorts не затрагиваются).",
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "d3-geo": "^3.1.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.170.0"
+  }
+}

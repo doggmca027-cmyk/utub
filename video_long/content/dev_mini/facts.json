@@ -1,0 +1,10 @@
+{
+  "facts": [
+    {"id": "A_GRL", "kind": "area_row", "country": "Greenland", "claim": "superficie della Groenlandia"},
+    {"id": "AFRICA", "kind": "needle", "page": "Africa", "needles": ["At about 30.3 million km<sup>2</sup>"], "value": 30300000, "unit": "km2", "claim": "Africa"},
+    {"id": "SEC2_60", "kind": "math", "expr": "1/cos(radians(60))**2", "claim": "area a 60 gradi"}
+  ],
+  "derived": [
+    {"id": "AFR_OVER_GRL", "formula": "AFRICA / A_GRL", "claim": "rapporto"}
+  ]
+}

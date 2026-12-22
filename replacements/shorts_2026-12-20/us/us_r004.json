@@ -1,0 +1,115 @@
+{
+ "engine": "viral",
+ "format": "left_or_right",
+ "topic": "Which flag has a rifle",
+ "hook": "Which flag has a rifle?",
+ "topic_score": 9,
+ "structure": "twin_trap",
+ "hook_type": "challenge",
+ "items": [
+  {
+   "name": "Kenya",
+   "kind": "flag",
+   "iso2": "ke"
+  },
+  {
+   "name": "Mozambique",
+   "kind": "flag",
+   "iso2": "mz"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "One country put a weapon on its flag.",
+   "show": "A WEAPON?",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Both flags are African and both use red.",
+   "show": "BOTH AFRICAN",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Both also have a symbol right in the middle.",
+   "show": "CENTER SYMBOL",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "One shows a shield with two spears.",
+   "show": "SHIELD & SPEARS",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Make your guess before the end.",
+   "show": "YOUR GUESS",
+   "focus": -1
+  },
+  {
+   "role": "heat",
+   "say": "Careful, spears are weapons too!",
+   "show": "SPEARS COUNT?",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "But one flag shows a modern rifle.",
+   "show": "A MODERN RIFLE",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "The rifle is small, so look closely.",
+   "show": "LOOK CLOSELY",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "It sits beside a book and a hoe.",
+   "show": "BOOK & HOE",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "That rifle is a Kalashnikov.",
+   "show": "AK-47",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "A real rifle! That is Mozambique.",
+   "show": "MOZAMBIQUE",
+   "focus": 1
+  }
+ ],
+ "answer": 1,
+ "outro": "And the other flag has…",
+ "metadata": {
+  "youtube_description": "Did you find the rifle in time?\n#flags #quiz",
+  "tags": [
+   "flags",
+   "mozambique",
+   "kenya",
+   "quiz"
+  ],
+  "first_comment": "Which flag surprised you most?"
+ },
+ "facts": [
+  {
+   "claim": "The flag of Mozambique features an AK-47 assault rifle, a book and a hoe",
+   "source": "https://en.wikipedia.org/wiki/Flag_of_Mozambique"
+  },
+  {
+   "claim": "The flag of Kenya shows a shield and two crossed spears",
+   "source": "https://en.wikipedia.org/wiki/Flag_of_Kenya"
+  }
+ ],
+ "id": "us_r004",
+ "channel": "us",
+ "replaces": "us_053",
+ "created": "2026-12-20"
+}

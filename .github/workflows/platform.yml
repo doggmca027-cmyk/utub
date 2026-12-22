@@ -1,0 +1,487 @@
+name: platform
+
+# УНИВЕРСАЛЬНАЯ ПЛАТФОРМА В ОБЛАКЕ (docs/UNIVERSAL_PLATFORM.md, раздел 17). Компьютер владельца не нужен: всё идёт на раннере GitHub Actions.
+# Один workflow, пять задач (task):
+#   production — Scheduled Production: исследование → темы → сценарии → озвучка → рендер → QC → метаданные → заполнение data/queue/<канал>/ (только если очереди нужны ролики)
+#   health     — Queue Health Check: запас по каждому каналу (без рендера, без записи файлов); срочная нехватка запускает production в этом же прогоне
+#   learn      — Analytics Collection + Learning Update: метрики YouTube (только чтение), обучение по каналам по зрелым роликам
+#   recover    — Recovery: потерянные рендеры помечаются на повтор, зависшие партии закрываются (также выполняется в начале каждого production)
+#   all        — только вручную: health → production → learn
+# Расписание (UTC): production — пн/ср/пт 03:17; health — каждый день 05:47; learn — вторник 06:23. Не на ровный час (GitHub на ровных задерживает сильнее) и
+# вдали от daily.yml (09:17, 21:43) и comments.yml (09:00, 21:00). Три запуска в неделю — база, а не потолок: объём каждый раз считает scripts/queue_health.py
+# (запас ниже резерва — докупаем недостающее; достаточный — лишнего не производим; ниже минимума — срочный цикл в ближайшей ежедневной проверке).
+# Управляются платформой только каналы с channel.json → platform.autonomy.managed=true (новые, созданные add_channel.py). Старые каналы ведут weekly.yml/daily.yml.
+#
+# ПУБЛИКАЦИИ НЕТ: ключ Upload-Post в этот workflow не передаётся, daily.py/publish.py не вызываются, public_publishing выключен в config/autonomy.json.
+# Публичный репозиторий: данные в git зашифрованы (REPO_CRYPT_KEY), в лог идёт одна строка статуса (scripts/quiet.py), полные отчёты — в зашифрованный reports/.
+# ВНИМАНИЕ: расписание GitHub берёт из workflow на ветке по умолчанию (main). Пока файл не в main, облачный запуск невозможен (см. раздел «Активация»).
+on:
+  schedule:
+    - cron: "17 3 * * 1,3,5"
+    - cron: "47 5 * * *"
+    - cron: "23 6 * * 2"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Что сделать (production — только если очереди нужны ролики; ничего не публикуется ни в одном режиме)"
+        type: choice
+        options:
+          - health
+          - production
+          - learn
+          - recover
+          - all
+        default: health
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  CLAUDE_CODE_VERSION: "2.1.337"   # как в weekly.yml: версия, на которой проверены вызовы claude
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # ---------- лёгкая проверка: ни пакетов, ни рендера, ни записи в репозиторий ----------
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      task: ${{ steps.pick.outputs.task }}
+      produce: ${{ steps.decide.outputs.produce }}
+      learn: ${{ steps.decide.outputs.learn }}
+      recover: ${{ steps.decide.outputs.recover }}
+      need_total: ${{ steps.health.outputs.need_total }}
+    steps:
+      - name: Получить репозиторий (свежий main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Какая задача
+        id: pick
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_TASK: ${{ inputs.task }}
+        run: |
+          case "$SCHEDULE" in
+            "17 3 * * 1,3,5") task=production ;;
+            "47 5 * * *") task=health ;;
+            "23 6 * * 2") task=learn ;;
+            *) task="${INPUT_TASK:-health}" ;;
+          esac
+          echo "task=$task" >> "$GITHUB_OUTPUT"
+          echo "Задача: $task"
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ] || [ -z "$ARTIFACT_PASSWORD" ]; then
+            echo "::error title=Нет ключей::секреты REPO_CRYPT_KEY и ARTIFACT_PASSWORD должны быть заданы. Прогон остановлен, ничего не сделано."
+            exit 1
+          fi
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY -u ARTIFACT_PASSWORD "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Запас очереди по каналам (Queue Health Check)
+        id: health
+        run: python3 scripts/quiet.py health -- python3 scripts/queue_health.py --json
+
+      - name: Решение
+        id: decide
+        env:
+          TASK: ${{ steps.pick.outputs.task }}
+          NEED: ${{ steps.health.outputs.produce_needed }}
+          URGENT: ${{ steps.health.outputs.urgent }}
+        run: |
+          produce=false; learn=false; recover=false
+          case "$TASK" in
+            production) [ "$NEED" = "true" ] && produce=true ;;
+            health)     [ "$URGENT" = "true" ] && produce=true ;;   # ежедневная проверка запускает производство только при срочной нехватке
+            learn)      learn=true ;;
+            recover)    recover=true ;;
+            all)        learn=true; [ "$NEED" = "true" ] && produce=true ;;
+          esac
+          echo "produce=$produce" >> "$GITHUB_OUTPUT"
+          echo "learn=$learn" >> "$GITHUB_OUTPUT"
+          echo "recover=$recover" >> "$GITHUB_OUTPUT"
+          echo "### Платформа: задача $TASK" >> "$GITHUB_STEP_SUMMARY"
+          echo "- нужно произвести: ${{ steps.health.outputs.need_total }}; срочно: $URGENT; производство: $produce; обучение: $learn" >> "$GITHUB_STEP_SUMMARY"
+
+  # ---------- производство: тяжёлое окружение только когда очереди нужны ролики ----------
+  production:
+    needs: plan
+    if: needs.plan.outputs.produce == 'true' || needs.plan.outputs.recover == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    # одна запись в main за раз вместе с daily/weekly (общая группа): данные не конфликтуют
+    concurrency:
+      group: daily-publish
+      cancel-in-progress: false
+    steps:
+      - name: Получить репозиторий (свежий main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ] || [ -z "$ARTIFACT_PASSWORD" ]; then
+            echo "::error title=Нет ключей::секреты REPO_CRYPT_KEY и ARTIFACT_PASSWORD должны быть заданы. Прогон остановлен, ничего не сделано."
+            exit 1
+          fi
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY -u ARTIFACT_PASSWORD "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
+          echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Восстановление после обрыва (Recovery)
+        id: recover
+        run: python3 scripts/quiet.py recover -- python3 scripts/platform_cloud.py recover --report out/recover.json
+
+      - name: Системные пакеты (ffmpeg, espeak-ng, шрифт Noto Color Emoji, библиотеки браузера Remotion)
+        id: apt
+        if: needs.plan.outputs.produce == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-noto-color-emoji \
+            libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev \
+            libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          ffmpeg -version > /dev/null
+
+      - name: Python 3.12
+        id: py
+        if: needs.plan.outputs.produce == 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Python-пакеты (torch — лёгкая сборка для процессора, остальное из requirements.txt)
+        id: pydeps
+        if: needs.plan.outputs.produce == 'true'
+        run: |
+          python -m pip install torch==2.6.0 --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+
+      - name: Node 24
+        id: node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+
+      - name: Node-пакеты
+        id: npmdeps
+        if: needs.plan.outputs.produce == 'true'
+        working-directory: video
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Кэш браузера Remotion
+        id: browsercache
+        if: needs.plan.outputs.produce == 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: video/node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('video/package-lock.json') }}
+
+      - name: Браузер Remotion
+        id: browser
+        if: needs.plan.outputs.produce == 'true'
+        working-directory: video
+        run: npx remotion browser ensure
+
+      - name: Сохранить кэш браузера
+        if: needs.plan.outputs.produce == 'true' && steps.browser.outcome == 'success' && steps.browsercache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: video/node_modules/.remotion
+          key: remotion-browser-${{ runner.os }}-${{ hashFiles('video/package-lock.json') }}
+
+      - name: Ключ кэша моделей
+        id: modelkey
+        if: needs.plan.outputs.produce == 'true'
+        run: echo "key=models-$(python scripts/fetch_models.py --key | tail -n 1)" >> "$GITHUB_OUTPUT"
+
+      - name: Кэш моделей
+        id: modelcache
+        if: needs.plan.outputs.produce == 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models
+          key: ${{ steps.modelkey.outputs.key }}
+          restore-keys: models-
+
+      - name: Модели (whisper small и запасные голоса Kokoro)
+        id: models
+        if: needs.plan.outputs.produce == 'true'
+        run: python scripts/fetch_models.py
+
+      - name: Сохранить кэш моделей
+        if: needs.plan.outputs.produce == 'true' && steps.models.outcome == 'success' && steps.modelcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models
+          key: ${{ steps.modelkey.outputs.key }}
+
+      - name: Claude Code CLI
+        id: claudecli
+        if: needs.plan.outputs.produce == 'true'
+        run: |
+          npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          claude --version
+
+      - name: Доверие Claude Code к папке проекта
+        id: trust
+        if: needs.plan.outputs.produce == 'true'
+        run: python3 scripts/quiet.py trust -- python3 scripts/cloud.py trust
+
+      - name: "Хук под pwsh (обёртка powershell.exe → pwsh) и самопроверка"
+        id: hookself
+        if: needs.plan.outputs.produce == 'true'
+        run: |
+          pwsh --version
+          sudo tee /usr/local/bin/powershell.exe > /dev/null <<'WRAP'
+          #!/usr/bin/env bash
+          args=()
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              -ExecutionPolicy|-ep|-ex) shift; [ $# -gt 0 ] && shift ;;
+              *) args+=("$1"); shift ;;
+            esac
+          done
+          exec pwsh "${args[@]}"
+          WRAP
+          sudo chmod +x /usr/local/bin/powershell.exe
+          python3 scripts/quiet.py hook-selftest -- python3 scripts/cloud.py hook-selftest
+
+      - name: Ключ шифрования файлом для следующих шагов (вне репозитория, права 600)
+        id: cryptkey
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
+
+      # Главный шаг. Публикации нет: Upload-Post в окружение не передаётся. Автору (claude) доступны только его токен и ключ чтения YouTube.
+      - name: "Scheduled Production (каналы по очереди, ошибка одного не останавливает остальных)"
+        id: produce
+        if: needs.plan.outputs.produce == 'true'
+        timeout-minutes: 200
+        env:
+          AUTONOMOUS_MODE: "true"
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          HF_HUB_OFFLINE: "1"
+        run: |
+          export REMOTION_CONCURRENCY="$(nproc)"
+          mkdir -p reports out
+          python3 scripts/quiet.py produce -- python scripts/platform_cloud.py produce --max-minutes 170 --report "reports/platform_$(date -u +%Y%m%d_%H%M).json"
+
+      - name: Сохранить данные в репозиторий (данные платформы без файлов облака; в git всё шифруется)
+        id: commit
+        if: always() && steps.unlock.outcome == 'success'
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          mkdir -p reports out/logs
+          # data/videos.json, data/quota.json, data/shorts и published меняет только daily.yml: здесь они исключены явно
+          git add -A -- data ideas logs reports ':!data/videos.json' ':!data/quota.json' ':!data/shorts' ':!published'
+          if git diff --cached --quiet; then
+            echo "Данные не менялись — коммит не нужен."
+            exit 0
+          fi
+          git commit -q -m "platform: производство и состояние (облако, без публикаций)"
+          ok=0
+          for i in 1 2 3; do
+            if git pull -q --rebase --autostash origin main >> out/logs/git.log 2>&1; then
+              if git push -q origin HEAD:main >> out/logs/git.log 2>&1; then ok=1; break; fi
+            elif [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              git rebase --abort
+              echo "::error title=Конфликт данных::конфликт данных, нужен человек (копия — в артефакте state-backup)"
+              exit 1
+            fi
+            echo "Сохранить не удалось (попытка $i из 3)."
+            if [ "$i" -lt 3 ]; then sleep $((i * 10)); fi
+          done
+          if [ "$ok" != "1" ]; then
+            grep -E '^(remote:|error:|fatal:| ! )' out/logs/git.log | tail -n 6 | sed 's/^/::warning title=git::/' || true
+            echo "::error title=Данные не сохранены::изменения остались только на раннере (смотри артефакт state-backup)"
+            exit 1
+          fi
+          echo "Данные сохранены в репозиторий."
+
+      - name: Копия данных на случай неудачного сохранения (архив с паролем)
+        id: backup
+        if: always() && steps.commit.outcome == 'failure'
+        env:
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          mkdir -p out/art/backup
+          "$RC_PY" scripts/artifact_pack.py pack out/art/backup/state.zip data ideas logs reports
+
+      - name: Копия данных — артефакт (архив с паролем)
+        if: always() && steps.backup.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: state-backup-${{ github.run_id }}
+          path: out/art/backup/state.zip
+          retention-days: 5
+
+      - name: "Итог в Summary (короткий статус; темы и тексты — только в зашифрованном reports/)"
+        if: always() && steps.unlock.outcome == 'success'
+        run: |
+          echo "### Платформа: производство" >> "$GITHUB_STEP_SUMMARY"
+          echo "- производство: ${{ steps.produce.outcome }}; сохранение данных: ${{ steps.commit.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- публикаций нет (Upload-Post в этом workflow не используется)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "Нужен человек? (красный прогон — когда не получилось ни у одного канала или данные не сохранены)"
+        if: always() && steps.unlock.outcome == 'success' && (steps.produce.outcome == 'failure' || steps.commit.outcome == 'failure')
+        run: |
+          echo "::error title=Нужен человек::производство платформы не завершилось (см. Summary и зашифрованный reports/)"
+          exit 1
+
+  # ---------- аналитика и обучение: метрики только читаются; без рендера ----------
+  learn:
+    # после production: оба пишут данные в main через общую группу daily-publish — вместе они не ждут одновременно (ожидающий прогон группы заменяется новым)
+    needs: [plan, production]
+    if: ${{ !cancelled() && needs.plan.outputs.learn == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    concurrency:
+      group: daily-publish
+      cancel-in-progress: false
+    steps:
+      - name: Получить репозиторий (свежий main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ] || [ -z "$ARTIFACT_PASSWORD" ]; then
+            echo "::error title=Нет ключей::секреты REPO_CRYPT_KEY и ARTIFACT_PASSWORD должны быть заданы. Прогон остановлен."
+            exit 1
+          fi
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY -u ARTIFACT_PASSWORD "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
+          echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Ключ шифрования файлом для следующих шагов (вне репозитория, права 600)
+        id: cryptkey
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
+
+      # Только чтение YouTube (Data API и Analytics). Токены каналов названы в channel.json → comments.refresh_secret; незаданный секрет — пустая строка.
+      - name: "Analytics Collection (метрики YouTube, только чтение)"
+        id: analytics
+        env:
+          AUTONOMOUS_MODE: "true"
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          YT_REFRESH_TOKEN_3: ${{ secrets.YT_REFRESH_TOKEN_3 }}
+          YT_REFRESH_TOKEN_4: ${{ secrets.YT_REFRESH_TOKEN_4 }}
+          YT_REFRESH_TOKEN_5: ${{ secrets.YT_REFRESH_TOKEN_5 }}
+          YT_REFRESH_TOKEN_6: ${{ secrets.YT_REFRESH_TOKEN_6 }}
+        run: |
+          mkdir -p reports out
+          python3 scripts/quiet.py analytics -- python3 scripts/platform_cloud.py analytics --report "reports/platform_analytics_$(date -u +%Y%m%d_%H%M).json"
+
+      - name: "Learning Update (по каналам, только по зрелым роликам)"
+        id: learning
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          AUTONOMOUS_MODE: "true"
+        run: |
+          mkdir -p reports out
+          python3 scripts/quiet.py learning -- python3 scripts/platform_cloud.py learning --report "reports/platform_learning_$(date -u +%Y%m%d_%H%M).json"
+
+      - name: Сохранить данные в репозиторий (данные платформы без файлов облака; в git всё шифруется)
+        id: commit
+        if: always() && steps.unlock.outcome == 'success'
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          mkdir -p reports out/logs
+          git add -A -- data ideas logs reports ':!data/videos.json' ':!data/quota.json' ':!data/shorts' ':!published'
+          if git diff --cached --quiet; then
+            echo "Данные не менялись — коммит не нужен."
+            exit 0
+          fi
+          git commit -q -m "platform: аналитика и обучение (облако, только чтение метрик)"
+          ok=0
+          for i in 1 2 3; do
+            if git pull -q --rebase --autostash origin main >> out/logs/git.log 2>&1; then
+              if git push -q origin HEAD:main >> out/logs/git.log 2>&1; then ok=1; break; fi
+            elif [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              git rebase --abort
+              echo "::error title=Конфликт данных::конфликт данных, нужен человек (копия — в артефакте state-backup)"
+              exit 1
+            fi
+            echo "Сохранить не удалось (попытка $i из 3)."
+            if [ "$i" -lt 3 ]; then sleep $((i * 10)); fi
+          done
+          if [ "$ok" != "1" ]; then
+            grep -E '^(remote:|error:|fatal:| ! )' out/logs/git.log | tail -n 6 | sed 's/^/::warning title=git::/' || true
+            echo "::error title=Данные не сохранены::изменения остались только на раннере (смотри артефакт state-backup)"
+            exit 1
+          fi
+          echo "Данные сохранены в репозиторий."
+
+      - name: Копия данных на случай неудачного сохранения (архив с паролем)
+        id: backup
+        if: always() && steps.commit.outcome == 'failure'
+        env:
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          mkdir -p out/art/backup
+          "$RC_PY" scripts/artifact_pack.py pack out/art/backup/state.zip data ideas logs reports
+
+      - name: Копия данных — артефакт (архив с паролем)
+        if: always() && steps.backup.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: state-backup-${{ github.run_id }}
+          path: out/art/backup/state.zip
+          retention-days: 5
+
+      - name: "Итог в Summary"
+        if: always() && steps.unlock.outcome == 'success'
+        run: |
+          echo "### Платформа: аналитика и обучение" >> "$GITHUB_STEP_SUMMARY"
+          echo "- аналитика: ${{ steps.analytics.outcome }}; обучение: ${{ steps.learning.outcome }}; сохранение: ${{ steps.commit.outcome }}" >> "$GITHUB_STEP_SUMMARY"

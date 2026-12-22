@@ -1,0 +1,175 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_attack",
+ "story": "anatomy",
+ "topic": "caiman_schneider vs almond",
+ "hook": "¿Puede un caimán de frente lisa romper una almendra con cáscara?",
+ "topic_score": 8,
+ "outcome": "break",
+ "items": [
+  {
+   "name": "Caimán de frente lisa",
+   "kind": "photo",
+   "photo_query": "schneider's dwarf caiman",
+   "value": 110,
+   "unit": "kgf",
+   "note": "adulto prom., 1,5 m"
+  },
+  {
+   "name": "Almendra",
+   "kind": "photo",
+   "photo_query": "almond",
+   "value": 91,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Medido en los dientes de atrás.",
+   "show": "DIENTES DE ATRÁS",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Caimán de frente lisa contra una almendra.",
+   "show": "MORDIDA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Frente a una almendra.",
+   "show": "OBJETIVO",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Datos reales de laboratorio, de un estudio científico publicado.",
+   "show": "DATOS REALES",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "La prueba: presión lenta entre dos placas metálicas.",
+   "show": "LA PRUEBA",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Calentamiento. Casi sin fuerza todavía.",
+   "show": "14 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 14,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Subimos un escalón. El agarre se aprieta.",
+   "show": "27 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 27,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "A mitad de camino. Mira el contador.",
+   "show": "41 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 41,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "La presión sube rápido.",
+   "show": "55 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 55,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Ya casi a fuerza máxima.",
+   "show": "68 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 68,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "El contador está cerca del máximo.",
+   "show": "82 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 82,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Fuerza máxima. La presión aumenta.",
+   "show": "110 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 110,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "¿Se rompe o aguanta?",
+   "show": "¿ROMPE O AGUANTA?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "¡Se parte! De media: 91 kilogramos de fuerza.",
+   "show": "DE MEDIA: 91 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "Ahora imagina algo más grande…",
+ "metadata": {
+  "youtube_description": "¿Acertaste antes del final?\nFuerza: Erickson et al. 2012. Umbral: Schüler et al. 2014.\nAnimación basada en mediciones publicadas, no una prueba real.\n#animales #ciencia",
+  "tags": [
+   "animales",
+   "fuerza",
+   "ciencia",
+   "Caimán de frente lisa",
+   "Almendra"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Schneider's dwarf caiman: 1082 N (adults; mean 1.50 m, 22 kg)",
+   "source": "https://doi.org/10.1371/journal.pone.0031781"
+  },
+  {
+   "claim": "Almond (in shell): 895 N (SD ±181; max 1221)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "ases_v2_004",
+ "v1_id": "ases_r004",
+ "version": 2,
+ "channel": "ases",
+ "replaces": "ases_011",
+ "voiced": true
+}

@@ -1,0 +1,175 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_meter",
+ "story": "anatomy",
+ "topic": "coconut_crab vs macadamia",
+ "hook": "Can a coconut crab crack a macadamia nut?",
+ "topic_score": 8,
+ "outcome": "holds",
+ "items": [
+  {
+   "name": "Coconut crab",
+   "kind": "photo",
+   "photo_query": "coconut crab",
+   "value": 180,
+   "unit": "kgf",
+   "note": "wild crab, up to 2.1 kg"
+  },
+  {
+   "name": "Macadamia",
+   "kind": "photo",
+   "photo_query": "macadamia nut",
+   "value": 241,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Measured at the claw.",
+   "show": "CLAW",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Coconut crab versus a macadamia nut.",
+   "show": "CLAW",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Facing a macadamia nut.",
+   "show": "TARGET",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Real lab data from a published study.",
+   "show": "REAL DATA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Testing means slowly squeezing it between two plates.",
+   "show": "THE TEST",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "A gentle start. A light squeeze.",
+   "show": "27 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 27,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Pressure builds. A little more.",
+   "show": "54 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 54,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Now it is getting serious.",
+   "show": "81 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 81,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Stronger now. The numbers keep rising.",
+   "show": "108 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 108,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Nearly everything it has.",
+   "show": "135 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 135,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "One step from the limit.",
+   "show": "162 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 162,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Full power. The pressure is building.",
+   "show": "180 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 180,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Break or hold?",
+   "show": "BREAK OR HOLD?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "Not a scratch! On average: 241 kilograms of force.",
+   "show": "AVERAGE: 241 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "What breaks next…",
+ "metadata": {
+  "youtube_description": "Did you call it before the end?\nForce: Oka et al. 2016. Threshold: Schüler et al. 2014.\nAnimation based on published measurements, not a live test.\n#animals #science",
+  "tags": [
+   "animals",
+   "force",
+   "science",
+   "Coconut crab",
+   "Macadamia"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Coconut crab: 1765 N (wild crabs 33-2120 g; size of the max crab not stated)",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5120803"
+  },
+  {
+   "claim": "Macadamia nut (in shell): 2364 N (SD ±645 (1719-3009); max 3926)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "as_v2_008",
+ "v1_id": "as_r008",
+ "version": 2,
+ "channel": "as",
+ "replaces": "as_024",
+ "voiced": true
+}

@@ -1,0 +1,89 @@
+name: integrations
+
+# Проверка интеграций ТОЛЬКО НА ЧТЕНИЕ, только вручную (workflow_dispatch). Расписания нет, в репозиторий ничего не пишется, ничего не публикуется.
+# Что проверяется (scripts/integrations_check.py): YouTube Data API, OAuth-токены каналов, YouTube Analytics, список профилей Upload-Post (GET),
+# claude CLI и токен, ключ Gemini, Telegram. Значения секретов не печатаются — в Summary только имена и статусы (ok / fail / skipped / blocked).
+# Нужны секреты репозитория (имена): REPO_CRYPT_KEY, ARTIFACT_PASSWORD (чтобы прочитать channel.json), YOUTUBE_API_KEY, YT_CLIENT_ID, YT_CLIENT_SECRET,
+# YT_REFRESH_TOKEN_*, UPLOAD_POST_API_KEY, CLAUDE_CODE_OAUTH_TOKEN, GEMINI_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "Живые вызовы Claude и Gemini (небольшой расход). Без галки — только проверка, что ключи заданы"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integrations
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  CLAUDE_CODE_VERSION: "2.1.337"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Получить репозиторий (свежий main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ] || [ -z "$ARTIFACT_PASSWORD" ]; then
+            echo "::error title=Нет ключей::секреты REPO_CRYPT_KEY и ARTIFACT_PASSWORD должны быть заданы."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY -u ARTIFACT_PASSWORD "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Node 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+
+      - name: Claude Code CLI
+        run: npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" && claude --version
+
+      - name: Проверка интеграций (только чтение)
+        env:
+          LIVE: ${{ inputs.live }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          YT_REFRESH_TOKEN_3: ${{ secrets.YT_REFRESH_TOKEN_3 }}
+          YT_REFRESH_TOKEN_4: ${{ secrets.YT_REFRESH_TOKEN_4 }}
+          YT_REFRESH_TOKEN_5: ${{ secrets.YT_REFRESH_TOKEN_5 }}
+          YT_REFRESH_TOKEN_6: ${{ secrets.YT_REFRESH_TOKEN_6 }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          args=()
+          if [ "$LIVE" = "true" ]; then args+=(--live); fi
+          python3 scripts/integrations_check.py "${args[@]}"

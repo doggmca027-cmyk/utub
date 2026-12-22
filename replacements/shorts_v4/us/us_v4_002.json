@@ -1,0 +1,123 @@
+{
+ "engine": "viral",
+ "format": "x_vs_y",
+ "topic": "Canada vs Australia area",
+ "hook": "Canada or Australia: bigger?",
+ "topic_score": 9,
+ "structure": "setup_twist",
+ "hook_type": "choice",
+ "items": [
+  {
+   "name": "Canada",
+   "kind": "map",
+   "iso2": "ca",
+   "value": 9.98,
+   "unit": "million km²"
+  },
+  {
+   "name": "Australia",
+   "kind": "map",
+   "iso2": "au",
+   "value": 7.69,
+   "unit": "million km²"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Two giants with huge, wide open land.",
+   "show": "TWO GIANTS",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "One sits at the top of North America.",
+   "show": "NORTH AMERICA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "The other is an island continent down south.",
+   "show": "DOWN SOUTH",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Canada has snow, forests and thousands of lakes.",
+   "show": "SNOW & LAKES",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Australia has deserts, reefs and the Outback.",
+   "show": "OUTBACK & REEFS",
+   "focus": 1
+  },
+  {
+   "role": "heat",
+   "say": "So which one covers more ground?",
+   "show": "WHICH IS BIGGER?",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Your first guess arrives in one second.",
+   "show": "YOUR GUESS",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Picture both on one map, side by side.",
+   "show": "SIDE BY SIDE",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Both are so huge the gap looks small.",
+   "show": "THE GAP?",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Yet the gap is over two million square kilometers.",
+   "show": "OVER 2 MILLION",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "Canada wins with 9.98 million square kilometers!",
+   "show": "CANADA: 9.98 M",
+   "focus": 0
+  }
+ ],
+ "answer": 0,
+ "outro": "Now which one has more people…",
+ "metadata": {
+  "youtube_description": "Which giant did you pick?\n#geography #canada",
+  "tags": [
+   "canada",
+   "australia",
+   "geography",
+   "area"
+  ],
+  "first_comment": "Did you guess Canada or Australia?"
+ },
+ "facts": [
+  {
+   "claim": "Canada has a total area of about 9.98 million square kilometers",
+   "source": "https://en.wikipedia.org/wiki/Canada"
+  },
+  {
+   "claim": "Australia has a total area of about 7.69 million square kilometers",
+   "source": "https://en.wikipedia.org/wiki/Australia"
+  }
+ ],
+ "id": "us_v4_002",
+ "channel": "us",
+ "replaces": "us_052",
+ "created": "2026-12-20",
+ "v1_id": "us_r002",
+ "version": 4,
+ "cine": true,
+ "v_src": "us_v2_002"
+}

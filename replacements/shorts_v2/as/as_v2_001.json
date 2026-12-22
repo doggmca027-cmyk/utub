@@ -1,0 +1,169 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_attack",
+ "story": "direct",
+ "topic": "croc_nile vs macadamia",
+ "hook": "Can a Nile crocodile crack a macadamia nut?",
+ "topic_score": 8,
+ "outcome": "break",
+ "items": [
+  {
+   "name": "Nile crocodile",
+   "kind": "photo",
+   "photo_query": "nile crocodile",
+   "value": 310,
+   "unit": "kgf",
+   "note": "adult avg, 2.5 m"
+  },
+  {
+   "name": "Macadamia",
+   "kind": "photo",
+   "photo_query": "macadamia nut",
+   "value": 241,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Nile crocodile versus a macadamia nut.",
+   "show": "BITE",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Facing a macadamia nut.",
+   "show": "TARGET",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Real lab data from a published study.",
+   "show": "REAL DATA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Testing means slowly squeezing it between two plates.",
+   "show": "THE TEST",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "A gentle start. A light squeeze.",
+   "show": "36 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 36,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Pressure builds. A little more.",
+   "show": "72 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 72,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Now it is getting serious.",
+   "show": "108 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 108,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Stronger now. The numbers keep rising.",
+   "show": "145 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 145,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Nearly everything it has.",
+   "show": "181 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 181,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "One step from the limit.",
+   "show": "217 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 217,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Full power. The pressure is building.",
+   "show": "310 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 310,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Break or hold?",
+   "show": "BREAK OR HOLD?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "Crack! On average: 241 kilograms of force.",
+   "show": "AVERAGE: 241 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "Same test, new challenger…",
+ "metadata": {
+  "youtube_description": "Did you call it before the end?\nForce: Erickson et al. 2012. Threshold: Schüler et al. 2014.\nAnimation based on published measurements, not a live test.\n#animals #science",
+  "tags": [
+   "animals",
+   "force",
+   "science",
+   "Nile crocodile",
+   "Macadamia"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Nile crocodile: 3043 N (adults; mean 2.50 m, 86 kg)",
+   "source": "https://doi.org/10.1371/journal.pone.0031781"
+  },
+  {
+   "claim": "Macadamia nut (in shell): 2364 N (SD ±645 (1719-3009); max 3926)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "as_v2_001",
+ "v1_id": "as_r001",
+ "version": 2,
+ "channel": "as",
+ "replaces": "as_006",
+ "voiced": true
+}

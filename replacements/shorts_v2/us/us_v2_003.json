@@ -1,0 +1,117 @@
+{
+ "engine": "viral",
+ "format": "left_or_right",
+ "topic": "Australia or New Zealand flag",
+ "hook": "Which flag is Australia?",
+ "topic_score": 9,
+ "structure": "twin_trap",
+ "hook_type": "challenge",
+ "items": [
+  {
+   "name": "New Zealand",
+   "kind": "flag",
+   "iso2": "nz"
+  },
+  {
+   "name": "Australia",
+   "kind": "flag",
+   "iso2": "au"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Two flags from two Pacific neighbors.",
+   "show": "TWO NEIGHBORS",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Both carry a small Union Jack in the corner.",
+   "show": "UNION JACK",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Both also have stars on a deep blue field.",
+   "show": "STARS ON BLUE",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "So telling them apart takes real focus.",
+   "show": "LOOK CLOSE",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Your eyes will want to guess fast.",
+   "show": "DON'T RUSH",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "Quick, check the color of the stars.",
+   "show": "STAR COLOR",
+   "focus": -1
+  },
+  {
+   "role": "heat",
+   "say": "Careful, these two look like twins!",
+   "show": "TWINS!",
+   "focus": -1
+  },
+  {
+   "role": "build",
+   "say": "One has red stars with white borders.",
+   "show": "RED STARS",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "The other has plain white stars.",
+   "show": "WHITE STARS",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Yet only one has a big seven pointed star.",
+   "show": "BIG STAR",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "White stars and a big star: that is Australia!",
+   "show": "AUSTRALIA",
+   "focus": 1
+  }
+ ],
+ "answer": 1,
+ "outro": "So which flag has the red…",
+ "metadata": {
+  "youtube_description": "Could you tell these twin flags apart?\n#flags #quiz",
+  "tags": [
+   "flags",
+   "australia",
+   "new zealand",
+   "quiz"
+  ],
+  "first_comment": "Did you spot Australia in time?"
+ },
+ "facts": [
+  {
+   "claim": "The flag of Australia has white stars on a blue field with a Union Jack and a seven-pointed Commonwealth Star",
+   "source": "https://en.wikipedia.org/wiki/Flag_of_Australia"
+  },
+  {
+   "claim": "The flag of New Zealand has red stars with white borders and a Union Jack",
+   "source": "https://en.wikipedia.org/wiki/Flag_of_New_Zealand"
+  }
+ ],
+ "id": "us_v2_003",
+ "channel": "us",
+ "replaces": "us_051",
+ "created": "2026-12-20",
+ "v1_id": "us_r003",
+ "version": 2
+}

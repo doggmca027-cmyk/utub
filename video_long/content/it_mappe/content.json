@@ -1,0 +1,452 @@
+{
+  "project": "it_mappe",
+  "channel": "it",
+  "language": "it",
+  "authoring": "Сценарий и план сцен подготовлены в Claude Code (разработка, ручной этап); генератор собирает ролик локальными инструментами. Числа берутся из verified.json, не из текста.",
+  "title": "La mappa che mente: quanto sono grandi davvero i Paesi?",
+  "voice": {"engine": "edge", "voice": "it-IT-GiuseppeMultilingualNeural", "rate": "-6%"},
+  "claims": [
+    {"fact": "AFR_OVER_GRL", "min": 13.5, "max": 14.5, "why": "quasi quattordici volte"},
+    {"fact": "AFR_OVER_RUS", "min": 1.7, "max": 2.0, "why": "quasi il doppio della Russia"},
+    {"fact": "SWE_OVER_ITA", "min": 1.4, "max": 1.6, "why": "una volta e mezza"},
+    {"fact": "GEO_GRL_AFR_PCT", "min": 3, "max": 10, "why": "la Groenlandia appare più grande dell'Africa"},
+    {"fact": "GEO_INF_ITA", "min": 1.7, "max": 2.0, "why": "l'Italia: quasi il doppio, meno di due"},
+    {"fact": "GEO_INF_FIN", "min": 5.0, "max": 6.0, "why": "la Finlandia: oltre cinque"},
+    {"fact": "GEO_INF_GRL", "min": 16.0, "max": 17.0, "why": "la Groenlandia: oltre sedici"},
+    {"fact": "SEC2_70", "min": 8.0, "max": 9.0, "why": "a settanta gradi: più di otto volte"},
+    {"fact": "BLOCKS_LEFT", "min": 1.0, "max": 6000000, "why": "dopo dieci Paesi avanza ancora spazio"}
+  ],
+  "scenes": [
+    {
+      "id": "s01_hook", "type": "globe", "chapter": "",
+      "narration": "Guarda questa mappa. La Groenlandia sembra enorme, grande quanto l'intera Africa. Eppure l'Africa è quasi {{AFR_OVER_GRL:d0}} volte più grande. Come può una mappa che abbiamo tutti in testa essere così lontana dalla realtà? Chi l'ha disegnata così, e perché nessuno la corregge? In questo video lo scopriamo, con numeri veri e fonti verificate. E alla fine ti farò vedere quanto è grande davvero l'Italia.",
+      "key_message": "Groenlandia e Africa sulla mappa sembrano alla pari, ma l'Africa è 14 volte più grande.",
+      "visual_intent": "Globo 3D con vera texture NASA; la camera si avvicina all'Atlantico e poi all'Africa, mentre Groenlandia e Africa si illuminano.",
+      "objects": ["globo NASA Blue Marble", "Groenlandia", "Africa"],
+      "camera_behavior": "orbita lenta dal Nord Atlantico verso l'Africa",
+      "animation": "evidenziazione dei territori sincronizzata alle parole, pin con etichette",
+      "data": {
+        "cam": [{"t": 0, "lon": -50, "lat": 50, "dist": 4.8}, {"t": "w:Eppure", "lon": -22, "lat": 38, "dist": 4.0}, {"t": "w:Come", "lon": 10, "lat": 20, "dist": 3.5}, {"t": "w:fonti", "lon": -8, "lat": 40, "dist": 3.8}, {"t": "end", "lon": 12, "lat": 42, "dist": 3.1}],
+        "highlights": [{"iso3": "GRL", "color": "#FFC24B", "from": "w:Groenlandia"}, {"group": "AFRICA", "color": "#3FD0E0", "from": "w:Africa"}, {"iso3": "ITA", "color": "#7CE7A0", "from": "w:l'Italia"}],
+        "pins": [{"lon": -42, "lat": 72, "label": "Groenlandia", "at": "w:Groenlandia+0.2", "color": "#FFC24B", "dx": 24, "dy": -70}, {"lon": 20, "lat": 4, "label": "Africa", "at": "w:Africa+0.2", "color": "#3FD0E0", "dx": 30, "dy": -70}, {"lon": 12.5, "lat": 42, "label": "Italia", "at": "w:l'Italia+0.2", "color": "#7CE7A0", "dx": -40, "dy": -70}]
+      },
+      "texts": [{"kind": "title", "text": "La mappa mente?", "sub": "Groenlandia contro Africa", "at": 0.6, "until": "w:Eppure", "y": 24},
+                {"kind": "stat", "text": "×{{AFR_OVER_GRL:d0}}", "sub": "Africa rispetto alla Groenlandia", "at": "w:quattordici", "until": "w:Come", "y": 250, "color": "#3FD0E0"}],
+      "transition": {"type": "smoothleft", "dur": 0.55}, "sfx": [{"name": "riser", "at": 0.0}]
+    },
+    {
+      "id": "s02_map", "type": "map", "chapter": "Il problema",
+      "narration": "Ecco la stessa scena sulla carta del mondo più diffusa, quella che vediamo ovunque, anche su Google Maps. La Groenlandia, in giallo, e l'Africa, in azzurro. Se misuriamo le due macchie sullo schermo, la Groenlandia risulta addirittura più grande, di circa {{GEO_GRL_AFR_PCT:d0}} per cento. Secondo questa mappa, i due territori sono più o meno alla pari.",
+      "key_message": "Sulla carta di Mercatore la Groenlandia occupa persino più spazio dell'Africa.",
+      "visual_intent": "Mappa piatta con le due macchie evidenziate; il confronto delle superfici apparenti.",
+      "objects": ["mappa del mondo", "Groenlandia", "Africa"],
+      "camera_behavior": "lento spostamento da nord-ovest verso est",
+      "animation": "highlight sincronizzati, etichette, scostamento percentuale",
+      "data": {
+        "graticule": true,
+        "cam": [{"t": 0, "lon": -25, "lat": 42, "k": 1250}, {"t": "end", "lon": 5, "lat": 32, "k": 1350}],
+        "highlights": [{"iso3": "GRL", "color": "#FFC24B", "from": "w:Groenlandia"}, {"group": "AFRICA", "color": "#3FD0E0", "from": "w:azzurro"}],
+        "labels": [{"iso3": "GRL", "text": "Groenlandia", "at": "w:Groenlandia", "color": "#FFC24B", "dy": 70}, {"group": "AFRICA", "text": "Africa", "at": "w:azzurro", "color": "#3FD0E0"}]
+      },
+      "texts": [{"kind": "stat", "text": "+{{GEO_GRL_AFR_PCT:d0}}%", "sub": "sulla carta la Groenlandia supera l'Africa", "at": "w:misuriamo", "until": "end", "y": 165, "color": "#FFC24B"}],
+      "transition": {"type": "wipeleft", "dur": 0.5}
+    },
+    {
+      "id": "s03_true_scale", "type": "shapes", "chapter": "Il problema",
+      "narration": "Adesso mettiamole alla stessa scala, senza nessun trucco. La Groenlandia misura circa {{A_GRL:m1}} di chilometri quadrati. L'Africa, circa {{AFRICA:m1}}. Guarda la differenza: accanto all'Africa, la Groenlandia è una piccola macchia. Ogni forma qui è disegnata con una proiezione che rispetta le aree, quindi puoi fidarti dei tuoi occhi.",
+      "key_message": "Alla stessa scala la Groenlandia è piccolissima rispetto all'Africa.",
+      "visual_intent": "Due sagome reali in scala con una proiezione equivalente (Lambert azimutale).",
+      "objects": ["sagoma Groenlandia", "sagoma Africa"],
+      "camera_behavior": "inquadratura fissa, entrata progressiva delle sagome",
+      "animation": "comparsa con leggero zoom, cifre delle aree",
+      "data": {"items": [
+        {"iso3": "GRL", "label": "Groenlandia", "iso2": "gl", "color": "#FFC24B", "at": "w:Groenlandia", "value_text": "{{A_GRL:m1}} mln km²"},
+        {"group": "AFRICA", "label": "Africa", "color": "#3FD0E0", "at": "w:L'Africa", "value_text": "{{AFRICA:m1}} mln km²"}
+      ], "max_h": 560, "y": 450},
+      "texts": [{"kind": "title", "text": "Stessa scala, nessun trucco", "at": 0.4, "until": "w:Guarda", "x": 96, "y": 130}],
+      "transition": {"type": "circleopen", "dur": 0.6}, "sfx": [{"name": "pop", "at": "w:Groenlandia"}, {"name": "pop", "at": "w:L'Africa"}]
+    },
+    {
+      "id": "s04_x14", "type": "number", "chapter": "Il problema",
+      "narration": "Il rapporto è di quasi {{AFR_OVER_GRL:d0}} a uno. Detto in un altro modo: nell'Africa ci starebbero {{AFR_OVER_GRL:d0}} Groenlandie, una accanto all'altra. Ecco quanto la mappa che abbiamo in testa è fuori scala.",
+      "key_message": "L'Africa è 14 volte più grande della Groenlandia.",
+      "visual_intent": "Grande numero con anello che mostra la quota della Groenlandia sull'Africa.",
+      "objects": ["numero 14", "anello percentuale"],
+      "camera_behavior": "fissa", "animation": "conteggio da zero, riempimento dell'anello",
+      "data": {"value": {"$": "AFR_OVER_GRL", "round": 0}, "dec": 0, "prefix": "×", "caption": "quanto è più grande l'Africa", "ring": {"$": "GRL_PCT_AFR", "mult": 0.01}, "color": "#FFC24B", "t0": 0.3, "t1": 2.4, "sub": "La Groenlandia è appena il {{GRL_PCT_AFR:d0}}% dell'Africa", "sub_at": "w:Detto", "blocks": 14, "block_label": "14 Groenlandie dentro l'Africa"},
+      "texts": [],
+      "transition": {"type": "radial", "dur": 0.55}, "sfx": [{"name": "ding", "at": 2.3}]
+    },
+    {
+      "id": "s05_question", "type": "diagram", "chapter": "Il problema",
+      "narration": "Quindi la mappa sbaglia? Non proprio. Il pianeta è rotondo, il foglio è piatto, e questo è un problema che nessuno può risolvere del tutto. Per disegnare il mondo su un piano, qualcosa deve per forza essere deformato. La vera domanda è: che cosa si è scelto di sacrificare, e perché?",
+      "key_message": "Ogni mappa piatta deforma qualcosa: la domanda è cosa.",
+      "visual_intent": "Schema causa-effetto: sfera → foglio → deformazione.",
+      "objects": ["schema a tre nodi"], "camera_behavior": "fissa", "animation": "nodi e frecce in sequenza",
+      "data": {"nodes": [
+        {"id": "a", "label": "Pianeta rotondo", "sub": "una sfera", "x": 340, "y": 440, "color": "#3FD0E0", "at": "w:rotondo"},
+        {"id": "b", "label": "Foglio piatto", "sub": "un piano", "x": 960, "y": 440, "color": "#FFC24B", "at": "w:piatto"},
+        {"id": "c", "label": "Qualcosa si deforma", "sub": "angoli, aree o distanze", "x": 1580, "y": 440, "color": "#FF6B5E", "at": "w:deformato", "w": 420}
+      ], "edges": [{"from": "a", "to": "b", "at": "w:piatto+0.2", "label": "disegnare"}, {"from": "b", "to": "c", "at": "w:deformato+0.2", "label": "per forza"}]},
+      "texts": [{"kind": "title", "text": "Che cosa si sacrifica?", "at": "w:piatto", "x": 96, "y": 680}],
+      "transition": {"type": "fadeblack", "dur": 0.7}, "pause_after": 0.9
+    },
+    {
+      "id": "s06_ch1", "type": "typo", "chapter": "",
+      "narration": "Capitolo uno. Il mare e la bussola.",
+      "key_message": "Apertura del primo capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
+      "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
+      "data": {"mode": "chapter", "number": "01", "lines": [{"text": "Capitolo uno", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "Il mare e la bussola", "at": "w:Il", "color": "#FFC24B"}]},
+      "texts": [], "transition": {"type": "wiperight", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+    },
+    {
+      "id": "s07_mercatore", "type": "timeline", "chapter": "Il mare e la bussola",
+      "narration": "Siamo nel {{MERC_1569:y}}. Il cartografo Gerardo Mercatore pubblica una grande carta del mondo, pensata per chi naviga. Copre le latitudini da sessantasei gradi sud a ottanta gradi nord. Nel Settecento, la sua proiezione diventa lo standard per la navigazione, per un motivo molto pratico: le rotte seguite con la bussola diventano linee rette.",
+      "key_message": "Nel 1569 Mercatore crea una carta per i naviganti, che nel Settecento diventa lo standard.",
+      "visual_intent": "Linea del tempo con due tappe storiche verificate.",
+      "objects": ["timeline"], "camera_behavior": "fissa", "animation": "tappe che compaiono in sequenza",
+      "data": {"events": [
+        {"year": "{{MERC_1569:y}}", "title": "Gerardo Mercatore", "sub": "carta del mondo per chi naviga", "at": "w:Mercatore", "color": "#FFC24B"},
+        {"year": "XVIII sec.", "title": "Standard della navigazione", "sub": "le rotte diventano linee rette", "at": "w:Settecento", "color": "#3FD0E0"}
+      ]},
+      "texts": [{"kind": "label", "text": "latitudini da 66° S a 80° N", "at": "w:sessantasei", "until": "w:Nel#2", "x": 960, "y": 800, "color": "#93A4C3"}],
+      "transition": {"type": "slideleft", "dur": 0.5}
+    },
+    {
+      "id": "s08_nunes", "type": "diagram", "chapter": "Il mare e la bussola",
+      "narration": "Il matematico portoghese Pedro Nunes aveva descritto per primo il principio della lossodromia: una rotta che mantiene sempre lo stesso angolo con il nord. Per un comandante è comodissima: scegli una direzione, per esempio nord-est, la tieni con la bussola, e arrivi. Mercatore trovò il modo di disegnare il mondo in modo che quella rotta diventasse una linea dritta, tracciabile con un righello.",
+      "key_message": "Mercatore disegna il mondo in modo che la rotta a bussola costante sia una linea retta.",
+      "visual_intent": "Schema: Nunes → rotta ad angolo costante → carta con linea retta.",
+      "objects": ["schema a tre nodi"], "camera_behavior": "fissa", "animation": "nodi e frecce sincronizzati",
+      "data": {"nodes": [
+        {"id": "a", "label": "Pedro Nunes", "sub": "descrive la lossodromia", "x": 340, "y": 470, "color": "#9C8CFF", "at": "w:Nunes"},
+        {"id": "b", "label": "Rotta ad angolo costante", "sub": "stessa direzione con la bussola", "x": 960, "y": 470, "color": "#3FD0E0", "at": "w:mantiene", "w": 430, "h": 200},
+        {"id": "c", "label": "Carta di Mercatore", "sub": "la rotta diventa una retta", "x": 1580, "y": 470, "color": "#FFC24B", "at": "w:linea", "w": 420}
+      ], "edges": [{"from": "a", "to": "b", "at": "w:mantiene+0.3", "label": "principio"}, {"from": "b", "to": "c", "at": "w:linea+0.2", "label": "disegno"}]},
+      "texts": [], "transition": {"type": "circleopen", "dur": 0.6}
+    },
+    {
+      "id": "s09_unroll", "type": "globe", "chapter": "Il mare e la bussola",
+      "narration": "Ma c'è un prezzo da pagare. Guarda cosa succede quando il globo viene srotolato su un foglio. Per far diventare dritte le rotte, la mappa deve ingrandire ogni zona in modo uguale in tutte le direzioni, e l'ingrandimento cresce man mano che ci si allontana dall'equatore. Ai tropici è modesto. Vicino ai poli diventa enorme.",
+      "key_message": "La proiezione ingrandisce sempre di più le terre lontane dall'equatore.",
+      "visual_intent": "Lo stesso globo 3D si srotola in una mappa piatta: si vede l'origine della deformazione.",
+      "objects": ["globo NASA", "mappa di Mercatore"], "camera_behavior": "la camera arretra mentre il globo si apre",
+      "animation": "morphing sfera → piano con le texture reali",
+      "data": {
+        "morph_center": 10,
+        "morph": [{"t": 0, "v": 0}, {"t": "w:Guarda", "v": 0}, {"t": "w:foglio+0.6", "v": 1}],
+        "cam": [{"t": 0, "lon": 10, "lat": 22, "dist": 3.5}, {"t": "w:Guarda", "lon": 10, "lat": 22, "dist": 3.4}, {"t": "w:foglio+0.6", "lon": 10, "lat": 14, "dist": 8.6}, {"t": "end", "lon": 10, "lat": 14, "dist": 8.2}],
+        "highlights": [{"iso3": "GRL", "color": "#FFC24B", "from": 0.3}, {"group": "AFRICA", "color": "#3FD0E0", "from": 0.3}]
+      },
+      "texts": [{"kind": "label", "text": "più lontano dall'equatore = più ingrandito", "at": "w:Ai", "until": "end", "x": 960, "y": 150, "color": "#FFC24B"}],
+      "transition": {"type": "dissolve", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": "w:Guarda+0.3"}]
+    },
+    {
+      "id": "s10_tissot", "type": "map", "chapter": "Il mare e la bussola",
+      "narration": "Per vederlo con i tuoi occhi, immagina di disegnare sul pianeta tanti cerchi tutti identici, con lo stesso raggio reale. Questo metodo si chiama indicatrice di Tissot. Sull'equatore i cerchi restano piccoli. Verso nord e verso sud, la mappa li gonfia sempre di più, finché diventano giganti. Sono cerchi uguali: è la carta che li deforma.",
+      "key_message": "Cerchi identici sul pianeta diventano enormi verso i poli sulla carta di Mercatore.",
+      "visual_intent": "Mappa con indicatrici di Tissot: cerchi di raggio reale uguale.",
+      "objects": ["mappa di Mercatore", "cerchi di Tissot"], "camera_behavior": "inquadratura mondiale con leggera deriva",
+      "animation": "i cerchi compaiono e crescono secondo la latitudine",
+      "data": {
+        "graticule": true,
+        "cam": [{"t": 0, "lon": 10, "lat": 12, "k": 1250}, {"t": "end", "lon": 10, "lat": 22, "k": 1320}],
+        "tissot": {"from": "w:cerchi", "radius": 6, "step_lon": 30, "step_lat": 20, "lat_max": 60}
+      },
+      "texts": [{"kind": "label", "text": "indicatrice di Tissot", "at": "w:Tissot", "until": "w:Sull", "x": 960, "y": 150, "color": "#FFC24B"}, {"kind": "label", "text": "stessi cerchi, stessa grandezza reale", "at": "w:Sono", "until": "end", "x": 960, "y": 150, "color": "#3FD0E0"}],
+      "transition": {"type": "fadeblack", "dur": 0.7}, "sfx": [{"name": "pop", "at": "w:cerchi"}], "pause_after": 0.9
+    },
+    {
+      "id": "s11_ch2", "type": "typo", "chapter": "",
+      "narration": "Capitolo due. La matematica dell'illusione.",
+      "key_message": "Apertura del secondo capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
+      "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
+      "data": {"mode": "chapter", "number": "02", "lines": [{"text": "Capitolo due", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "La matematica dell'illusione", "at": "w:La", "color": "#3FD0E0", "size": 104}]},
+      "texts": [], "transition": {"type": "slideright", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+    },
+    {
+      "id": "s12_formula", "type": "chart", "chapter": "La matematica dell'illusione",
+      "narration": "La matematica è sorprendentemente semplice. Le lunghezze vengono moltiplicate per uno diviso il coseno della latitudine. E le aree, che hanno due dimensioni, per quel numero elevato al quadrato. A trenta gradi di latitudine l'area è già gonfiata di circa {{SEC2_30:d1}} volte. A quarantacinque gradi, il doppio. A sessanta, {{SEC2_60:d0}} volte. A settanta, più di otto volte. E a ottanta gradi, circa {{SEC2_80:d0}} volte.",
+      "key_message": "Le aree si gonfiano di 1/cos² della latitudine: ×4 a 60°, ×33 a 80°.",
+      "visual_intent": "Grafico della formula reale con punti evidenziati alle latitudini citate.",
+      "objects": ["curva delle lunghezze", "curva delle aree"], "camera_behavior": "fissa", "animation": "le curve si disegnano seguendo la voce",
+      "data": {"t0": "w:lunghezze", "t1": "w:ottanta+1.4", "ymax": 36, "marks": [{"lat": 30, "at": "w:trenta"}, {"lat": 45, "at": "w:quarantacinque"}, {"lat": 60, "at": "w:sessanta"}, {"lat": 70, "at": "w:settanta"}, {"lat": 80, "at": "w:ottanta"}]},
+      "texts": [{"kind": "title", "text": "area × 1/cos²(latitudine)", "at": "w:aree", "until": "w:A", "x": 96, "y": 130}],
+      "transition": {"type": "wipeup", "dur": 0.5}
+    },
+    {
+      "id": "s13_italy", "type": "map", "chapter": "La matematica dell'illusione",
+      "narration": "Prendiamo l'Italia e facciamola viaggiare. Qui, alla sua latitudine, appare già grande quasi il doppio del vero. Se la portiamo all'equatore, ritrova le sue dimensioni reali. Se la spingiamo verso nord, a sessanta gradi, la mappa la ingrandisce di quattro volte. E a settanta, di più di otto volte. È sempre la stessa Italia: cambia solo il punto in cui la disegniamo.",
+      "key_message": "Spostando l'Italia verso nord la mappa la ingrandisce fino a 8 volte, ma la sua area reale non cambia.",
+      "visual_intent": "La sagoma dell'Italia scorre lungo il meridiano e il fattore di ingrandimento si aggiorna in tempo reale.",
+      "objects": ["sagoma Italia", "mappa di Mercatore"], "camera_behavior": "la camera segue l'Italia lungo la latitudine, zoom alto",
+      "animation": "spostamento continuo con etichetta del fattore calcolato dai poligoni",
+      "data": {
+        "graticule": true,
+        "cam": [{"t": 0, "lon": 12.5, "lat": 43, "k": 4200}, {"t": "w:equatore", "lon": 12.5, "lat": 8, "k": 4200}, {"t": "w:sessanta", "lon": 12.5, "lat": 55, "k": 3600}, {"t": "w:settanta", "lon": 12.5, "lat": 66, "k": 2800}, {"t": "end", "lon": 12.5, "lat": 66, "k": 2800}],
+        "drag": {"iso3": "ITA", "color": "#5BE3A0", "from": 0.2, "label": "Italia", "dy": 190,
+          "lon": [{"t": 0, "v": "home"}, {"t": "end", "v": "home"}],
+          "lat": [{"t": 0, "v": "home"}, {"t": "w:Qui", "v": "home"}, {"t": "w:equatore", "v": 0}, {"t": "w:Se#2", "v": 0}, {"t": "w:sessanta", "v": 60}, {"t": "w:settanta", "v": 70}, {"t": "end", "v": 70}]}
+      },
+      "texts": [], "transition": {"type": "smoothright", "dur": 0.55}, "sfx": [{"name": "whoosh", "at": "w:equatore"}]
+    },
+    {
+      "id": "s14_infinity", "type": "number", "chapter": "La matematica dell'illusione",
+      "narration": "Ai poli, poi, la formula esplode. A novanta gradi il coseno vale zero, e dividere per zero non si può: l'ingrandimento diventa infinito. Per questo la carta di Mercatore non può mostrare i poli, e le mappe online si fermano a circa {{WEBMERC_LIMIT:d0}} gradi di latitudine.",
+      "key_message": "Ai poli l'ingrandimento diverge: le mappe web si fermano a circa 85° di latitudine.",
+      "visual_intent": "Simbolo di infinito con anello.", "objects": ["simbolo ∞"], "camera_behavior": "fissa", "animation": "comparsa con alone",
+      "data": {"text": "∞", "size": 300, "caption": "ingrandimento ai poli", "ring": 1, "color": "#FF6B5E", "t0": 0.3, "t1": 2.0, "sub": "mappe web: limite a circa {{WEBMERC_LIMIT:d0}}° di latitudine", "sub_at": "w:Per", "pills": [
+        {"label": "60° di latitudine", "value": "×4", "color": "#3FD0E0", "at": 0.4},
+        {"label": "80° di latitudine", "value": "×33", "color": "#FFC24B", "at": 1.1},
+        {"label": "85,05° (Web Mercator)", "value": "limite mappe", "color": "#FF9F5E", "at": "w:online"},
+        {"label": "90° (Poli, cos 90° = 0)", "value": "∞", "color": "#FF6B5E", "at": "w:novanta"}
+      ]},
+      "texts": [], "transition": {"type": "fadeblack", "dur": 0.7}, "pause_after": 0.9
+    },
+    {
+      "id": "s15_ch3", "type": "typo", "chapter": "",
+      "narration": "Capitolo tre. Le dimensioni vere.",
+      "key_message": "Apertura del terzo capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
+      "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
+      "data": {"mode": "chapter", "number": "03", "lines": [{"text": "Capitolo tre", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "Le dimensioni vere", "at": "w:Le", "color": "#5BE3A0"}]},
+      "texts": [], "transition": {"type": "slideup", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+    },
+    {
+      "id": "s16_greenland_moves", "type": "map", "chapter": "Le dimensioni vere",
+      "narration": "Facciamo ora l'esperimento inverso. Prendiamo la Groenlandia e portiamola sopra l'Africa. Mentre scende verso l'equatore, la mappa smette di ingrandirla, e la Groenlandia si rimpicciolisce a vista d'occhio. Arrivata nel cuore del continente, occupa solo una piccola parte dell'Africa: circa il {{GRL_PCT_AFR:d0}} per cento.",
+      "key_message": "Portata sull'equatore, sopra l'Africa, la Groenlandia occupa solo il 7% del continente.",
+      "visual_intent": "La Groenlandia viene trascinata sopra l'Africa e si rimpicciolisce; fattore di ingrandimento calcolato in tempo reale.",
+      "objects": ["Groenlandia", "Africa", "mappa di Mercatore"], "camera_behavior": "inquadratura Atlantico-Africa, leggera deriva",
+      "animation": "traslazione lungo i meridiani con rotazione sferica corretta",
+      "data": {
+        "graticule": true,
+        "cam": [{"t": 0, "lon": -12, "lat": 38, "k": 1500}, {"t": "w:portiamola", "lon": -12, "lat": 38, "k": 1500}, {"t": "end", "lon": 6, "lat": 22, "k": 1500}],
+        "highlights": [{"group": "AFRICA", "color": "#3FD0E0", "from": 0.2}],
+        "drag": {"iso3": "GRL", "color": "#FFC24B", "from": 0.3, "label": "Groenlandia", "dy": 170,
+          "lon": [{"t": 0, "v": "home"}, {"t": "w:portiamola", "v": "home"}, {"t": "w:equatore+0.4", "v": 20}, {"t": "end", "v": 20}],
+          "lat": [{"t": 0, "v": "home"}, {"t": "w:portiamola", "v": "home"}, {"t": "w:equatore+0.4", "v": 3}, {"t": "end", "v": 3}]}
+      },
+      "texts": [], "transition": {"type": "slideleft", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": "w:portiamola"}]
+    },
+    {
+      "id": "s17_blocks", "type": "blocks", "chapter": "Le dimensioni vere",
+      "narration": "Proviamo un altro modo per sentire la differenza. Riempiamo l'Africa con altri Paesi, contando solo la superficie. Entrano la Cina, gli Stati Uniti, l'India, il Messico, la Spagna, il Giappone, la Germania, la Polonia, l'Italia e il Regno Unito. Dieci Paesi in tutto, e nell'Africa avanzano ancora circa {{BLOCKS_LEFT:m1}} di chilometri quadrati.",
+      "key_message": "Dieci Paesi, tra cui Cina e Stati Uniti, stanno nella superficie dell'Africa con spazio avanzato.",
+      "visual_intent": "Treemap in scala di area: i Paesi riempiono il contorno dell'Africa.",
+      "objects": ["riquadro Africa", "10 Paesi con bandiera"], "camera_behavior": "fissa", "animation": "ogni Paese cade nel riquadro quando viene nominato",
+      "data": {"unit_div": 1000000, "free_label": "spazio ancora libero", "container": {"label": "Africa", "value": {"$": "AFRICA"}}, "items": [
+        {"label": "Cina", "iso2": "cn", "value": {"$": "A_CHN"}, "at": "w:Cina", "color": "#FF6B5E"},
+        {"label": "Stati Uniti", "iso2": "us", "value": {"$": "A_USA"}, "at": "w:Stati", "color": "#3FD0E0"},
+        {"label": "India", "iso2": "in", "value": {"$": "A_IND"}, "at": "w:India", "color": "#FFC24B"},
+        {"label": "Messico", "iso2": "mx", "value": {"$": "A_MEX"}, "at": "w:Messico", "color": "#5BE3A0"},
+        {"label": "Spagna", "iso2": "es", "value": {"$": "A_ESP"}, "at": "w:Spagna", "color": "#9C8CFF"},
+        {"label": "Giappone", "iso2": "jp", "value": {"$": "A_JPN"}, "at": "w:Giappone", "color": "#FF9F5E"},
+        {"label": "Germania", "iso2": "de", "value": {"$": "A_DEU"}, "at": "w:Germania", "color": "#7BE3E0"},
+        {"label": "Polonia", "iso2": "pl", "value": {"$": "A_POL"}, "at": "w:Polonia", "color": "#E38BC4"},
+        {"label": "Italia", "iso2": "it", "value": {"$": "A_ITA"}, "at": "w:Italia", "color": "#A3E36B"},
+        {"label": "Regno Unito", "iso2": "gb", "value": {"$": "A_GBR"}, "at": "w:Regno", "color": "#8CB4FF"}
+      ]},
+      "texts": [], "transition": {"type": "wipeleft", "dur": 0.5}, "sfx": [{"name": "pop", "at": "w:Cina"}, {"name": "pop", "at": "w:India"}, {"name": "pop", "at": "w:Giappone"}, {"name": "pop", "at": "w:Italia"}, {"name": "ding", "at": "w:avanzano"}]
+    },
+    {
+      "id": "s18_top10", "type": "bars", "chapter": "Le dimensioni vere",
+      "narration": "Per mettere tutto in prospettiva, ecco i dieci Paesi più grandi del mondo. In testa c'è la Russia, con più di {{A_RUS:m0}} di chilometri quadrati. Seguono Canada, Cina e Stati Uniti, tutti intorno ai dieci milioni. Poi il Brasile e l'Australia. E poi un grande salto: l'India, l'Argentina, il Kazakistan e l'Algeria, tutte tra i due e i tre milioni e mezzo.",
+      "key_message": "I dieci Paesi più grandi: la Russia domina, poi un grande salto dopo Australia.",
+      "visual_intent": "Classifica animata con bandiere e conteggio delle superfici.",
+      "objects": ["classifica", "bandiere"], "camera_behavior": "fissa", "animation": "barre che crescono quando il Paese viene nominato",
+      "data": {"divisor": 1000000, "dec": 1, "unit": "mln km²", "title": "I dieci Paesi più grandi del mondo (superficie totale)", "emph": ["Russia"], "items": [
+        {"label": "Russia", "iso2": "ru", "value": {"$": "A_RUS"}, "at": "w:Russia"},
+        {"label": "Canada", "iso2": "ca", "value": {"$": "A_CAN"}, "at": "w:Canada"},
+        {"label": "Cina", "iso2": "cn", "value": {"$": "A_CHN"}, "at": "w:Cina"},
+        {"label": "Stati Uniti", "iso2": "us", "value": {"$": "A_USA"}, "at": "w:Stati"},
+        {"label": "Brasile", "iso2": "br", "value": {"$": "A_BRA"}, "at": "w:Brasile"},
+        {"label": "Australia", "iso2": "au", "value": {"$": "A_AUS"}, "at": "w:Australia"},
+        {"label": "India", "iso2": "in", "value": {"$": "A_IND"}, "at": "w:India"},
+        {"label": "Argentina", "iso2": "ar", "value": {"$": "A_ARG"}, "at": "w:Argentina"},
+        {"label": "Kazakistan", "iso2": "kz", "value": {"$": "A_KAZ"}, "at": "w:Kazakistan"},
+        {"label": "Algeria", "iso2": "dz", "value": {"$": "A_DZA"}, "at": "w:Algeria"}
+      ]},
+      "texts": [], "transition": {"type": "dissolve", "dur": 0.5}, "sfx": [{"name": "pop", "at": "w:Russia"}, {"name": "pop", "at": "w:Brasile"}, {"name": "pop", "at": "w:India"}]
+    },
+    {
+      "id": "s19_russia_africa", "type": "shapes", "chapter": "Le dimensioni vere",
+      "narration": "La Russia è il Paese più esteso del pianeta, e sulla carta di Mercatore sembra un gigante assoluto. Ma guarda le due forme alla stessa scala: l'Africa è grande quasi il doppio della Russia. Il primato della Russia è reale, solo molto meno schiacciante di come appare.",
+      "key_message": "L'Africa è quasi il doppio della Russia.",
+      "visual_intent": "Sagome in scala reale di Russia e Africa.",
+      "objects": ["sagoma Russia", "sagoma Africa"], "camera_behavior": "fissa", "animation": "entrata progressiva",
+      "data": {"max_h": 560, "y": 450, "items": [
+        {"iso3": "RUS", "label": "Russia", "iso2": "ru", "color": "#FF6B5E", "at": "w:Russia", "value_text": "{{A_RUS:m1}} mln km²"},
+        {"group": "AFRICA", "label": "Africa", "color": "#3FD0E0", "at": "w:l'Africa", "value_text": "{{AFRICA:m1}} mln km²"}
+      ]},
+      "texts": [{"kind": "stat", "text": "×{{AFR_OVER_RUS:d1}}", "sub": "Africa rispetto alla Russia", "at": "w:quasi", "until": "end", "x": 96, "y": 150, "align": "left", "color": "#3FD0E0"}],
+      "transition": {"type": "fadeblack", "dur": 0.7}, "pause_after": 0.9
+    },
+    {
+      "id": "s20_ch4", "type": "typo", "chapter": "",
+      "narration": "Capitolo quattro. Altre mappe, altre scelte.",
+      "key_message": "Apertura del quarto capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
+      "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
+      "data": {"mode": "chapter", "number": "04", "lines": [{"text": "Capitolo quattro", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "Altre mappe, altre scelte", "at": "w:Altre#1", "color": "#9C8CFF"}]},
+      "texts": [], "transition": {"type": "wipedown", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+    },
+    {
+      "id": "s21_projections", "type": "timeline", "chapter": "Altre mappe, altre scelte",
+      "narration": "Nel tempo, qualcuno ha provato a fare diversamente. Nel {{GALL_1855:y}} lo scozzese James Gall descrive una proiezione che conserva le aree. Nel {{PETERS_1973:y}} lo storico tedesco Arno Peters ne presenta una molto simile, come mappa del mondo di Peters. Nel {{WEBMERC_2005:y}} Google Maps adotta una versione della proiezione di Mercatore, e la porta sugli schermi di tutto il mondo. E nel {{EQE_2018:y}} nasce Equal Earth, una proiezione che conserva le aree e ha anche un aspetto gradevole.",
+      "key_message": "Dal 1855 al 2018: Gall, Peters, Google Maps, Equal Earth.",
+      "visual_intent": "Linea del tempo con quattro tappe verificate.",
+      "objects": ["timeline"], "camera_behavior": "fissa", "animation": "tappe in sequenza",
+      "data": {"events": [
+        {"year": "{{GALL_1855:y}}", "title": "James Gall", "sub": "proiezione che conserva le aree", "at": "w:Gall", "color": "#3FD0E0"},
+        {"year": "{{PETERS_1973:y}}", "title": "Arno Peters", "sub": "la mappa di Peters", "at": "w:Peters", "color": "#9C8CFF"},
+        {"year": "{{WEBMERC_2005:y}}", "title": "Google Maps", "sub": "adotta il Web Mercator", "at": "w:Google", "color": "#FFC24B"},
+        {"year": "{{EQE_2018:y}}", "title": "Equal Earth", "sub": "aree corrette, aspetto gradevole", "at": "w:Equal", "color": "#5BE3A0"}
+      ]},
+      "texts": [], "transition": {"type": "circleopen", "dur": 0.6}, "sfx": [{"name": "pop", "at": "w:Gall"}, {"name": "pop", "at": "w:Peters"}, {"name": "pop", "at": "w:Google"}, {"name": "ding", "at": "w:Equal"}]
+    },
+    {
+      "id": "s22_equal_earth", "type": "map", "chapter": "Altre mappe, altre scelte",
+      "narration": "Guarda cosa succede quando passiamo dalla proiezione di Mercatore a Equal Earth. La Groenlandia si rimpicciolisce, l'Africa si allarga, e i cerchi di prima diventano ellissi, tutte della stessa area. Le forme cambiano un po', ma le dimensioni sono finalmente confrontabili a colpo d'occhio.",
+      "key_message": "Con Equal Earth le aree sono corrette: i cerchi di Tissot diventano ellissi della stessa area.",
+      "visual_intent": "Morphing reale da Mercatore a Equal Earth sugli stessi poligoni, con cerchi di Tissot.",
+      "objects": ["mappa", "Groenlandia", "Africa", "Russia", "cerchi di Tissot"], "camera_behavior": "inquadratura mondiale, leggera deriva",
+      "animation": "interpolazione vertice per vertice delle due proiezioni",
+      "data": {
+        "graticule": true,
+        "morph": [{"t": 0, "v": 0}, {"t": "w:Guarda", "v": 0}, {"t": "w:rimpicciolisce+1.2", "v": 1}],
+        "cam": [{"t": 0, "lon": 10, "lat": 16, "k": 1250}, {"t": "end", "lon": 10, "lat": 10, "k": 1460}],
+        "tissot": {"from": 0.2, "radius": 6, "step_lon": 30, "step_lat": 20, "lat_max": 60},
+        "highlights": [{"iso3": "GRL", "color": "#FFC24B", "from": 0.4}, {"group": "AFRICA", "color": "#3FD0E0", "from": 0.4}, {"iso3": "RUS", "color": "#FF6B5E", "from": 0.4}],
+        "labels": [{"iso3": "GRL", "text": "Groenlandia", "at": "w:Groenlandia", "color": "#FFC24B", "dy": 60}, {"group": "AFRICA", "text": "Africa", "at": "w:l'Africa", "color": "#3FD0E0"}, {"iso3": "RUS", "text": "Russia", "at": "w:Equal", "color": "#FF6B5E", "dy": 20}]
+      },
+      "texts": [{"kind": "label", "text": "Mercatore → Equal Earth", "at": "w:Guarda", "until": "w:Le", "x": 960, "y": 150, "color": "#93A4C3"}],
+      "transition": {"type": "dissolve", "dur": 0.6}, "sfx": [{"name": "whoosh", "at": "w:Guarda+0.4"}]
+    },
+    {
+      "id": "s23_globe_compromise", "type": "globe", "chapter": "Altre mappe, altre scelte",
+      "narration": "Eppure nessuna mappa piatta è perfetta. Il globo è l'unico modo per vedere tutto correttamente, ma non entra in un libro e non sta in tasca. Per questo ogni proiezione è un compromesso: si possono difendere gli angoli, o le aree, o le distanze, ma non tutto insieme.",
+      "key_message": "Solo il globo mostra tutto correttamente; ogni mappa piatta è un compromesso.",
+      "visual_intent": "Globo che ruota lentamente con tre etichette: angoli, aree, distanze.",
+      "objects": ["globo NASA", "etichette angoli/aree/distanze"], "camera_behavior": "rotazione continua attorno alla Terra",
+      "animation": "tre etichette in sequenza",
+      "data": {
+        "cam": [{"t": 0, "lon": -70, "lat": 26, "dist": 3.7}, {"t": "end", "lon": 70, "lat": 18, "dist": 3.5}]
+      },
+      "texts": [
+        {"kind": "label", "text": "Ogni proiezione è un compromesso", "at": 0.5, "until": "w:angoli", "x": 960, "y": 175, "color": "#93A4C3"},
+        {"kind": "callout", "text": "angoli", "at": "w:angoli", "until": "end", "x": 470, "y": 190, "color": "#3FD0E0"},
+        {"kind": "callout", "text": "aree", "at": "w:aree", "until": "end", "x": 960, "y": 190, "color": "#FFC24B"},
+        {"kind": "callout", "text": "distanze", "at": "w:distanze", "until": "end", "x": 1450, "y": 190, "color": "#5BE3A0"}
+      ],
+      "transition": {"type": "fadeblack", "dur": 0.7}, "sfx": [{"name": "pop", "at": "w:angoli"}, {"name": "pop", "at": "w:aree"}, {"name": "pop", "at": "w:distanze"}], "pause_after": 0.9
+    },
+    {
+      "id": "s24_ch5", "type": "typo", "chapter": "",
+      "narration": "Capitolo cinque. E l'Italia?",
+      "key_message": "Apertura del quinto capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
+      "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
+      "data": {"mode": "chapter", "number": "05", "lines": [{"text": "Capitolo cinque", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "E l'Italia?", "at": "w:E", "color": "#5BE3A0", "size": 150}]},
+      "texts": [], "transition": {"type": "zoomin", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+    },
+    {
+      "id": "s25_italy_scandinavia", "type": "shapes", "chapter": "E l'Italia?",
+      "narration": "E adesso la promessa. Ecco l'Italia, la Finlandia, la Norvegia e la Svezia, alla stessa scala. L'Italia misura circa {{A_ITA:s3}} chilometri quadrati. La Finlandia circa {{A_FIN:s3}}, la Norvegia circa {{A_NOR:s3}}, la Svezia circa {{A_SWE:s3}}. La Svezia, la più grande delle quattro, supera l'Italia di una volta e mezza.",
+      "key_message": "Italia e Scandinavia hanno superfici confrontabili: la Svezia è 1,5 volte l'Italia.",
+      "visual_intent": "Quattro sagome in scala reale con superfici.",
+      "objects": ["Italia", "Finlandia", "Norvegia", "Svezia"], "camera_behavior": "fissa", "animation": "ogni sagoma entra quando nominata",
+      "data": {"max_h": 560, "y": 440, "items": [
+        {"iso3": "ITA", "label": "Italia", "iso2": "it", "color": "#5BE3A0", "at": "w:Italia", "value_text": "{{A_ITA:n}} km²"},
+        {"iso3": "FIN", "label": "Finlandia", "iso2": "fi", "color": "#3FD0E0", "at": "w:Finlandia", "value_text": "{{A_FIN:n}} km²"},
+        {"iso3": "NOR", "label": "Norvegia", "iso2": "no", "color": "#9C8CFF", "at": "w:Norvegia", "value_text": "{{A_NOR:n}} km²"},
+        {"iso3": "SWE", "label": "Svezia", "iso2": "se", "color": "#FFC24B", "at": "w:Svezia", "value_text": "{{A_SWE:n}} km²"}
+      ]},
+      "texts": [{"kind": "title", "text": "Alla stessa scala", "at": 0.4, "until": "w:L'Italia", "x": 96, "y": 130}],
+      "transition": {"type": "wipeleft", "dur": 0.5}, "sfx": [{"name": "pop", "at": "w:Italia"}, {"name": "pop", "at": "w:Finlandia"}, {"name": "pop", "at": "w:Norvegia"}, {"name": "pop", "at": "w:Svezia"}]
+    },
+    {
+      "id": "s26_scandinavia_map", "type": "map", "chapter": "E l'Italia?",
+      "narration": "Eppure, sulla carta di Mercatore, la Scandinavia sembra enorme accanto all'Italia. Il motivo ormai lo conosci: sono più a nord, quindi la carta le ingrandisce di più. La Svezia viene gonfiata di circa {{GEO_INF_SWE:d0}} volte, la Finlandia di oltre cinque. L'Italia, di meno di due.",
+      "key_message": "A nord la carta gonfia di più: Svezia ×5, Finlandia ×5,5, Italia meno di ×2.",
+      "visual_intent": "Mappa d'Europa con fattori di ingrandimento calcolati dai poligoni; alla fine passa a Equal Earth.",
+      "objects": ["Europa", "Italia", "Finlandia", "Norvegia", "Svezia"], "camera_behavior": "zoom su Europa e lento avvicinamento",
+      "animation": "evidenziazioni, etichette con fattore, morphing finale",
+      "data": {
+        "graticule": true,
+        "cam": [{"t": 0, "lon": 14, "lat": 54, "k": 3300}, {"t": "end", "lon": 14, "lat": 56, "k": 3700}],
+        "morph": [{"t": 0, "v": 0}, {"t": "w:meno", "v": 0}, {"t": "end", "v": 1}],
+        "highlights": [{"iso3": "ITA", "color": "#5BE3A0", "from": 0.4}, {"iso3": "SWE", "color": "#FFC24B", "from": "w:Scandinavia"}, {"iso3": "FIN", "color": "#3FD0E0", "from": "w:Scandinavia"}, {"iso3": "NOR", "color": "#9C8CFF", "from": "w:Scandinavia"}],
+        "labels": [
+          {"iso3": "ITA", "text": "Italia", "sub": "×{{GEO_INF_ITA:d1}}", "at": "w:Italia", "until": "w:meno+1.2", "color": "#5BE3A0", "dy": 45},
+          {"iso3": "SWE", "text": "Svezia", "sub": "×{{GEO_INF_SWE:d1}}", "at": "w:Svezia", "until": "w:meno+1.2", "color": "#FFC24B", "dx": -145, "dy": 10},
+          {"iso3": "FIN", "text": "Finlandia", "sub": "×{{GEO_INF_FIN:d1}}", "at": "w:Finlandia", "until": "w:meno+1.2", "color": "#3FD0E0", "dx": 140, "dy": -20}
+        ]
+      },
+      "texts": [{"kind": "label", "text": "fattore di ingrandimento sulla carta", "at": "w:Il#1", "until": "w:meno", "x": 960, "y": 150, "color": "#93A4C3"}],
+      "transition": {"type": "slideup", "dur": 0.5}
+    },
+    {
+      "id": "s27_inflation", "type": "bars", "chapter": "E l'Italia?",
+      "narration": "Ecco, in sintesi, di quanto la carta di Mercatore gonfia alcuni Paesi rispetto alla loro dimensione reale. La Groenlandia, di oltre {{GEO_INF_GRL:d0}} volte. Poi la Finlandia, il Canada, la Russia e la Svezia, tutti intorno a cinque. L'Italia, di quasi due. L'India e l'Africa, appena di un po'. E il Brasile, che sta sull'equatore, quasi per niente.",
+      "key_message": "La Groenlandia è gonfiata di oltre 16 volte; il Brasile quasi per niente.",
+      "visual_intent": "Classifica dei fattori di ingrandimento calcolati dai poligoni reali.",
+      "objects": ["classifica", "fattori"], "camera_behavior": "fissa", "animation": "barre in sequenza",
+      "data": {"divisor": 1, "dec": 1, "unit": "volte", "title": "Di quanto la carta di Mercatore ingrandisce l'area (calcolo sui poligoni)", "emph": ["Italia"], "items": [
+        {"label": "Groenlandia", "iso2": "gl", "value": {"$": "GEO_INF_GRL"}, "at": "w:Groenlandia", "color": "#FF6B5E"},
+        {"label": "Finlandia", "iso2": "fi", "value": {"$": "GEO_INF_FIN"}, "at": "w:Finlandia"},
+        {"label": "Canada", "iso2": "ca", "value": {"$": "GEO_INF_CAN"}, "at": "w:Canada"},
+        {"label": "Russia", "iso2": "ru", "value": {"$": "GEO_INF_RUS"}, "at": "w:Russia"},
+        {"label": "Svezia", "iso2": "se", "value": {"$": "GEO_INF_SWE"}, "at": "w:Svezia"},
+        {"label": "Italia", "iso2": "it", "value": {"$": "GEO_INF_ITA"}, "at": "w:Italia"},
+        {"label": "India", "iso2": "in", "value": {"$": "GEO_INF_IND"}, "at": "w:India"},
+        {"label": "Africa", "value": {"$": "GEO_INF_AFR"}, "at": "w:Africa", "color": "#3FD0E0"},
+        {"label": "Brasile", "iso2": "br", "value": {"$": "GEO_INF_BRA"}, "at": "w:Brasile"}
+      ]},
+      "texts": [], "transition": {"type": "smoothleft", "dur": 0.55}, "sfx": [{"name": "pop", "at": "w:Groenlandia"}, {"name": "pop", "at": "w:Italia"}, {"name": "pop", "at": "w:Brasile"}]
+    },
+    {
+      "id": "s28_lesson", "type": "diagram", "chapter": "E l'Italia?",
+      "narration": "Quindi, la prossima volta che guardi una mappa, chiediti che cosa è stato sacrificato per disegnarla. La carta di Mercatore non mente per cattiveria: risponde a una domanda diversa. Ti dice come navigare, non quanto è grande un Paese. Per confrontare le dimensioni serve un'altra mappa, o meglio ancora, un globo.",
+      "key_message": "Ogni mappa risponde a una domanda: rotte (Mercatore), dimensioni (Equal Earth), tutto (globo).",
+      "visual_intent": "Schema domande → mappa adatta.",
+      "objects": ["schema 3 domande, 3 risposte"], "camera_behavior": "fissa", "animation": "coppie domanda-risposta in sequenza",
+      "data": {"nodes": [
+        {"id": "q1", "label": "Vuoi navigare?", "x": 340, "y": 330, "color": "#93A4C3", "at": "w:chiediti", "w": 400, "h": 130},
+        {"id": "q2", "label": "Vuoi confrontare le dimensioni?", "x": 960, "y": 330, "color": "#93A4C3", "at": "w:domanda", "w": 460, "h": 150},
+        {"id": "q3", "label": "Vuoi vedere tutto?", "x": 1580, "y": 330, "color": "#93A4C3", "at": "w:diversa", "w": 400, "h": 130},
+        {"id": "a1", "label": "Mercatore", "sub": "rotte e angoli", "x": 340, "y": 640, "color": "#FFC24B", "at": "w:navigare", "w": 400, "h": 150},
+        {"id": "a2", "label": "Equal Earth", "sub": "aree corrette", "x": 960, "y": 640, "color": "#5BE3A0", "at": "w:altra", "w": 400, "h": 150},
+        {"id": "a3", "label": "Il globo", "sub": "tutto, ma poco pratico", "x": 1580, "y": 640, "color": "#3FD0E0", "at": "w:globo", "w": 440, "h": 150}
+      ], "edges": [{"from": "q1", "to": "a1", "at": "w:navigare+0.3"}, {"from": "q2", "to": "a2", "at": "w:altra"}, {"from": "q3", "to": "a3", "at": "w:globo"}]},
+      "texts": [], "transition": {"type": "circleclose", "dur": 0.6}
+    },
+    {
+      "id": "s29_outro_globe", "type": "globe", "chapter": "",
+      "narration": "Adesso guarda di nuovo la Groenlandia e l'Africa. Sai che cosa stai vedendo davvero: la più grande isola del pianeta, accanto a un continente {{AFR_OVER_GRL:d0}} volte più grande.",
+      "key_message": "Chiusura: la verità sulle dimensioni, tornando all'inquadratura iniziale.",
+      "visual_intent": "Il globo torna all'inquadratura dell'inizio: chiusura circolare.",
+      "objects": ["globo NASA", "Groenlandia", "Africa"], "camera_behavior": "ritorno alla posizione del primo fotogramma",
+      "animation": "evidenziazioni con superfici reali",
+      "data": {
+        "cam": [{"t": 0, "lon": 14, "lat": 16, "dist": 3.7}, {"t": "end", "lon": -50, "lat": 50, "dist": 4.8}],
+        "highlights": [{"iso3": "GRL", "color": "#FFC24B", "from": 0.3}, {"group": "AFRICA", "color": "#3FD0E0", "from": 0.3}],
+        "pins": [
+          {"lon": -42, "lat": 72, "label": "Groenlandia", "sub": "{{A_GRL:m1}} mln km²", "at": "w:isola", "color": "#FFC24B", "dx": 24, "dy": -70},
+          {"lon": 20, "lat": 4, "label": "Africa", "sub": "{{AFRICA:m1}} mln km²", "at": "w:continente", "color": "#3FD0E0", "dx": 30, "dy": -70}
+        ]
+      },
+      "texts": [{"kind": "stat", "text": "×{{AFR_OVER_GRL:d0}}", "sub": "Africa rispetto alla Groenlandia", "at": "w:quattordici", "until": "end", "y": 130, "color": "#FFC24B"}],
+      "transition": {"type": "radial", "dur": 0.6}
+    },
+    {
+      "id": "s30_outro", "type": "typo", "chapter": "",
+      "narration": "E tu, quale Paese ti sembrava molto più grande, o molto più piccolo, di quanto sia in realtà? Scrivilo nei commenti, e continua a seguire Mondo a Confronto.",
+      "key_message": "Domanda finale e invito ai commenti.", "visual_intent": "Tipografia di chiusura con crediti.",
+      "objects": ["domanda finale", "crediti"], "camera_behavior": "fissa", "animation": "parole che salgono",
+      "data": {"mode": "outro", "badge": "Mondo a Confronto · Dati verificati", "summary": [
+        {"label": "Groenlandia", "iso2": "gl", "value": "{{A_GRL:m1}} mln km²", "color": "#FFC24B", "at": 0.2},
+        {"label": "Italia", "iso2": "it", "value": "{{A_ITA:n}} km²", "color": "#5BE3A0", "at": 0.45},
+        {"label": "Africa", "value": "{{AFRICA:m1}} mln km²", "color": "#3FD0E0", "at": 0.7}
+      ], "lines": [{"text": "Quale Paese ti ha sorpreso di più?", "at": 0.3, "size": 84}, {"text": "Scrivilo nei commenti", "at": "w:Scrivilo", "color": "#FFC24B", "size": 74}, {"text": "Dati: Wikipedia · Terra: NASA Earth Observatory · Confini: Natural Earth · Bandiere: flag-icons", "at": "w:Mondo", "color": "#93A4C3", "size": 28}]},
+      "texts": [], "transition": {"type": "fade", "dur": 0.5}, "pause_after": 1.2
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+ "engine": "viral",
+ "bank": true,
+ "format": "animal_verdict",
+ "story": "escalate",
+ "topic": "coconut_crab vs macadamia",
+ "hook": "¿Puede un cangrejo de los cocoteros romper una nuez de macadamia?",
+ "topic_score": 8,
+ "outcome": "holds",
+ "items": [
+  {
+   "name": "Cangrejo de los cocoteros",
+   "kind": "photo",
+   "photo_query": "coconut crab",
+   "value": 180,
+   "unit": "kgf",
+   "note": "cangrejo silvestre, hasta 2,1 kg"
+  },
+  {
+   "name": "Macadamia",
+   "kind": "photo",
+   "photo_query": "macadamia nut",
+   "value": 241,
+   "unit": "kgf"
+  }
+ ],
+ "beats": [
+  {
+   "role": "build",
+   "say": "Cangrejo de los cocoteros contra una nuez de macadamia.",
+   "show": "PINZA",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "Un inicio suave. Un apretón ligero.",
+   "show": "23 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 23,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "La presión sube. Un poco más.",
+   "show": "46 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 46,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Ahora va en serio.",
+   "show": "69 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 69,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Contra una nuez de macadamia.",
+   "show": "OBJETIVO",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "Datos reales de laboratorio, de un estudio científico publicado.",
+   "show": "DATOS REALES",
+   "focus": 0
+  },
+  {
+   "role": "build",
+   "say": "La prueba: presión lenta entre dos placas metálicas.",
+   "show": "LA PRUEBA",
+   "focus": 1
+  },
+  {
+   "role": "build",
+   "say": "La presión sube rápido.",
+   "show": "93 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 93,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Más fuerte. Los números no paran.",
+   "show": "116 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 116,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "Casi todo lo que tiene.",
+   "show": "139 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 139,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "A un paso del límite.",
+   "show": "162 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 162,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "heat",
+   "say": "Fuerza máxima. La presión aumenta.",
+   "show": "180 kgf",
+   "focus": 0,
+   "count": {
+    "item": 0,
+    "to": 180,
+    "unit": "kgf"
+   }
+  },
+  {
+   "role": "build",
+   "say": "¿Se rompe o aguanta?",
+   "show": "¿ROMPE O AGUANTA?",
+   "focus": -1
+  },
+  {
+   "role": "reveal",
+   "say": "¡Ni un rasguño! De media: 241 kilogramos de fuerza.",
+   "show": "DE MEDIA: 241 kgf",
+   "focus": 1
+  }
+ ],
+ "outro": "Lo siguiente que se rompe…",
+ "metadata": {
+  "youtube_description": "¿Acertaste antes del final?\nFuerza: Oka et al. 2016. Umbral: Schüler et al. 2014.\nAnimación basada en mediciones publicadas, no una prueba real.\n#animales #ciencia",
+  "tags": [
+   "animales",
+   "fuerza",
+   "ciencia",
+   "Cangrejo de los cocoteros",
+   "Macadamia"
+  ]
+ },
+ "facts": [
+  {
+   "claim": "Coconut crab: 1765 N (wild crabs 33-2120 g; size of the max crab not stated)",
+   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5120803"
+  },
+  {
+   "claim": "Macadamia nut (in shell): 2364 N (SD ±645 (1719-3009); max 3926)",
+   "source": "https://doi.org/10.1371/journal.pone.0102913"
+  }
+ ],
+ "id": "ases_v2_003",
+ "v1_id": "ases_r003",
+ "version": 2,
+ "channel": "ases",
+ "replaces": "ases_010",
+ "voiced": true
+}

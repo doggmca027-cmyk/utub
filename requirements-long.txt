@@ -1,0 +1,12 @@
+# Зависимости Long-конвейера (отдельно от requirements.txt Shorts). Все бесплатные, без ключей и аккаунтов.
+cryptography>=42
+jsonschema>=4
+requests
+numpy
+pillow
+soundfile
+edge-tts
+num2words
+faster-whisper
+pyspellchecker
+psutil

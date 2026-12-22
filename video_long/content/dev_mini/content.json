@@ -1,0 +1,25 @@
+{
+  "project": "dev_mini", "channel": "it", "language": "it", "title": "Prova tecnica",
+  "voice": {"engine": "edge", "voice": "it-IT-GiuseppeMultilingualNeural", "rate": "-6%"},
+  "claims": [{"fact": "AFR_OVER_GRL", "min": 13.5, "max": 14.5, "why": "quasi quattordici"}],
+  "scenes": [
+    {"id": "m1_globe", "type": "globe", "chapter": "",
+     "narration": "La Groenlandia sembra grande quanto l'Africa. Ma l'Africa è quasi {{AFR_OVER_GRL:d0}} volte più grande.",
+     "key_message": "prova", "visual_intent": "prova", "objects": ["globo"], "camera_behavior": "orbita", "animation": "highlight",
+     "data": {"cam": [{"t": 0, "lon": -50, "lat": 40, "dist": 4.4}, {"t": "end", "lon": 12, "lat": 18, "dist": 3.6}],
+              "highlights": [{"iso3": "GRL", "color": "#FFC24B", "from": "w:Groenlandia"}, {"group": "AFRICA", "color": "#3FD0E0", "from": "w:Africa"}]},
+     "texts": [{"kind": "title", "text": "La mappa mente?", "sub": "prova", "at": 0.5, "until": "end", "y": 740}],
+     "transition": {"type": "wipeleft", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]},
+    {"id": "m2_bars", "type": "bars", "chapter": "Prova",
+     "narration": "Ecco due Paesi, la Cina e il Brasile, messi a confronto per superficie.",
+     "key_message": "prova", "visual_intent": "prova", "objects": ["barre"], "camera_behavior": "fissa", "animation": "barre",
+     "data": {"divisor": 1000000, "dec": 1, "unit": "mln km²", "title": "Prova", "items": [
+        {"label": "Africa", "value": {"$": "AFRICA"}, "at": "w:Cina"}, {"label": "Groenlandia", "iso2": "gl", "value": {"$": "A_GRL"}, "at": "w:Brasile"}]},
+     "texts": [], "transition": {"type": "fadeblack", "dur": 0.6}, "sfx": [{"name": "pop", "at": "w:Cina"}]},
+    {"id": "m3_typo", "type": "typo", "chapter": "",
+     "narration": "Capitolo due. A sessanta gradi, quattro volte.",
+     "key_message": "prova", "visual_intent": "prova", "objects": ["titolo"], "camera_behavior": "fissa", "animation": "parole",
+     "data": {"mode": "chapter", "number": "02", "lines": [{"text": "Capitolo due", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "Quattro volte", "at": "w:quattro", "color": "#FFC24B"}]},
+     "texts": [], "transition": {"type": "fade", "dur": 0.5}}
+  ]
+}

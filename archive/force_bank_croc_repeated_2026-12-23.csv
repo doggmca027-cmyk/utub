@@ -1,0 +1,16 @@
+animal_id,object_id,force_ratio,outcome,hook_en,hook_es,why_intriguing
+croc_nile,macadamia,1.29,breaks,Can a Nile crocodile crack a macadamia nut?,¿Puede un cocodrilo del Nilo romper una nuez de macadamia?,"макадамия — самый прочный орех Schüler; 2,5-метровый крокодил: +29%"
+croc_nile_min,macadamia,1.23,breaks,Can even the weaker Nile crocodile crack a macadamia?,¿Puede incluso el cocodrilo del Nilo más débil romper una nuez de macadamia?,слабейший из двух всё равно +23% — серия с нильским
+croc_philippine,macadamia,1.16,breaks,Can a Philippine crocodile crack a macadamia nut?,¿Puede un cocodrilo filipino romper una nuez de macadamia?,"редкий вид, особь 2,4 м / 69 кг: +16%"
+caiman_black,macadamia,1.14,breaks,Can a black caiman crack a macadamia nut?,¿Puede un caimán negro romper una nuez de macadamia?,"кайман 2,5 м легче нильского, но тоже проходит (+14%)"
+croc_cuban_max,macadamia,1.32,breaks,Can the strongest Cuban crocodile crack a macadamia?,¿Puede el cocodrilo cubano más fuerte romper una nuez de macadamia?,"средний кубинский не может (0,89), сильнейший — может: пара для серии"
+alligator_chinese,almond,1.21,breaks,Can a Chinese alligator crack an almond in its shell?,¿Puede un aligátor chino romper una almendra con cáscara?,"1,5 м и 14 кг — «маленький», но +21% к порогу миндаля"
+caiman_schneider,almond,1.21,breaks,Can a Schneider's dwarf caiman crack an almond in its shell?,¿Puede un caimán de frente lisa romper una almendra con cáscara?,"карликовый кайман 1,5 м: +21%"
+caiman_cuvier_max,almond,1.26,breaks,Can the strongest dwarf caiman crack an almond in its shell?,¿Puede el caimán enano más fuerte romper una almendra con cáscara?,"самый мелкий вид выборки (ср. 1,33 м), сильнейший из трёх: +26%"
+caiman_yacare_max,almond,1.33,breaks,Can the strongest yacare caiman crack an almond in its shell?,¿Puede el yacaré más fuerte romper una almendra con cáscara?,"средний якаре почти на пороге (мёртвая зона), сильнейший +33%"
+caiman_broadsnouted_min,almond,1.17,breaks,Can even the weakest broad-snouted caiman crack an almond?,¿Puede incluso el yacaré overo más débil romper una almendra con cáscara?,слабейший из пяти всё равно +17%
+caiman_spectacled_min,almond,1.28,breaks,Can even the weakest spectacled caiman crack an almond?,¿Puede incluso el caimán de anteojos más débil romper una almendra con cáscara?,слабейший из четырёх: +28%
+croc_cuban,macadamia,0.89,holds,Can a Cuban crocodile crack a macadamia nut?,¿Puede un cocodrilo cubano romper una nuez de macadamia?,"не хватает 11%; рядом пара с сильнейшим кубинским, который ломает"
+croc_slender,macadamia,0.88,holds,Can a slender-snouted crocodile crack a macadamia nut?,¿Puede un cocodrilo de hocico fino romper una nuez de macadamia?,"2,5 м, как нильский, но узкая морда: 88%"
+gharial,macadamia,0.80,holds,Can a gharial crack a macadamia nut?,¿Puede un gavial romper una nuez de macadamia?,"3,3 м и 112 кг — длиннее нильского, но 80% порога"
+croc_dwarf,macadamia,0.76,holds,Can a dwarf crocodile crack a macadamia nut?,¿Puede un cocodrilo enano romper una nuez de macadamia?,"1,8 кН у 17-кг крокодила впечатляют, но это 76%"

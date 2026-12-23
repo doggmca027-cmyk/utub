@@ -97,7 +97,7 @@
       "key_message": "Apertura del primo capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
       "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
       "data": {"mode": "chapter", "number": "01", "lines": [{"text": "Capitolo uno", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "Il mare e la bussola", "at": "w:Il", "color": "#FFC24B"}]},
-      "texts": [], "transition": {"type": "wiperight", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+      "texts": [], "transition": {"type": "wiperight", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}], "pause_after": 0.1
     },
     {
       "id": "s07_mercatore", "type": "timeline", "chapter": "Il mare e la bussola",
@@ -162,7 +162,7 @@
       "key_message": "Apertura del secondo capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
       "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
       "data": {"mode": "chapter", "number": "02", "lines": [{"text": "Capitolo due", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "La matematica dell'illusione", "at": "w:La", "color": "#3FD0E0", "size": 104}]},
-      "texts": [], "transition": {"type": "slideright", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+      "texts": [], "transition": {"type": "slideright", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}], "pause_after": 0.1
     },
     {
       "id": "s12_formula", "type": "chart", "chapter": "La matematica dell'illusione",
@@ -209,7 +209,7 @@
       "key_message": "Apertura del terzo capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
       "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
       "data": {"mode": "chapter", "number": "03", "lines": [{"text": "Capitolo tre", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "Le dimensioni vere", "at": "w:Le", "color": "#5BE3A0"}]},
-      "texts": [], "transition": {"type": "slideup", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+      "texts": [], "transition": {"type": "slideup", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}], "pause_after": 0.1
     },
     {
       "id": "s16_greenland_moves", "type": "map", "chapter": "Le dimensioni vere",
@@ -287,7 +287,7 @@
       "key_message": "Apertura del quarto capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
       "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
       "data": {"mode": "chapter", "number": "04", "lines": [{"text": "Capitolo quattro", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "Altre mappe, altre scelte", "at": "w:Altre#1", "color": "#9C8CFF"}]},
-      "texts": [], "transition": {"type": "wipedown", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+      "texts": [], "transition": {"type": "wipedown", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}], "pause_after": 0.1
     },
     {
       "id": "s21_projections", "type": "timeline", "chapter": "Altre mappe, altre scelte",
@@ -345,7 +345,7 @@
       "key_message": "Apertura del quinto capitolo.", "visual_intent": "Tipografia dinamica con numero capitolo.",
       "objects": ["titolo capitolo"], "camera_behavior": "fissa", "animation": "parole che salgono",
       "data": {"mode": "chapter", "number": "05", "lines": [{"text": "Capitolo cinque", "at": 0.2, "color": "#93A4C3", "size": 56}, {"text": "E l'Italia?", "at": "w:E", "color": "#5BE3A0", "size": 150}]},
-      "texts": [], "transition": {"type": "zoomin", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}]
+      "texts": [], "transition": {"type": "zoomin", "dur": 0.5}, "sfx": [{"name": "whoosh", "at": 0.1}], "pause_after": 0.1
     },
     {
       "id": "s25_italy_scandinavia", "type": "shapes", "chapter": "E l'Italia?",

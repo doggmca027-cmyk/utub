@@ -90,12 +90,23 @@ export const useWorld = () => {
 };
 
 // ---- фон: единый для всех сцен (меняется только лёгкий оттенок)
-export const Background: React.FC<{ tint?: string }> = ({ tint = C.cyan }) => {
+// «Живой» фон: сетка заметно ползёт, два мягких световых пятна плывут по восьмёркам, искры медленно поднимаются. Экран не бывает статичным
+// даже на схеме с тремя блоками; стоимость — несколько градиентов и ~16 кружков на кадр (на время рендера не влияет).
+const SPARKS = Array.from({ length: 16 }).map((_, i) => ({
+  x: (i * 977) % 1920, y: (i * 613) % 1080, r: 2 + (i % 3), sp: 10 + (i % 5) * 4, ph: i * 1.7,
+}));
+
+/** lite: у карт и глобусов своя камера, а кадр самый дорогой (покадровая отрисовка холста) — им оставляем только дрейфующую сетку, без пятен и искр. */
+export const Background: React.FC<{ tint?: string; lite?: boolean }> = ({ tint = C.cyan, lite = false }) => {
   const sec = useSec();
-  const drift = (sec * 6) % 120;
+  const drift = (sec * 14) % 120;
+  const b1 = { x: 1440 + Math.sin(sec * 0.31) * 260, y: 300 + Math.sin(sec * 0.62) * 130 };
+  const b2 = { x: 420 + Math.cos(sec * 0.27) * 240, y: 800 + Math.sin(sec * 0.45) * 110 };
   return (
     <AbsoluteFill style={{ background: `radial-gradient(1400px 900px at 72% 28%, #16305E 0%, ${C.bg1} 38%, ${C.bg0} 78%)` }}>
-      <svg width={W} height={H} style={{ position: "absolute", opacity: 0.09 }}>
+      {lite ? null : <div style={{ position: "absolute", left: 0, top: 0, width: 1040, height: 1040, transform: `translate(${b1.x - 520}px, ${b1.y - 520}px)`, willChange: "transform", background: `radial-gradient(closest-side, ${tint}2E, transparent)` }} />}
+      {lite ? null : <div style={{ position: "absolute", left: 0, top: 0, width: 920, height: 920, transform: `translate(${b2.x - 460}px, ${b2.y - 460}px)`, willChange: "transform", background: `radial-gradient(closest-side, ${C.amber}1C, transparent)` }} />}
+      <svg width={W} height={H} style={{ position: "absolute", opacity: 0.12 }}>
         {Array.from({ length: 18 }).map((_, i) => (
           <line key={"v" + i} x1={i * 120 + drift - 120} y1={0} x2={i * 120 + drift - 120} y2={H} stroke={tint} strokeWidth={1} />
         ))}
@@ -103,8 +114,28 @@ export const Background: React.FC<{ tint?: string }> = ({ tint = C.cyan }) => {
           <line key={"h" + i} x1={0} y1={i * 120 - (drift % 120) + 60} x2={W} y2={i * 120 - (drift % 120) + 60} stroke={tint} strokeWidth={1} />
         ))}
       </svg>
+      {lite ? null : (
+        <svg width={W} height={H} style={{ position: "absolute" }}>
+          {SPARKS.map((s, i) => {
+            const y = (((s.y - sec * s.sp) % H) + H) % H;
+            const x = s.x + Math.sin(sec * 0.5 + s.ph) * 26;
+            return <circle key={i} cx={x} cy={y} r={s.r} fill={tint} opacity={0.16 + 0.12 * Math.sin(sec * 1.3 + s.ph)} />;
+          })}
+        </svg>
+      )}
     </AbsoluteFill>
   );
+};
+
+/** Медленная «камера» для статичных по природе сцен (схема, число, график, столбцы): плавный наезд + лёгкий дрейф на протяжении всей сцены.
+ *  k — сила (1 = наезд до 4,5 % и дрейф ±10 px). Карты и глобусы имеют собственную камеру и сюда не попадают. */
+export const Alive: React.FC<{ k: number; duration: number; children: React.ReactNode }> = ({ k, duration, children }) => {
+  const sec = useSec();
+  const p = clamp(sec / Math.max(1, duration));
+  const scale = 1 + 0.045 * k * p;
+  const dx = Math.sin(sec * 0.35) * 10 * k;
+  const dy = Math.cos(sec * 0.27) * 7 * k;
+  return <AbsoluteFill style={{ transform: `translate(${dx}px, ${dy}px) scale(${scale})`, transformOrigin: "50% 46%" }}>{children}</AbsoluteFill>;
 };
 
 /** тень снизу — читаемость субтитров, поверх всего содержимого */

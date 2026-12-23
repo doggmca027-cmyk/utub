@@ -14,6 +14,11 @@ export const Timeline: React.FC<{ scene: SceneProps }> = ({ scene }) => {
       <svg width={1920} height={1080} style={{ position: "absolute" }}>
         <line x1={x0} y1={y} x2={x1} y2={y} stroke="rgba(120,160,230,0.25)" strokeWidth={8} strokeLinecap="round" />
         <line x1={x0} y1={y} x2={x0 + (x1 - x0) * lineP} y2={y} stroke={C.cyan} strokeWidth={8} strokeLinecap="round" style={{ filter: `drop-shadow(0 0 12px ${C.cyan}AA)` }} />
+        {/* после отрисовки по линии пробегает световой импульс — шкала не замирает */}
+        {lineP > 0.98 ? (() => {
+          const f = ((sec - ev[ev.length - 1].at) * 0.22) % 1;
+          return <circle cx={x0 + (x1 - x0) * f} cy={y} r={12} fill="#fff" opacity={0.85 * Math.sin(Math.PI * f)} style={{ filter: `drop-shadow(0 0 14px ${C.cyan})` }} />;
+        })() : null}
       </svg>
       {ev.map((e, i) => {
         const a = tw(sec, e.at, e.at + 0.7, eo);

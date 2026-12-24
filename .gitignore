@@ -24,6 +24,8 @@ review/*.mp4
 ready/*.mp4
 published/*.mp4
 review/**/*.mp4
+review/*
+!review/.gitkeep
 ready/**/*.mp4
 published/**/*.mp4
 client_secret*.json

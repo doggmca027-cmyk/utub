@@ -26,6 +26,8 @@ published/*.mp4
 review/**/*.mp4
 review/*
 !review/.gitkeep
+# клипы владельца для Crumb World: видео в git не нужны
+review/crumb/source/
 ready/**/*.mp4
 published/**/*.mp4
 client_secret*.json

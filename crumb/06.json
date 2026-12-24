@@ -1,0 +1,64 @@
+{
+ "id": "crumb-06",
+ "title": "In This World, Never Look Up",
+ "hook": "What's above the cave?",
+ "background": "cave",
+ "made_for_kids": false,
+ "series": "Captain Chip's Treasure",
+ "series_number": 1,
+ "description": "One rule in this cave. Just one.\n#cookies #animation #funny",
+ "first_comment": "Would you look up?",
+ "beats": [
+  {
+   "who": "chip",
+   "emotion": "fear",
+   "say": "Don't look up!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "What if I peek?"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "I never look up. Ever."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "fear",
+   "say": "Something grabbed my hat!"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Try this little mirror."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Looking up, but sideways!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "It's a giant hand!"
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "It only takes non lookers.",
+   "reveal": true
+  },
+  {
+   "who": "choc",
+   "emotion": "fear",
+   "say": "I've been so careful!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Look alive. Or just look."
+  }
+ ]
+}

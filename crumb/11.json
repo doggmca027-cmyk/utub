@@ -1,0 +1,65 @@
+{
+ "id": "crumb-11",
+ "title": "In This World, Gravity Takes Coffee Breaks",
+ "hook": "Where did the floor go?",
+ "background": "office",
+ "made_for_kids": false,
+ "series": "Mr. Biscotti's Office",
+ "series_number": 3,
+ "description": "Break time goes a bit too far.\n#cookies #animation #funny",
+ "first_comment": "Where would you float to?",
+ "beats": [
+  {
+   "who": "biscotti",
+   "emotion": "surprise",
+   "say": "Why is my desk flying?"
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Break time! Gravity's out."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "fear",
+   "say": "I'm leaving through the window!"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "My chain holds me."
+  },
+  {
+   "who": "choc",
+   "emotion": "fear",
+   "say": "The chain floats too!"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "prop": "bag",
+   "say": "Heavy potion. One sip."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "I drank the whole bottle."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "anger",
+   "say": "Gravity's back. Where's Crumb?",
+   "reveal": true
+  },
+  {
+   "who": "crumb",
+   "emotion": "sad",
+   "say": "Downstairs. Way downstairs."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "joy",
+   "say": "Employee of the basement!"
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "crumb-18",
+ "title": "In This World, The Map Draws Itself",
+ "hook": "Where is the treasure?",
+ "background": "mine",
+ "made_for_kids": false,
+ "series": "Captain Chip's Treasure",
+ "series_number": 3,
+ "description": "A map with a mind of its own.\n#cookies #animation #funny",
+ "first_comment": "Would you follow this map?",
+ "beats": [
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "The map shows treasure!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "It moved."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Dig faster!"
+  },
+  {
+   "who": "crumblet",
+   "emotion": "sweat",
+   "prop": "pickaxe",
+   "say": "It moved again."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Never look at it."
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "I'll sit on it."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "prop": "chest",
+   "say": "Found the chest!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "prop": "chest",
+   "say": "Inside: a map of us.",
+   "reveal": true
+  },
+  {
+   "who": "crumblet",
+   "emotion": "fear",
+   "say": "Someone's marking an X."
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "I hate being valuable."
+  }
+ ]
+}

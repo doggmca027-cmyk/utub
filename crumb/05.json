@@ -1,0 +1,65 @@
+{
+ "id": "crumb-05",
+ "title": "In This World, Everyone Sees Their Stale Date",
+ "hook": "Why is his date blank?",
+ "background": "witch_shop",
+ "made_for_kids": false,
+ "series": "Crumb's Bad Day",
+ "series_number": 3,
+ "description": "Everyone has a date. Almost everyone.\n#cookies #animation #funny",
+ "first_comment": "Would you want to see your date?",
+ "beats": [
+  {
+   "who": "crumblet",
+   "emotion": "joy",
+   "say": "Mine says Friday!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Mine says nothing."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "He lives forever! Get him!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "It's probably a printing error."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Then you take every risk."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "prop": "bomb",
+   "say": "Why am I holding this?"
+  },
+  {
+   "who": "hexa",
+   "emotion": "joy",
+   "say": "You can't expire. Relax."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Display cookies never do.",
+   "reveal": true
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "I'm a display model?"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sad",
+   "say": "Congratulations. I'm made of plastic."
+  }
+ ]
+}

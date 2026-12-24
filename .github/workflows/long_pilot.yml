@@ -36,7 +36,8 @@ jobs:
             exit 1
           fi
           python3 -m venv "$RUNNER_TEMP/rc"
-          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
+          echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
 
       - name: Системные пакеты (ffmpeg, библиотеки браузера Remotion)
@@ -72,7 +73,9 @@ jobs:
         env:
           LONG_GL: swangle
           PYTHONUNBUFFERED: "1"
-        run: python -X utf8 scripts/long_studio.py all --project "${{ inputs.project }}"
+          PROJECT: ${{ inputs.project }}
+        # репозиторий публичный: вывод студии (темы, тексты, ответы сервисов) идёт в файл, в журнал — одна строка статуса
+        run: python -X utf8 scripts/quiet.py longstudio -- python -X utf8 scripts/long_studio.py all --project "$PROJECT"
 
       - name: Сводка размеров и времени
         if: always()
@@ -81,15 +84,22 @@ jobs:
           ls -la out/long/pilot/${{ inputs.project }}/final 2>/dev/null || true
           df -h . | tail -1
 
-      - name: Артефакт — ролик, отчёты, кадры, лицензии
+      - name: Упаковать результат под паролем (ролик, отчёты, кадры, лицензии, журнал)
+        if: always()
+        env:
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+          PROJECT: ${{ inputs.project }}
+        run: |
+          P="out/long/pilot/$PROJECT"
+          mkdir -p out/art/long
+          "$RC_PY" scripts/artifact_pack.py pack out/art/long/long.zip "$P/final/*.mp4" "$P/report/**/*" "$P/plan.json" "$P/subs.ass" 'out/logs/longstudio.log'
+
+      - name: Артефакт — зашифрованный архив
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: long-${{ inputs.project }}
-          path: |
-            out/long/pilot/${{ inputs.project }}/final/*.mp4
-            out/long/pilot/${{ inputs.project }}/report/**
-            out/long/pilot/${{ inputs.project }}/plan.json
-            out/long/pilot/${{ inputs.project }}/subs.ass
+          name: long-${{ github.run_id }}
+          path: out/art/long/long.zip
+          retention-days: 5
           if-no-files-found: warn
           retention-days: 14

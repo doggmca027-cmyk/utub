@@ -280,6 +280,15 @@ jobs:
           RELEASE_IN: ${{ inputs.release }}
           # ключ Upload-Post кладётся в окружение ТОЛЬКО в режиме publish: в review-only отправить ролик физически нечем
           UPLOAD_POST_API_KEY: ${{ steps.gate.outputs.mode == 'publish' && secrets.UPLOAD_POST_API_KEY || '' }}
+          # прямая загрузка в YouTube (основной путь) включается переменной репозитория YT_DIRECT=primary — после проверки тестовой загрузкой
+          YT_DIRECT: ${{ vars.YT_DIRECT }}
+          YT_CLIENT_ID: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_CLIENT_ID || '' }}
+          YT_CLIENT_SECRET: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_CLIENT_SECRET || '' }}
+          YT_REFRESH_TOKEN_1: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_1 || '' }}
+          YT_REFRESH_TOKEN_2: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_2 || '' }}
+          YT_REFRESH_TOKEN_GM: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_GM || '' }}
+          YT_REFRESH_TOKEN_IT: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_IT || '' }}
+          YT_REFRESH_TOKEN_US: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_US || '' }}
           HF_HUB_OFFLINE: "1"
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"   # потоков рендера = ядер раннера

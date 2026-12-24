@@ -20,6 +20,8 @@ assets/** filter=repocrypt diff=repocrypt merge=repocrypt -text
 requirements.txt filter=repocrypt diff=repocrypt merge=repocrypt -text
 CLAUDE.md filter=repocrypt diff=repocrypt merge=repocrypt -text
 PLAN.md filter=repocrypt diff=repocrypt merge=repocrypt -text
+UTUB_AGENT_CHECKPOINT.md filter=repocrypt diff=repocrypt merge=repocrypt -text
+video_long/content/** filter=repocrypt diff=repocrypt merge=repocrypt -text
 scripts/repo_crypt.py -filter -diff -merge
 **/.gitattributes -filter -diff
 **/.gitkeep -filter -diff

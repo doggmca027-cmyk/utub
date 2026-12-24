@@ -1,0 +1,24 @@
+{
+  "files.watcherExclude": {
+    "**/out/**": true,
+    "**/node_modules/**": true,
+    "**/.venv/**": true,
+    "**/models/**": true,
+    "**/review/**": true,
+    "**/audio/**": true,
+    "**/*.mp4": true,
+    "**/*.wav": true
+  },
+  "search.exclude": {
+    "**/out": true,
+    "**/node_modules": true,
+    "**/.venv": true,
+    "**/models": true,
+    "**/review": true,
+    "**/audio": true,
+    "**/*.mp4": true,
+    "**/*.wav": true
+  },
+  "python.analysis.exclude": ["**/out/**", "**/.venv/**", "**/node_modules/**"],
+  "typescript.tsserver.watchOptions": { "excludeDirectories": ["**/node_modules", "**/out"] }
+}

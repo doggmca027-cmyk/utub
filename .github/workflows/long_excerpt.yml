@@ -1,0 +1,82 @@
+name: long_excerpt
+
+# Отрывок Long из настоящих кадров: только вручную, ничего не публикует и не коммитит; результат — архив с паролем.
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Канал"
+        type: choice
+        options: [as]
+        default: as
+
+permissions:
+  contents: read
+
+concurrency:
+  group: long-excerpt
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа::секрет REPO_CRYPT_KEY не задан."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
+          echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: ffmpeg
+        run: command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+
+      - name: Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-long.txt
+
+      - name: Python-пакеты
+        run: pip install -r requirements-long.txt
+
+      - name: Сборка отрывка
+        env:
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          CHANNEL: ${{ inputs.channel }}
+        # репозиторий публичный: вывод идёт в файл, в журнал — одна строка статуса
+        run: python -X utf8 scripts/quiet.py excerpt -- python -X utf8 scripts/long_excerpt.py --channel "$CHANNEL"
+
+      - name: Упаковать результат под паролем
+        if: always()
+        env:
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          D="out/long_review/excerpt_$CHANNEL"
+          mkdir -p out/art/excerpt
+          "$RC_PY" scripts/artifact_pack.py pack out/art/excerpt/excerpt.zip "$D/*.mp4" "$D/*.jpg" "$D/*.csv" "$D/*.json" 'out/logs/excerpt.log'
+
+      - name: Артефакт — зашифрованный архив
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: excerpt-${{ github.run_id }}
+          path: out/art/excerpt/excerpt.zip
+          retention-days: 5
+          if-no-files-found: warn

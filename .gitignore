@@ -28,6 +28,10 @@ review/*
 !review/.gitkeep
 # клипы владельца для Crumb World: видео в git не нужны
 review/crumb/source/
+# навыки Remotion ставятся командой `remotion skills add`, в git не нужны
+.agents/
+.claude/skills/
+skills-lock.json
 ready/**/*.mp4
 published/**/*.mp4
 client_secret*.json

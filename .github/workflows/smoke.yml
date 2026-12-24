@@ -144,6 +144,25 @@ jobs:
           path: models
           key: ${{ steps.modelkey.outputs.key }}
 
+      - name: Кэш Rhubarb Lip Sync
+        id: rhubarbcache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models/rhubarb
+          key: rhubarb-1.14.0-${{ runner.os }}
+
+      - name: Rhubarb скачивается и размечает пробный звук
+        id: rhubarb
+        if: ${{ !cancelled() }}
+        run: python3 scripts/rhubarb.py
+
+      - name: Сохранить кэш Rhubarb
+        if: steps.rhubarb.outcome == 'success' && steps.rhubarbcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models/rhubarb
+          key: rhubarb-1.14.0-${{ runner.os }}
+
       # --- проверки: каждая идёт, даже если предыдущая упала (кроме случая, когда не поставилось окружение) ---
       - name: Озвучка пробной фразы каждого канала + WER
         id: voice

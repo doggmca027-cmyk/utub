@@ -252,6 +252,22 @@ jobs:
           fi
           exit "$rc"
 
+      # Слепок расписания по данным YouTube (только чтение): daily и publish считают занятые слоты по ФАКТИЧЕСКОМУ publishAt в YouTube
+      # (чужой/ручной ролик слот занимает, удалённый в Studio — освобождает), а не только по data/videos.json. Не получилось — считаем по базе, как раньше.
+      - name: "Слепок расписания YouTube (только чтение)"
+        id: ytstate
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+        run: python scripts/quiet.py ytstate -- python scripts/youtube_sync.py --from "$(date -u -d '-2 days' +%F)" --to "$(date -u -d '+10 days' +%F)" --state-out out/yt_state.json --report out/yt_sync_before.json
+
       # --- главный шаг ---
       # Весь вывод daily.py (темы, названия, тексты) уходит в out/logs/daily.log и потом в зашифрованный reports/; в лог Actions — одна строка.
       - name: "Конвейер всех каналов (daily.py — очередь, озвучка, видео, контролёр, отправка)"
@@ -264,6 +280,15 @@ jobs:
           RELEASE_IN: ${{ inputs.release }}
           # ключ Upload-Post кладётся в окружение ТОЛЬКО в режиме publish: в review-only отправить ролик физически нечем
           UPLOAD_POST_API_KEY: ${{ steps.gate.outputs.mode == 'publish' && secrets.UPLOAD_POST_API_KEY || '' }}
+          # прямая загрузка в YouTube (основной путь) включается переменной репозитория YT_DIRECT=primary — после проверки тестовой загрузкой
+          YT_DIRECT: ${{ vars.YT_DIRECT }}
+          YT_CLIENT_ID: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_CLIENT_ID || '' }}
+          YT_CLIENT_SECRET: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_CLIENT_SECRET || '' }}
+          YT_REFRESH_TOKEN_1: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_1 || '' }}
+          YT_REFRESH_TOKEN_2: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_2 || '' }}
+          YT_REFRESH_TOKEN_GM: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_GM || '' }}
+          YT_REFRESH_TOKEN_IT: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_IT || '' }}
+          YT_REFRESH_TOKEN_US: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_US || '' }}
           HF_HUB_OFFLINE: "1"
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"   # потоков рендера = ядер раннера
@@ -414,6 +439,26 @@ jobs:
         run: >-
           python3 scripts/notify.py report --gate out/cloud_gate.json --report out/cloud_report.json
           --run-url "$RUN_URL" --outcomes "$OUTCOMES" --summary-file "$GITHUB_STEP_SUMMARY"
+
+      # Проверка в конце: у каждого работающего канала на каждые из ближайших 3 суток (по Киеву, как у владельца в Studio) ровно по норме РОЛИКОВ В YOUTUBE.
+      # Не хватает или лишнее, либо облако и YouTube расходятся — предупреждение в Summary и Telegram (если настроен); день заполненным не считается.
+      - name: "Проверка расписания в YouTube: ровно по норме на ближайшие 3 суток (Киев)"
+        id: ytaudit
+        if: always() && steps.unlock.outcome == 'success'
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 scripts/youtube_sync.py --from "$(date -u -d '-2 days' +%F)" --to "$(date -u -d '+5 days' +%F)" --audit-kyiv --kyiv-days 3 --report out/yt_audit.json --text-file out/yt_audit.txt --summary-file "$GITHUB_STEP_SUMMARY" || true
+          if [ -s out/yt_audit.txt ]; then python3 scripts/notify.py text "$(cat out/yt_audit.txt)" || true; fi
 
       - name: "Отчёт: расшифровка не удалась (без ключа ничего не сделано и не опубликовано)"
         if: always() && steps.unlock.outcome != 'success'

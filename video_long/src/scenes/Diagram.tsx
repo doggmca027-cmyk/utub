@@ -25,6 +25,11 @@ export const Diagram: React.FC<{ scene: SceneProps }> = ({ scene }) => {
             <g key={i}>
               <line x1={x1} y1={y1} x2={x1 + (x2 - x1) * p} y2={y1 + (y2 - y1) * p} stroke={C.mute} strokeWidth={6} markerEnd={p > 0.98 ? "url(#ah)" : undefined} strokeLinecap="round" />
               {e.label ? <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 24} textAnchor="middle" fontSize={28} fontWeight={800} fill={C.amber} opacity={p}>{e.label}</text> : null}
+              {/* когда стрелка нарисована, по ней бегут огоньки: схема не замирает, пока диктор договаривает */}
+              {p > 0.98 ? [0, 1].map((k) => {
+                const f = (((sec - e.at) * 0.42 + k * 0.5) % 1 + 1) % 1;
+                return <circle key={k} cx={x1 + (x2 - x1) * f} cy={y1 + (y2 - y1) * f} r={9} fill={C.amber} opacity={0.9 * Math.sin(Math.PI * f)} style={{ filter: `drop-shadow(0 0 8px ${C.amber})` }} />;
+              }) : null}
             </g>
           );
         })}
@@ -33,8 +38,9 @@ export const Diagram: React.FC<{ scene: SceneProps }> = ({ scene }) => {
         const n = byId[n0.id];
         const a = tw(sec, n.at, n.at + 0.6, eo);
         const vis = Math.max(0.14, a);
+        const breath = a > 0.98 ? Math.sin(sec * 2.2 + i * 1.3) : 0; // «дыхание» уже показанных блоков
         return (
-          <div key={i} style={{ position: "absolute", left: n.x - n.w / 2, top: n.y - n.h / 2, width: n.w, height: n.h, opacity: vis, transform: `scale(${0.92 + 0.08 * a})`, background: a > 0.05 ? "rgba(14,26,52,0.92)" : "rgba(14,26,52,0.4)", border: `4px ${a > 0.05 ? "solid" : "dashed"} ${n.color}`, borderRadius: 24, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", boxShadow: a > 0.05 ? `0 0 36px ${n.color}44` : "none", padding: 14, textAlign: "center" }}>
+          <div key={i} style={{ position: "absolute", left: n.x - n.w / 2, top: n.y - n.h / 2 + breath * 4, width: n.w, height: n.h, opacity: vis, transform: `scale(${0.92 + 0.08 * a + breath * 0.008})`, background: a > 0.05 ? "rgba(14,26,52,0.92)" : "rgba(14,26,52,0.4)", border: `4px ${a > 0.05 ? "solid" : "dashed"} ${n.color}`, borderRadius: 24, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", boxShadow: a > 0.05 ? `0 0 ${36 + breath * 12}px ${n.color}${breath > 0 ? "66" : "44"}` : "none", padding: 14, textAlign: "center" }}>
             <div style={{ fontSize: 40, fontWeight: 800, color: C.ink, lineHeight: 1.1 }}>{n.label}</div>
             {n.sub ? <div style={{ marginTop: 8, fontSize: 26, fontWeight: 700, color: n.color }}>{n.sub}</div> : null}
           </div>

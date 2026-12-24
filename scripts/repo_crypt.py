@@ -43,6 +43,7 @@ PATTERNS = (
     "config/**", "channels/**", "ideas/**", "research/**", "data/**", "logs/**", "published/**", "reports/**", "specs/**",
     "docs/**", "audio/**", "review/**", "ready/**", "scripts/**", "video/**", "assets/**", ".claude/**",
     "requirements.txt", "CLAUDE.md", "PLAN.md",
+    "UTUB_AGENT_CHECKPOINT.md", "video_long/content/**",  # 24.12.2026: чекпоинт и тексты Long тоже закрыты (история до этого открыта)
 )
 OPEN_FILES = ("scripts/repo_crypt.py",)  # расшифровщик обязан лежать открытым: его запускают до расшифровки
 # Исключения внутри шифруемого: сами не шифруются (служебные файлы git и пустые заглушки)

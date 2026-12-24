@@ -4,6 +4,10 @@
  "hook": "Who is this guy?",
  "background": "living_room",
  "made_for_kids": false,
+ "series": "Crumb's Bad Day",
+ "series_number": 2,
+ "description": "Stay warm or be forgotten.\n#cookies #animation #funny",
+ "first_comment": "Who would forget you first?",
  "beats": [
   {
    "who": "crumblet",

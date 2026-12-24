@@ -1,0 +1,64 @@
+{
+ "id": "crumb-20",
+ "title": "In This World, Secrets Weigh Something",
+ "hook": "What is he hiding?",
+ "background": "witch_shop",
+ "made_for_kids": false,
+ "series": "Big Choc Is Cool",
+ "series_number": 1,
+ "description": "Small secrets get surprisingly heavy.\n#cookies #animation #funny",
+ "first_comment": "How heavy is your secret?",
+ "beats": [
+  {
+   "who": "chip",
+   "emotion": "sweat",
+   "say": "I'm not hiding anything."
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "You're sinking into the floor."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "It's just a small secret!"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Tell it. Feel lighter."
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "I can't swim."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "joy",
+   "say": "I told mine! I'm floating!"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "I have no feelings."
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "The floor just broke.",
+   "reveal": true
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "You love tiny hats?"
+  },
+  {
+   "who": "choc",
+   "emotion": "love",
+   "say": "So light. So ashamed."
+  }
+ ]
+}

@@ -4,6 +4,10 @@
  "hook": "Who wakes him up?",
  "background": "living_room",
  "made_for_kids": false,
+ "series": "Crumb's Bad Day",
+ "series_number": 5,
+ "description": "Just five minutes. Promise.\n#cookies #animation #funny",
+ "first_comment": "How long was your longest nap?",
  "beats": [
   {
    "who": "crumb",

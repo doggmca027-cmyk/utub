@@ -4,6 +4,10 @@
  "hook": "Whose hat is best?",
  "background": "office",
  "made_for_kids": false,
+ "series": "Mr. Biscotti's Office",
+ "series_number": 2,
+ "description": "The best hat wins a great spot.\n#cookies #animation #funny",
+ "first_comment": "Which hat would you wear?",
  "beats": [
   {
    "who": "biscotti",

@@ -4,6 +4,10 @@
  "hook": "Who is number thirteen?",
  "background": "living_room",
  "made_for_kids": false,
+ "series": "Mr. Biscotti's Office",
+ "series_number": 1,
+ "description": "Count the cookies. Count again.\n#cookies #animation #funny",
+ "first_comment": "Who would you vote out?",
  "beats": [
   {
    "who": "biscotti",

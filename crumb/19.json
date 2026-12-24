@@ -1,0 +1,65 @@
+{
+ "id": "crumb-19",
+ "title": "In This World, Compliments Make You Grow",
+ "hook": "Why is he huge?",
+ "background": "office",
+ "made_for_kids": false,
+ "series": "Mr. Biscotti's Office",
+ "series_number": 5,
+ "description": "Be nice. Not too nice.\n#cookies #animation #funny",
+ "first_comment": "What compliment made you grow?",
+ "beats": [
+  {
+   "who": "crumblet",
+   "emotion": "joy",
+   "say": "Nice tie, mister Biscotti!"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "surprise",
+   "say": "Did I just grow?"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Great haircut, sir."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "More! Say more!"
+  },
+  {
+   "who": "choc",
+   "emotion": "anger",
+   "say": "The roof is cracking."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "prop": "bag",
+   "say": "Insults will shrink him."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Your tie is average."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sad",
+   "say": "Now I'm crying. And leaking.",
+   "reveal": true
+  },
+  {
+   "who": "crumblet",
+   "emotion": "fear",
+   "say": "The office is flooding!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Lovely pool, sir. Oh no."
+  }
+ ]
+}

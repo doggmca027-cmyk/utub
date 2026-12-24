@@ -4,6 +4,10 @@
  "hook": "Where is the treasure?",
  "background": "mine",
  "made_for_kids": false,
+ "series": "Captain Chip's Treasure",
+ "series_number": 3,
+ "description": "A map with a mind of its own.\n#cookies #animation #funny",
+ "first_comment": "Would you follow this map?",
  "beats": [
   {
    "who": "chip",

@@ -1,0 +1,206 @@
+title: In This World, Everyone Sees Their Stale Date
+hook: Why is his blank?
+about: Every cookie has a date stamped on the back. One of them forgot to get one.
+tags: #cookies #animation #comedy
+
+== teaser | witch_shop | Is Crumb immortal?
+chip anger|Push him first! He can't expire!
+crumb fear|I might be able to expire a little!
+crumblet sad|You promised you'd be careful.
+hexa sly|Careful is for cookies with dates.
+biscotti joy|Excellent. You're the new safety department.
+crumb sweat bomb|Why is the safety department holding a bomb?
+
+== Date day | living_room | What does yours say?
+crumblet joy|It's Date Day! Turn around, everybody.
+crumblet joy|Mine says Friday, a hundred years from now.
+chip joy|Mine says Tuesday. A good strong Tuesday.
+choc sly|Mine's gold lettering. Obviously.
+crumb sweat|Somebody read mine. I can't see.
+crumblet surprise|Crumb, there's nothing there.
+crumb surprise|Nothing? Look closer.
+crumblet surprise|Just crumbs and one very small freckle.
+chip surprise|No date means no ending.
+crumb joy|Or a printing error. Probably that.
+chip anger|He lives forever! Get his secret!
+crumb fear|I don't have a secret! I have freckles!
+choc sly|Forever sounds cool. Can I borrow it?
+crumblet love|If you live forever, stay my friend.
+crumb love|I'll stay at least until lunch.
+biscotti surprise|What's all this noise about dates?
+crumblet joy|Crumb doesn't have one!
+biscotti sly|No date? How very useful to management.
+
+== New duties | office | Why me?
+biscotti joy|Congratulations. You're our first eternal employee.
+crumb joy|Do I get an office?
+biscotti sly|You get all the dangerous jobs.
+crumb surprise|That's the opposite of an office.
+biscotti joy|Test the oven. You can't expire.
+crumb sweat|Can I test it from across town?
+chip anger|Then test my bridge. It wobbles.
+choc sly|Hold my fireworks. They're a bit angry.
+crumb fear bomb|This one is ticking.
+biscotti joy|Ticking is just the sound of productivity.
+crumblet sad|He's not a safety hammer.
+biscotti anger|He is now. It's in the schedule.
+crumb sad|I liked being a regular cookie.
+chip sly|Regular cookies don't get statues.
+crumb joy|Wait. There's a statue?
+chip joy|We'll build one right after the explosion.
+crumb surprise|Before or after I'm in pieces?
+chip sly|After. It's easier to get the shape.
+!crumb surprise|The bomb says Friday too!
+biscotti fear|Everyone out of the office!
+
+== The fake date | witch_shop | Can you buy an ending?
+crumb sweat|Hexa, I need a date. Any date.
+hexa surprise|You want to expire? That's new.
+crumb sad|I want to stop holding bombs.
+hexa sly bag|Then I have a stamp. Very official.
+crumblet fear|Is it safe?
+hexa sly|It's perfectly safe for the stamp.
+crumb joy|Put next Tuesday. No, next year.
+hexa joy coin|The price depends on how long you want.
+crumb sad coin|I have one coin.
+hexa sly|That buys you until this afternoon.
+crumb fear|This afternoon?
+hexa joy|Very convincing. Nobody will ask you anything.
+crumblet sad|Because he'll be stale.
+chip anger|Don't stamp him! I need an eternal cookie!
+hexa sly|Then bid for him.
+chip sly coin|Two coins to keep him forever.
+choc joy coin|Three coins and a gold button.
+crumb surprise|Are you auctioning my expiry?
+hexa joy|Sold to the gentleman with the button.
+choc sly|Now I own forever. Very me.
+!hexa sly|Display cookies never expire anyway.
+crumb surprise|Display cookies?
+
+== Display model | living_room | Is Crumb even real?
+crumblet surprise|What's a display cookie?
+hexa sly|The one bakeries put in the window.
+crumblet sad|And nobody eats it?
+hexa sly|Nobody can. It's mostly plastic.
+crumb sweat|I'm not plastic. I have feelings.
+chip surprise|Knock on your head.
+crumb fear|That was a very hollow knock.
+choc fear|I paid a button for a plastic cookie?
+crumblet love|You're not plastic to me.
+crumb sad|But to the oven?
+biscotti joy|Fireproof! Even better for the safety department.
+crumb anger|Stop finding jobs inside my problems.
+biscotti sly|That's literally my job.
+crumb sweat|If I'm plastic, why do I smell nice?
+hexa joy|Vanilla spray. Premium window models only.
+crumblet fear|You've been spraying him?
+hexa sly|I never said who paid for it.
+chip anger|Somebody made a fake cookie. Who?
+biscotti surprise|And where's the real Crumb?
+!crumblet surprise|The freckle! It's a tiny sticker!
+
+== Safety first | mine | Can he say no?
+biscotti joy|Next duty. Test the deep tunnel.
+crumb sad|What's wrong with the deep tunnel?
+biscotti sly|That's what you're going to find out.
+crumblet fear|Don't go. It's making chewing noises.
+chip joy|Take my flag. Plant it on anything gold.
+crumb sweat|And if something eats me?
+chip sly|Plant it on that too.
+choc sly|Relax. You're eternal. Walk in slowly.
+crumb anger|Why slowly?
+choc joy|So it looks cool.
+crumb fear|Hello, tunnel. I'm just visiting.
+crumblet surprise|The tunnel said hello back.
+crumb surprise|Tunnels don't talk.
+crumblet sad|This one asked your date.
+crumb sweat|Tell it I don't have one.
+crumblet fear|It says that's its favorite flavor.
+crumb fear|I'd like to resign from safety.
+biscotti anger|Resignations must be dated.
+crumb sad|I can't date anything!
+biscotti sly|Then you work here forever.
+chip surprise|That's the worst thing about forever.
+!crumblet surprise|The tunnel is a giant mouth!
+
+== Under the sticker | cave | What's the real date?
+crumb sweat|Peel it off. Slowly. Please.
+crumblet fear|I'm peeling. There's writing underneath.
+chip joy|A treasure map! I knew it!
+crumblet surprise|It's smaller than a map.
+crumb fear|Read it before I faint.
+crumblet sad|It says "see other side".
+crumb surprise|The other side of me?
+hexa sly clock|You have until noon to look.
+crumb anger|You made up the noon part.
+hexa joy|Noon makes everything more exciting.
+choc sly|I'll look. Cool guys peek.
+choc surprise|There's a date on his foot.
+crumb sweat|My foot? What does it say?
+choc sweat|It says "ask your baker".
+crumblet joy|Then you're not plastic!
+crumb joy|I'm a real cookie with a mystery!
+biscotti sad|So you can expire.
+crumb joy|I've never been so happy to expire.
+chip sad|Then who's testing my bridge?
+crumb sly|Chip, you have a nice strong Tuesday.
+chip fear|It's Tuesday today.
+!crumblet surprise|Chip's date says TODAY!
+
+== Chip's Tuesday | cave | Can they save Chip?
+chip fear|I'm not ready. I have so much shouting.
+crumb sweat|Hexa, fix it. Sell him something.
+hexa sweat|Dates are dates. Even I can't cheat.
+crumblet surprise|You said that very fast.
+hexa sly|Fine. Stickers. I have one sticker left.
+chip anger|Give it to me! I order you!
+hexa sly coin|It costs everything you own.
+chip sad|Everything? Even the hat?
+crumblet love|You're still Chip without the hat.
+chip sad|Am I? Nobody's ever checked.
+crumb love|You're still loud. We can hear you.
+choc sad|I'll pay part. Don't tell anyone.
+chip surprise|Why would you pay for me?
+choc sly|I like having someone to ignore.
+chip love|That's the nicest thing you've ignored me with.
+crumb joy|Stick it on! Quickly!
+chip joy|What's my new date?
+crumblet joy|It says Tuesday.
+chip anger|Which Tuesday?
+hexa joy|I never answer that before payment.
+biscotti joy|Excellent. You're all back at work.
+
+crumb sweat|The mouth has closed. We're inside.
+chip joy|Finally, somewhere nobody can reach my gold.
+crumblet fear|You don't have gold down here.
+chip sad|Then this is just a bad room.
+biscotti anger|This is now a branch office.
+crumb surprise|Sir, it's chewing the branch office.
+choc sly|Stand still. Cool cookies don't get chewed.
+choc fear|It's chewing me. I'm not cool!
+hexa sly coin|Mint Potion. Mouths hate surprises.
+crumb joy coin|Take the coin! Surprise it!
+crumblet joy|It sneezed us out!
+crumb fear|Was that the tunnel or a dragon?
+hexa joy|I never answer that before payment.
+crumb anger|You've been paid four times.
+hexa sly|And I haven't answered once. Consistency.
+biscotti joy|Excellent test. The tunnel is unsafe.
+crumb sad|I told you that before we left.
+biscotti sly|You said it without a form.
+crumb sweat|Who has a form in a mouth?
+crumblet surprise|There's one stuck to your foot.
+crumb joy|Then safety department is officially closed.
+biscotti anger|Closed departments become new departments.
+crumb fear|Don't say what kind.
+biscotti joy|Volcano inspection. Monday.
+crumblet love|I'll pack you a sandwich.
+chip sly|Pack a bigger bomb. It's traditional.
+crumb sad|I miss being ordinary.
+
+== next | office | Who's the baker?
+crumb sweat|So my foot says ask your baker.
+crumblet surprise|Do you have a baker's number?
+biscotti sly|I have it. He charges by question.
+crumb fear|Then this is going to be expensive.
+crumblet joy|Ask him if I'm plastic too!

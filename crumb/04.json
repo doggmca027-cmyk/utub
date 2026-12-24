@@ -1,0 +1,61 @@
+{
+ "id": "crumb-04",
+ "title": "In This World, Cold Cookies Get Forgotten",
+ "hook": "Who is this guy?",
+ "background": "living_room",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "Who are you?"
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Your best friend!"
+  },
+  {
+   "who": "crumblet",
+   "emotion": "sad",
+   "say": "You feel a bit cold."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "I'll stand by the oven."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Who let this stranger in?"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "prop": "bag",
+   "say": "Wear twelve sweaters."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Now I'm toasting."
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Wait. Who are all of you?",
+   "reveal": true
+  },
+  {
+   "who": "choc",
+   "emotion": "sad",
+   "say": "We reminded you yesterday."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Nice to meet you, strangers."
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "crumb-13",
+ "title": "In This World, Sneezes Cost Money",
+ "hook": "Who sneezed?",
+ "background": "office",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "prop": "coin",
+   "say": "Every sneeze costs one coin."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "I have flour allergies."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Ah. Ah. Ah."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Hold your nose. Forever."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "It's building up."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "joy",
+   "say": "Bless you in advance!"
+  },
+  {
+   "who": "choc",
+   "emotion": "anger",
+   "say": "Point it away!"
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "prop": "bomb",
+   "say": "That's not a nose.",
+   "reveal": true
+  },
+  {
+   "who": "biscotti",
+   "emotion": "fear",
+   "prop": "coin",
+   "say": "Keep the coins! Please!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Congratulations. I'm rich and loaded."
+  }
+ ]
+}

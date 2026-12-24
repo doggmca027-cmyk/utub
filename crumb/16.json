@@ -1,0 +1,64 @@
+{
+ "id": "crumb-16",
+ "title": "In This World, Dice Decide Your Job",
+ "hook": "What job did he roll?",
+ "background": "office",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "prop": "dice",
+   "say": "Roll for your new job."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "prop": "dice",
+   "say": "Come on, king!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Professional doormat."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Loaded dice. Cheap."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "prop": "dice",
+   "say": "Rolled a seven!"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "surprise",
+   "say": "Dice stop at six."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "So what's seven?"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "My job. Good luck.",
+   "reveal": true
+  },
+  {
+   "who": "crumb",
+   "emotion": "love",
+   "say": "Boss! Fire the dice!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sad",
+   "prop": "dice",
+   "say": "I rolled myself fired."
+  }
+ ]
+}

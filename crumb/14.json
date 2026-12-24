@@ -1,0 +1,62 @@
+{
+ "id": "crumb-14",
+ "title": "In This World, The Loudest Cookie Is Right",
+ "hook": "Who wins the argument?",
+ "background": "mine",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Left tunnel! I'm loudest!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Right tunnel!"
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "LEFT!"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "I brought a speaker."
+  },
+  {
+   "who": "choc",
+   "emotion": "joy",
+   "say": "Now I'm always right."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "sweat",
+   "say": "The ceiling disagrees."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Everyone whisper!"
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "prop": "pickaxe",
+   "say": "I whispered. There's gold.",
+   "reveal": true
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Quiet gold doesn't count!"
+  },
+  {
+   "who": "crumblet",
+   "emotion": "love",
+   "prop": "coin",
+   "say": "It counts in my pocket."
+  }
+ ]
+}

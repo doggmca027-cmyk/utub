@@ -1,0 +1,62 @@
+{
+ "id": "crumb-08",
+ "title": "In This World, You Get One Oven Wish",
+ "hook": "What did he wish for?",
+ "background": "witch_shop",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "crumblet",
+   "emotion": "joy",
+   "say": "I wished for sprinkles!"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "I wished for this chain."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sad",
+   "say": "Mine's already used."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "prop": "bag",
+   "say": "Buy a second wish."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "prop": "coin",
+   "say": "Take all my coins!"
+  },
+  {
+   "who": "hexa",
+   "emotion": "joy",
+   "say": "Wish denied. No refunds."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "What did you even wish?"
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Baker wished I wouldn't burn.",
+   "reveal": true
+  },
+  {
+   "who": "crumb",
+   "emotion": "love",
+   "say": "He wished that for me?"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "So why is it smoking?"
+  }
+ ]
+}

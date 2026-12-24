@@ -1,0 +1,61 @@
+{
+ "id": "crumb-12",
+ "title": "In This World, Your Shadow Quits",
+ "hook": "Where is his shadow?",
+ "background": "cave",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "My shadow just resigned."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "sad",
+   "say": "It took your lunch."
+  },
+  {
+   "who": "crumb",
+   "emotion": "anger",
+   "say": "Come back here!"
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "prop": "coin",
+   "say": "Rent mine. One coin."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Deal. Nice shape."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "It walks to the sea!"
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Pirate shadow. Obviously."
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Mine got a better job.",
+   "reveal": true
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "He works for me now."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sad",
+   "say": "He even got a promotion."
+  }
+ ]
+}

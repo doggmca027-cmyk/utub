@@ -1,0 +1,61 @@
+{
+ "id": "crumb-07",
+ "title": "In This World, The Jar Holds Twelve",
+ "hook": "Who is number thirteen?",
+ "background": "living_room",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "biscotti",
+   "emotion": "anger",
+   "say": "Twelve cookies. I count thirteen."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "It's the new guy!"
+  },
+  {
+   "who": "crumblet",
+   "emotion": "sad",
+   "say": "I've been here since Tuesday."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Easy. Count again."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "fear",
+   "say": "Still thirteen."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "prop": "clock",
+   "say": "Somebody leaves at noon."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Vote for choc!"
+  },
+  {
+   "who": "hexa",
+   "emotion": "surprise",
+   "say": "The talking one isn't listed.",
+   "reveal": true
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Me? I'm the main character!"
+  },
+  {
+   "who": "crumblet",
+   "emotion": "joy",
+   "say": "Congratulations, you're a bonus."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "crumb-10",
+ "title": "In This World, Dancing Is Contagious",
+ "hook": "Can you stop dancing?",
+ "background": "living_room",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "crumblet",
+   "emotion": "joy",
+   "say": "I can't stop dancing!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Don't touch me."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Too late. Great hips."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "anger",
+   "say": "Stop that. Professionally."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Louder music fixes it."
+  },
+  {
+   "who": "choc",
+   "emotion": "sad",
+   "say": "I'm dancing and crying."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Cut the floor!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "The floor is a drum.",
+   "reveal": true
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "Who's playing it?"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "A very bored baker."
+  }
+ ]
+}

@@ -74,6 +74,7 @@ jobs:
           LONG_GL: swangle
           PYTHONUNBUFFERED: "1"
           PROJECT: ${{ inputs.project }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         # репозиторий публичный: вывод студии (темы, тексты, ответы сервисов) идёт в файл, в журнал — одна строка статуса
         run: python -X utf8 scripts/quiet.py longstudio -- python -X utf8 scripts/long_studio.py all --project "$PROJECT"
 

@@ -12,6 +12,10 @@ on:
         description: "Живые вызовы Claude и Gemini (небольшой расход). Без галки — только проверка, что ключи заданы"
         type: boolean
         default: false
+      upload_channel:
+        description: "Код канала: прогон зелёный только если его профиль Upload-Post есть и к нему подключён YouTube"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -66,6 +70,7 @@ jobs:
       - name: Проверка интеграций (только чтение)
         env:
           LIVE: ${{ inputs.live }}
+          UPLOAD_CHANNEL: ${{ inputs.upload_channel }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
@@ -86,4 +91,5 @@ jobs:
         run: |
           args=()
           if [ "$LIVE" = "true" ]; then args+=(--live); fi
+          if [ -n "$UPLOAD_CHANNEL" ]; then args+=(--upload "$UPLOAD_CHANNEL"); fi
           python3 scripts/integrations_check.py "${args[@]}"

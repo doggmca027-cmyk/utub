@@ -1,0 +1,205 @@
+title: In This World, It Rains Milk
+hook: One umbrella. Who gets it?
+about: A little weather, one umbrella, and a captain who wants to charge for it.
+tags: #cookies #animation #comedy
+
+== teaser | living_room | Who's drinking the sky?
+crumblet fear|Crumb! There's a straw coming through the roof!
+crumb sweat|Stay calm. Act like furniture.
+chip anger|Don't you dare sip my umbrella!
+hexa joy|Funny thing about rain. It's somebody's order.
+biscotti fear|I wore my best tie to be eaten?
+crumb fear|Everyone hold on to something dry!
+
+== One umbrella | living_room | Where do I sit?
+crumblet surprise|Look outside. It's raining milk.
+crumb joy|Relax. I brought the only umbrella in town.
+crumblet joy|You're a hero! Can I come under?
+crumb love|Of course. Friends stay dry for free.
+chip anger|That umbrella belongs to the captain now.
+crumb surprise|Since when are you a captain of umbrellas?
+chip sly|Since it started raining. Hand it over.
+crumb fear|If I get wet, I go soft.
+crumblet sad|If Crumb goes soft, who carries me?
+chip joy coin|Fine. We share. One seat costs one coin.
+crumb sad|You're selling seats under my umbrella?
+chip sly coin|Your umbrella. My business. Standing costs half.
+crumblet sweat|I have a button. Is that half?
+chip joy|That buys your left foot.
+choc sly|Relax, everybody. Big Choc doesn't get wet.
+choc joy coin|Also I'm buying every seat. All of them.
+chip surprise|All of them? Sold!
+crumb anger|Where am I supposed to sit?
+choc sly|Not my problem. Looking cool, though.
+crumblet fear|Crumb, your toe is getting soggy!
+
+== The leak | witch_shop | Can Hexa stop the rain?
+crumb sweat|Hexa, we need something against milk.
+hexa sly|A weather deal. My favorite kind.
+crumblet joy|Can you make it stop?
+hexa sly|I can make it stop touching you.
+crumb joy|Perfect. That's the same thing.
+hexa joy|It's really not. Sign here.
+chip anger|Don't sign! I'm the umbrella company!
+hexa sly|Then you sign. Captains love paperwork.
+chip sly|I'll sign it with Crumb's name.
+crumb surprise|I'm standing right here!
+hexa joy bag|Waterproof Glaze. One coat, no soaking.
+crumb joy|I'll take twelve coats.
+hexa sweat|The label says one.
+crumb joy|The label doesn't have soggy toes.
+crumblet surprise|You're very shiny now.
+crumb love|I am the shiniest cookie alive.
+crumblet fear|You're also stuck to the floor.
+crumb sweat|That's fine. I liked this floor.
+chip joy|No legs, no seat. More seats for me!
+hexa sly|I did say it stops the milk.
+crumb anger|You didn't say it stops the cookie.
+hexa joy|You didn't ask about the cookie.
+!crumblet surprise|The roof! There's a giant straw!
+
+== Somebody's order | living_room | Who ordered this?
+choc fear|That straw just took my whole seat.
+crumb surprise|Hexa, what kind of rain has a straw?
+hexa sly|The kind that comes with a cocktail.
+crumblet sad|Whose cocktail?
+hexa sly clock|Someone large. Happy hour ends at five.
+chip surprise|And what happens to us at five?
+hexa joy|What do you usually serve with milk?
+crumblet fear|Cookies!
+crumb fear|We're not caught in the weather.
+crumb sweat|We're the snack on the side.
+biscotti anger|Nobody is a snack without written approval.
+crumblet surprise|Mister Biscotti is here!
+biscotti sly|I'm the mayor of this situation now.
+chip anger|I own the umbrella!
+biscotti sly|Then you're the landlord. Landlords go first.
+chip fear|I never liked owning things.
+crumb sweat|Can we negotiate with the drinker?
+biscotti joy|I shall file a formal complaint.
+crumblet joy|Attach it to a paper airplane!
+biscotti anger|Attach it to Crumb. Crumb's already glued.
+
+== Abandon table | mine | Is underground any drier?
+chip joy|Follow me! I know a secret tunnel.
+crumb sweat|Is it a dry secret tunnel?
+chip sly|It's a secret. Nobody checked the dry part.
+crumblet fear|Something's dripping in here too.
+choc sad|My chain is turning white.
+crumb joy|At least there's no straw down here.
+chip surprise|Why is there a spoon?
+crumblet sad|Why is it stirring?
+crumb fear|This isn't a mine. It's the bottom of a glass.
+chip anger|My tunnel is not a beverage!
+hexa sly|Your tunnel is a milkshake now.
+chip anger|Then I claim the milkshake!
+crumb sweat|You can't own a drink we're inside.
+chip joy|Watch me. I'm standing on the cherry.
+crumblet joy|The cherry is very comfortable.
+choc sly|Move. Cool guys sit on the cherry.
+crumb anger|There's one cherry and five of us.
+chip sly coin|One coin a seat.
+crumb sad|Not again.
+crumblet surprise|The spoon is coming for the cherry!
+crumb fear|Everybody off the premium seating!
+!choc surprise|The spoon took my sunglasses!
+
+== The message | living_room | Can they look unappetizing?
+crumb sweat|Wait. Nobody eats a gross cookie.
+crumblet joy|I can be gross! Watch me!
+crumblet sly|Is this gross?
+crumb love|That's adorable. You'll be eaten first.
+choc sly|Easy. I'll be too cool to eat.
+hexa sly|Cool drinks go great with cool cookies.
+choc sad|Then I'll be extremely uncool.
+chip joy|How does a cookie become uncool?
+choc sweat|I dance like my dad.
+crumblet surprise|Do you have a dad?
+choc sad|I have a rolling pin. It dances badly.
+chip anger|Stop it! He looks delicious when he's sad.
+biscotti sly|Raisins. Nobody wants a raisin cookie.
+crumb joy|Brilliant! Where do we find raisins?
+hexa joy bag|I happen to sell them.
+crumb sad|Of course you do.
+hexa sly coin|Three coins each. Or one captain.
+chip fear|Why is everyone looking at me?
+chip sad coin|Fine. I'll spend the umbrella money.
+!crumb surprise|The raisins are just old grapes!
+crumblet sad|Grapes go on cocktails too.
+
+== The mayor's rules | office | Can rain be illegal?
+biscotti anger|Weather without a permit. Disgraceful.
+crumblet joy|Will you arrest the milk?
+biscotti sly|I will fine it. Heavily.
+crumb sweat|Milk doesn't carry money, sir.
+biscotti joy|Then someone must pay on its behalf.
+chip sly|Don't look at me. I'm bankrupt.
+crumb surprise|You sold seats five minutes ago!
+chip sad|I spent it on a smaller umbrella.
+choc sly|Why buy a smaller umbrella?
+chip joy|For my hat. My hat is family.
+biscotti anger|Rule one. No dripping indoors.
+crumblet fear|The ceiling just broke rule one.
+biscotti anger|Rule two. No straws.
+crumb fear|The straw is reading rule two.
+crumblet surprise|It's sipping the paper!
+biscotti fear|That was my only copy of the law.
+crumb joy|Great. Now nothing's illegal. Including hiding.
+biscotti sly|Hiding requires form seven.
+crumb sad|Where's form seven?
+biscotti sad|In the straw.
+hexa sly coin|I sell copies. One coin.
+chip anger|You sell everything! Sell us a roof!
+hexa joy|I have half a roof.
+crumb surprise|Which half?
+hexa sly|The half that was already here.
+crumblet joy|I made a roof out of crackers!
+crumb joy|You're a genius. A tiny wet genius.
+biscotti anger|Unlicensed construction! Take it down!
+crumblet sad|But it's working.
+biscotti sweat|Then I declare it mine.
+crumb sly|Mayors go first, sir. Under your roof.
+!biscotti surprise|My roof is made of snacks!
+
+== Last orders | living_room | Who gets picked?
+hexa sly clock|One minute to five.
+biscotti fear|The straw is hovering over my tie.
+crumb sweat|Everybody under the umbrella. No charge.
+chip anger|No charge? That's my whole company!
+crumb anger|Your company can be soggy or dry.
+chip sad|Dry. I choose dry.
+choc fear|There's no room for my chain.
+crumblet love|Hold my hand instead.
+choc love|Nobody tell anyone I liked that.
+crumb joy|Together we look like one giant cookie.
+crumblet surprise|Is that good?
+biscotti surprise|Giant cookies don't fit in cocktails.
+chip joy|Squeeze in! Be enormous!
+hexa surprise|Make room. I'm not watching this outside.
+crumblet joy|Even the witch wants to be a cookie.
+hexa sly|I want to be on the winning side.
+crumb fear|The straw is coming down.
+crumb sweat|Don't breathe. Cookies don't breathe.
+!biscotti joy|It turned around! We're too big!
+chip joy|I saved everyone with my umbrella!
+crumb surprise|Your umbrella?
+chip sly|Terms and conditions. One coin each.
+crumblet fear|Why did it get so quiet?
+
+crumblet joy|The straw left. Is the rain over?
+crumb sweat|One last drop. A very big one.
+chip joy coin|Umbrella tickets! Last chance, very limited!
+crumblet surprise|The umbrella blew away.
+chip sad|Tickets are now souvenirs.
+choc sly|I'll buy all the souvenirs.
+crumb joy|Choc, you still have my seat money?
+choc sweat|It's in my chain. Somewhere.
+biscotti sly|Everyone will receive an invoice.
+crumblet love|I'd still share an umbrella with you.
+crumb love|Even without one, little buddy.
+
+== next | witch_shop | What comes after milk?
+crumb sweat|Hexa, what goes with milk after snacks?
+hexa sly|After snacks? Dinner, of course.
+crumblet fear|I smell hot soup.
+hexa joy|Then I'd find a much bigger umbrella.

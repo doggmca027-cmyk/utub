@@ -1,0 +1,206 @@
+title: In This World, Gravity Takes Coffee Breaks
+hook: Where's the floor?
+about: Every office has a break time. This one includes the floor.
+tags: #cookies #animation #comedy
+
+== teaser | office | Who drank the whole bottle?
+biscotti anger|Gravity's back! Where is Crumb?
+crumb sad|Downstairs. Way, way downstairs.
+crumblet fear|He fell through three meetings!
+hexa sly bag|I did say one sip.
+chip joy|Finally, an opening at the desk!
+crumb fear|Somebody stop me before the basement!
+
+== Break time | office | Why is my desk flying?
+biscotti joy|Ten o'clock. Coffee time.
+crumblet surprise|Why is everything floating?
+biscotti sly|Gravity takes its break when we do.
+crumb joy|Break time! Gravity's out!
+crumb joy|Look at me. I'm a balloon.
+crumblet fear|My sandwich is leaving without me.
+biscotti surprise|My desk is flying toward the lamp.
+choc sly|My chain holds me down. Cool and heavy.
+choc fear|The chain's floating too!
+chip joy|Ha! Air pirate! I claim the ceiling!
+crumb anger|The ceiling is company property.
+chip sly|Not during breaks. Rules of the sea.
+crumblet joy|I'm leaving through the window!
+crumb sweat|You'll float to the moon.
+crumblet surprise|Is the moon on a break too?
+biscotti anger|Everyone back to your floor. That's an order.
+crumb sweat|Which floor, sir? We're all on the ceiling.
+biscotti sly|Then the ceiling is now your floor.
+
+== Making weight | witch_shop | Can you buy heavy?
+crumb sweat|Hexa, we need to be heavier. Fast.
+hexa sly|I sell weight in many forms.
+chip anger|Don't say cake. I've tried cake.
+hexa joy bag|Heavy Potion. One sip, one hour.
+crumb joy|Only one hour?
+hexa sly|Two sips is two hours.
+crumb surprise|And the whole bottle?
+hexa sweat|Nobody has ever wanted to find out.
+crumblet joy|He wants to! Look at his face!
+crumb sweat|I'm just thirsty from floating.
+hexa sly coin|Three coins. No refunds, no returns.
+choc sly coin|I'll take two. One for the chain.
+crumb joy|I'll share mine with Crumblet.
+crumblet love|You're the best.
+crumb sweat|Oops. I drank the whole bottle.
+crumblet fear|That was my half!
+hexa surprise|The whole bottle? Oh. Oh no.
+crumb fear|What happens with oh no?
+hexa sly|You'll know when the break ends.
+!crumb surprise|I'm sinking through the floor!
+
+== The drop | mine | How deep can a cookie go?
+crumb fear|I just passed accounting.
+chip surprise|He's going straight through the mine!
+crumblet sad|Should we go after him?
+chip joy|There's gold down there. Obviously yes.
+crumblet surprise|You're not worried about him?
+chip sly|I'm very worried about him finding it first.
+crumb sweat|Hello? Is anybody up there?
+choc sly|We're on our way. Stylishly.
+crumb sad|I've landed in something soft.
+crumb surprise|It's a pile of lost socks.
+crumblet joy|He found the sock kingdom!
+crumb fear|They're all left socks. It's awful.
+chip anger|Where's the gold, then?
+crumb sad|Gravity keeps it. It's his coffee fund.
+chip surprise|Gravity has a coffee fund?
+hexa sly|Everyone who breaks needs a fund.
+biscotti anger|He's deducting from our floor!
+crumblet surprise|Who is?
+hexa joy|Gravity. Meet your employee.
+!biscotti surprise|Gravity works for ME?
+
+== The boss's deal | office | Can you manage gravity?
+biscotti sly|If gravity works for me, I'm calling a meeting.
+crumblet surprise|He's here. I think. My ears are popping.
+biscotti joy|Mister Gravity, your breaks are too long.
+crumblet fear|He just dropped your coffee.
+biscotti anger|That was my favorite mug.
+crumb sweat|Sir, maybe don't argue with gravity.
+biscotti sly|I argue with everyone. It's leadership.
+crumblet surprise|The shelf just fell.
+choc sad|My chain is now a very deep hole.
+biscotti fear|He wants a raise.
+chip sly|Pay him in socks. We have plenty.
+crumb joy|Left socks only. Limited edition.
+hexa sly|Gravity doesn't have feet.
+crumb sad|Then why is he collecting socks?
+hexa joy|I never answer that before payment.
+biscotti anger coin|Fine. One coin per break.
+crumblet joy|The floor came back!
+biscotti joy|You see? Management.
+!crumblet surprise|Now gravity never takes a break!
+crumb surprise|Ever?
+
+== The floating office | living_room | Who moved the sofa?
+crumblet joy|The sofa flew home by itself.
+crumb sweat|So did half the office.
+biscotti anger|My stapler is in your living room.
+chip sly|Finders keepers. It's a pirate stapler now.
+biscotti anger|It has my name on it!
+chip joy|It has a tiny eye patch now.
+choc sly|I'm relaxing. The chair holds me. Coolly.
+choc surprise|The chair is leaving without me.
+crumblet surprise|The fish tank is one big bubble!
+crumb fear|Don't touch the bubble.
+crumblet sad|I touched the bubble.
+crumb surprise|Now it's on your head.
+crumblet joy|I'm a diver!
+hexa sly|Divers need licenses. I sell them.
+biscotti sly|I sell licenses in this town.
+hexa joy|Yours don't float. Mine do.
+crumb anger|Focus! How do we get down?
+chip sly|Why get down? Up here I'm tall.
+choc joy|He has a point. Everyone's the same height.
+biscotti fear|The same height? That's illegal!
+crumb joy|Look. You're just a regular cookie up here.
+biscotti anger|Retract that immediately.
+crumblet surprise|The clock says break ended an hour ago.
+crumb surprise|Then why aren't we down?
+hexa sweat|Gravity may be taking overtime.
+crumb sad|Overtime of what? Not working?
+!crumblet fear|The ceiling is opening!
+
+== Above the roof | cave | How high is too high?
+crumb fear|We're past the roof. We're past the birds.
+chip surprise|I can see my whole treasure from here.
+crumblet joy|You have one coin and a shoe.
+chip anger|That's a very good shoe!
+choc fear|I'm not good at high.
+crumb surprise|You're the coolest one here.
+choc sad|Cool people fall too. Harder.
+biscotti joy|From here my office looks enormous.
+crumblet sad|It looks like a crumb.
+biscotti sad|Don't use that word at this height.
+crumb sweat|Hold hands. Nobody drifts off alone.
+chip sad|I don't hold hands.
+crumblet love|You're drifting toward the moon.
+chip fear|I hold hands!
+hexa sly coin|Rope. One coin per cookie.
+crumb anger|You brought rope and didn't say?
+hexa joy|You asked for heavy. Not for tied.
+crumb joy coin|Fine. All of us. Now pull.
+crumblet surprise|What are we tied to?
+hexa sweat|That's a separate fee.
+
+== Too much down | office | Can anyone stand up?
+choc fear|My eyelids weigh a hundred pounds.
+crumb sad|I'm extra heavy. I'm the whole basement.
+chip anger|I can't lift my hat!
+biscotti fear|My tie is pulling me into the floor.
+crumblet sad|I miss floating.
+hexa sly|Gravity's very committed once paid.
+crumb anger|Then unpay him.
+hexa sweat|You can't unpay. There's a contract.
+biscotti surprise|Who signed a contract?
+biscotti sad|I signed it. I thought it was a napkin.
+chip anger|Negotiate, you fancy biscuit!
+crumb sweat|What if we offer him a real break?
+crumblet joy|With snacks?
+crumb joy|With snacks and a comfy chair.
+choc sly|He can borrow my sunglasses.
+biscotti sly|And a long vacation.
+crumblet love|And nobody asks him to do anything.
+!chip surprise|The floor is melting with joy!
+crumb joy|He accepted! We're floating again!
+biscotti fear|How long is this vacation?
+crumblet sad|It says forever and ever.
+
+crumb sweat|Gravity, we know you can hear us.
+crumblet surprise|A tiny cup is floating by.
+crumblet joy|He's offering you coffee.
+crumb joy|Thank you. How was your vacation?
+crumblet sad|He says nobody ever asked before.
+biscotti surprise|Not once? In all these years?
+crumblet sad|Everyone just uses him to stand.
+choc sad|I've never even thanked him.
+chip anger|You want thanks? For pulling me down?
+crumblet fear|He's pushing you up, captain!
+chip fear|Thank you! Thank you very much!
+crumb love|We can't stay up without you.
+crumb joy|Actually, we can't stay down without you.
+hexa sly|Take the breaks, just not all of them.
+biscotti sly|Ten minutes, twice a day. In writing.
+crumblet joy|He's nodding the clouds!
+crumb fear|If he says yes, we fall from here.
+crumb surprise|Wait. Slowly. Please say slowly.
+crumblet surprise|He said, what's slowly?
+chip fear|Everybody grab the witch!
+hexa fear|I sell cushions. I didn't bring any.
+crumblet joy|The sofa is coming back for us!
+choc joy|Landing on a sofa. Very cool.
+biscotti joy|Meeting adjourned. Everyone survived.
+crumb sweat|My stomach is still up there.
+crumblet love|I'll go get it at break time.
+
+== next | office | Who holds the ceiling?
+crumb sweat|Sir, the whole town is floating.
+biscotti anger|Then we need a new gravity.
+hexa joy|I have one in stock. Slightly used.
+crumblet surprise|Which way does it pull?
+hexa sly|Sideways.

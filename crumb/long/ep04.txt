@@ -1,0 +1,218 @@
+title: In This World, Your Shadow Can Quit
+hook: Where did it go?
+about: One morning a shadow hands in its notice. Getting it back is not a simple matter.
+tags: #cookies #animation #comedy
+
+== teaser | cave | Who hired my shadow?
+crumb fear|That's my shadow! Why is it wearing a tie?
+biscotti joy|He works for me now. Great attitude.
+crumb sad|He never had a great attitude with me.
+chip anger|Grab him before the lamp goes out!
+hexa sly|Grab a shadow? With what exactly?
+crumblet fear|Crumb, you're fading at the edges!
+
+== The resignation | living_room | Why did he leave?
+crumb surprise|Something's different. The floor looks bright.
+crumblet surprise|Your shadow is gone.
+crumb joy|Great. Less to drag around.
+crumblet sad|He left a letter on the table.
+crumb sweat|A letter? He can't even hold a spoon.
+crumblet sad|It says he quits.
+crumblet sad|Reason: you never once looked at him.
+crumb sad|I looked at him. In summer. Briefly.
+crumblet surprise|He also took your lunch.
+crumb anger|That's where he crossed the line.
+chip joy|A free shadow! I'll catch it and sell it.
+crumb anger|You can't sell my shadow.
+chip sly|He's self employed now. He sells himself.
+choc sly|My shadow's loyal. Watch him pose.
+choc surprise|He's not posing. He's yawning.
+crumblet fear|Crumb, people are walking into you.
+crumb sweat|Why?
+crumblet fear|No shadow, no warning.
+biscotti anger|Ow. Who put a transparent employee here?
+crumb sad|I'm right here, sir.
+biscotti sly|I see. Barely. Get your shadow back.
+
+== A rented shadow | witch_shop | Can you borrow one?
+crumb sweat|Hexa, do you rent shadows?
+hexa sly|By the hour. Some are barely used.
+chip sly coin|Don't pay her. Rent mine. One coin.
+crumb joy coin|Deal. Nice shape. Very captain.
+chip joy|He comes with a hat.
+crumb surprise|He's waving a sword at my sandwich.
+chip sly|He's a pirate shadow. Obviously.
+crumblet fear|Your new shadow is taking the furniture.
+crumb anger|Stop it. Put down the chair.
+hexa joy|Rented shadows keep their own habits.
+crumb sad|You didn't mention that.
+hexa sly|You asked for a shadow, not a polite one.
+chip anger|He's taking my hat shadow too!
+crumb fear|It walks to the sea!
+chip fear|He never went without me before.
+choc sly|Relax. I'll lend you mine.
+crumb joy|You're a real friend, Choc.
+choc sly coin|Five coins an hour.
+crumb sad|I take back the friend part.
+hexa sly bag|There's another way. Shadow Magnet.
+!crumblet surprise|It's pulling everyone's shadows!
+
+== Too many shadows | office | Whose is whose?
+crumb surprise|I have seven shadows.
+chip anger|Three of those are mine!
+biscotti fear|One of them is my shadow's boss.
+crumblet joy|I have a giant one!
+crumblet surprise|It's from a lamp. Never mind.
+choc sad|I have none. Mine's embarrassed.
+crumb sweat|Turn it off, Hexa.
+hexa sweat|The switch is on the other side.
+crumb anger|Then go to the other side.
+hexa sly|My shadow's on the switch. She's negotiating.
+biscotti anger|Shadows, listen. This is a meeting.
+biscotti surprise|They're standing up straight.
+crumblet surprise|Shadows love meetings?
+biscotti joy|Finally. Someone who does.
+biscotti joy|Congratulations. You're all hired.
+crumb sad|You can't hire my shadow.
+biscotti sly|He applied. He even brought your lunch.
+crumb anger|He brought MY lunch to your interview?
+!crumb surprise|He got a better job!
+
+== Shadow interview | office | Can he replace you?
+biscotti joy|Please sit. Tell me your weaknesses.
+crumblet surprise|He's not saying anything.
+biscotti love|No complaints. The perfect employee.
+crumb sweat|Sir, I'm applying for my own job.
+biscotti sly|He's already doing it. Quieter.
+crumb anger|I can be quiet.
+chip joy|Ha! You never stopped talking in your life.
+crumb sad|That's not helping.
+biscotti joy|He works nights. He works through lunch.
+crumblet fear|He is literally eating your lunch.
+crumb anger|That's my sandwich!
+biscotti sly|He brought it. It counts as catering.
+crumb sweat|Fine. A contest. Whoever works better stays.
+biscotti joy|Excellent. First task. Stand very still.
+crumblet surprise|He's amazing at it.
+crumb sweat|I'm also amazing. Watch. Still.
+crumblet sad|You blinked.
+biscotti anger|Second task. Agree with me.
+crumb joy|Yes, sir. Brilliant, sir.
+crumblet surprise|He nodded without being asked!
+crumb fear|He's better at me than me.
+chip sly|Every job has someone flatter.
+!biscotti surprise|He just asked for MY chair!
+
+== The promotion | office | Can you outbid a boss?
+crumb sad|He even got a promotion.
+crumblet sad|He's Assistant Manager of Dim Areas.
+crumb sweat|I've never managed anything dim.
+chip sly|You manage yourself.
+crumb anger|Very funny. I'll win him back.
+crumb joy|I'll compliment him. Shadows like that.
+crumb love|You're so long in the evening.
+crumblet surprise|He turned away.
+crumb sweat|You're so flat. I mean modest.
+crumblet fear|He's calling security.
+choc joy|Big Choc is security today.
+choc sly|No outsiders. Especially see through ones.
+crumb anger|I made that shadow!
+hexa sly|The sun made him. You just stood there.
+crumb sad|That hurts because it's true.
+crumblet love|You could do something together.
+crumb surprise|Together? Like what?
+crumblet joy|Make a dog. With your hands.
+crumb joy|Look, buddy. A dog.
+!biscotti surprise|My assistant manager is barking!
+
+== Manhunt | mine | Where do shadows hide?
+crumb sweat|If I were a shadow, where would I go?
+crumblet joy|Somewhere dark. Like a mine!
+chip joy|To the mine! I'll charge for the tour.
+crumb anger|You're not invited.
+chip sly|I have the only lamp.
+crumb sad|You're invited.
+choc fear|It's very dark down here.
+crumblet surprise|I see thousands of shadows.
+crumb surprise|Which one is mine?
+chip sly|Pick one. Nobody will know.
+crumb joy|That one looks friendly.
+crumblet fear|That one belongs to a bear.
+crumb fear|Good boy. Stay down there.
+hexa sly|Shadows come here on their day off.
+crumb surprise|They have days off?
+hexa joy|Yours never got one.
+crumblet sad|You never gave him a day off?
+crumb sweat|I didn't know he was counting.
+chip anger|There! The one with the tie!
+crumb anger|Stop right there, assistant manager!
+choc sly|I'll block him. Big Choc style.
+choc surprise|He walked straight through my style.
+chip joy|Light him up! Shadows hate lamps!
+crumb fear|No! You'll erase him!
+chip surprise|You care now?
+crumb sad|He's been with me since I was dough.
+crumblet love|Since dough. That's forever.
+biscotti sly|Touching. He still starts Monday at my office.
+crumb anger|We'll see about Monday.
+!crumb surprise|The lamp went out!
+
+crumblet fear|I can't see anything.
+chip fear|Somebody took my hat in the dark.
+choc joy|Great. Now everyone looks as cool as me.
+crumb sweat|Who's holding my hand?
+crumblet surprise|Not me.
+chip surprise|Not me.
+biscotti anger|I don't hold employees.
+crumb surprise|Then who is it?
+hexa sly|In the dark, shadows are everywhere.
+crumb joy|It's him. He didn't let go.
+crumblet joy|He's not quitting you completely!
+crumb love|Hi, buddy. I missed you too.
+crumb sweat|He just squeezed. Very hard.
+crumblet surprise|What does that mean?
+hexa sly|It means he has conditions.
+
+== The offer | cave | What does a shadow want?
+crumb sweat|What do you actually want?
+crumblet surprise|He's writing on the wall.
+crumblet sad|He wants weekends.
+crumb surprise|He doesn't work weekends now?
+biscotti anger|Nobody said anything about weekends.
+crumblet joy|He wants one dog a day.
+crumb joy|I can do that. Two, even.
+crumblet sad|He wants you to say his name.
+crumb sweat|His name?
+chip surprise|You never named your shadow?
+chip sad|Mine's called Gary.
+crumb fear|Dave? Stanley? Little Crumb?
+crumblet fear|He's leaving the room.
+crumb sweat|Wait. You're not a little anything.
+crumb love|You're the part of me that stays cool.
+!crumblet joy|He's coming back to your feet!
+crumb joy|Welcome home, Cool Part.
+choc love|That was almost touching. Almost.
+biscotti sad|I've lost my best employee.
+hexa sly coin|I have a replacement. Barely used.
+biscotti joy coin|Sold.
+
+crumb joy|So what are your conditions?
+crumblet surprise|He's drawing a list on the wall.
+crumblet sad|Number one. No more stepping on him.
+crumb sweat|You're always under my feet!
+hexa sly|Then you see the difficulty.
+crumblet joy|Number two. Sunny walks on Sundays.
+crumb joy|Done. Sunny walks. Long ones.
+crumblet surprise|Number three. Half your sandwich.
+crumb anger|Absolutely not.
+crumblet fear|He's packing again.
+crumb sad|Fine. The half with fewer pickles.
+chip joy|Sign it! I'll stamp it. Two coins.
+crumb love|Welcome back, partner.
+
+== next | office | Whose shadow is that?
+crumb surprise|Sir, your new shadow has a witch hat.
+biscotti fear|And why is it taking notes?
+hexa joy|Shadows from my shop report weekly.
+crumblet surprise|Report to who?
+hexa sly|Now that would be telling.

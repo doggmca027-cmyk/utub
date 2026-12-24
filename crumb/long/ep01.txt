@@ -1,0 +1,204 @@
+title: In This World, Every Lie Takes a Bite
+hook: Who ate the boss?
+about: The boss wants honest feedback before the big party. Honesty was never the plan.
+tags: #cookies #animation #comedy
+
+== teaser | office | How did this happen?
+biscotti surprise|Crumb! Why am I the size of a button?
+crumb sweat|Sir, you have never looked so portable.
+chip joy|Finders keepers. I found a tiny boss!
+hexa sly bag|Nobody move. One more lie and he's gone.
+crumb fear|Then I'm about to make a huge mistake.
+
+== The speech | office | Does anyone like the speech?
+biscotti joy|Team! Tonight is my Founder's Party.
+biscotti joy|I wrote a speech. It's forty pages.
+crumblet surprise|Is it forty pages of the same page?
+biscotti anger|It is forty pages of greatness.
+biscotti sly|Crumb. You heard it. What did you think?
+crumb sweat|I think it was... very made of words.
+biscotti anger|That is not a compliment.
+crumb sweat|Fine. I love it. Best speech ever.
+crumblet fear|Crumb! Something just bit your side!
+crumb surprise|What? Who bit me? I felt teeth!
+chip sly|Nobody bit you. I was watching. Sadly.
+crumblet sad|There's a whole corner missing.
+biscotti joy|You love it? Then hear page two.
+crumb fear|I cannot wait to hear page two.
+crumblet fear|He lost another corner! Stop talking!
+crumb surprise|Oh no. It happens when I lie.
+chip joy|Excellent. Say you like my hat.
+crumb sad|I like your hat.
+crumblet surprise|There goes his elbow.
+chip anger|What do you mean you don't like it?
+crumb sweat|I have very few elbows. Please stop.
+biscotti sly|Interesting. In this office, honesty is mandatory.
+biscotti anger|And the speech is mandatory too.
+crumb fear|So I'm either honest or a crouton.
+choc sly|Easy problem. Just never say anything.
+biscotti joy|Choc! Did you like my speech?
+choc sly|Loved it. I'm totally fine.
+!crumblet surprise|Big Choc just lost his chain!
+choc fear|My chain! That bite took my personality!
+
+== The witch's offer | witch_shop | Can a lie be safe?
+crumb sad|Hexa, I'm running out of corners.
+hexa sly|I can see that. Very aerodynamic.
+hexa joy|What are we selling you today?
+crumb sweat|Something that lets me lie safely.
+hexa sly bag|White Lie Syrup. Lies won't hurt anyone.
+crumb joy|That sounds perfect. What's the catch?
+hexa sly|I never answer that before payment.
+crumblet fear|Crumb, she said the catch part quietly.
+chip anger|Move! I'm buying the whole barrel.
+chip sly|Imagine it. Unlimited lies. Unlimited treasure.
+hexa joy|A pirate with a plan. How rare.
+crumb sweat coin|I only have one coin and three crumbs.
+hexa sly|I accept crumbs. Especially yours.
+crumb fear|Those were attached to me an hour ago.
+choc sly|I already tried lying to the syrup.
+crumblet surprise|What happened?
+choc sad|I said it tasted good. It bit me.
+hexa sly|It's not active until you swallow.
+crumb joy bag|Then bottoms up. For honesty. I mean, lying.
+crumb joy|It tastes like a birthday at the dentist.
+crumblet joy|Test it! Tell me my drawing is nice.
+crumb joy|Your drawing is a masterpiece.
+crumblet joy|Nothing happened! You're whole!
+crumb love|I am wonderful. I am tall. I am rich.
+!hexa joy|Lies won't hurt the liar. Or anyone.
+crumb surprise|That is exactly what I wanted.
+hexa sly|Is it? Read the label when you're home.
+crumb joy|I don't read. I lie now. It's great.
+chip sly coin|Keep the change. There is no change.
+hexa sly|Enjoy the party. Say lovely things.
+
+== The party | office | Why is he shrinking?
+biscotti joy|Welcome to my party! Tell me everything.
+biscotti sly|Start with my tie, Crumb.
+crumb joy|Sir, that tie could stop traffic.
+biscotti joy|Go on. My speech?
+crumb love|Shorter than it needed to be.
+biscotti joy|My leadership?
+crumb joy|They write songs about your meetings.
+crumblet surprise|Mister Biscotti, your chair grew.
+biscotti joy|Good. A leader deserves a growing chair.
+chip anger|His chair didn't grow. He shrank!
+biscotti surprise|Nonsense. Crumb, am I shrinking?
+crumb joy|You've never been taller, sir.
+crumblet fear|He just lost another whole floor tile!
+biscotti anger|Stop saying nice things about me!
+crumb love|You're so calm when you're angry.
+!biscotti surprise|I'm the size of a sugar cube!
+crumb fear|Hexa! The lies don't hurt me anymore.
+hexa sly|I told you. They don't hurt the liar.
+crumb surprise|You said they won't hurt anyone.
+hexa joy|I said they won't hurt. They shrink.
+crumblet sad|That's a very small difference.
+hexa sly|It's a very small boss.
+biscotti anger coin|I will fine you all one coin!
+choc sly|Who said that? The stapler?
+biscotti sad|I'm down here. Next to the paperclip.
+chip joy|Listen up! Small boss means no boss.
+chip sly|No boss means I'm the boss.
+crumb sweat|Is that how offices work?
+chip anger|It is now. Everyone, compliment me!
+
+== Captain in charge | office | Who runs the office now?
+chip joy|New rule! Every meeting is on a ship.
+crumblet surprise|This is still a carpet.
+chip anger|It's a very calm sea. Now flatter me.
+choc sly|You're okay, I guess.
+chip anger|Honest answers are mutiny!
+choc fear|Fine! You're a legendary captain!
+crumblet surprise|Choc said a nice thing. Look!
+chip surprise|Why is my hat falling over my eyes?
+chip fear|Who made this hat so big?
+crumb sweat|The hat is the same, captain.
+chip sad|Then I'm the thing that's different.
+crumb joy|You look exactly as mighty as before.
+chip anger|Stop helping me, you polite biscuit!
+crumblet joy|I'll help! You're the biggest pirate ever!
+chip fear|Crumblet, no! I'm down to my boots!
+crumblet sad|Sorry. You're a medium pirate.
+chip surprise|I'm growing back! Insult me more!
+crumb sweat|Your parrot has never liked you.
+chip joy|I don't have a parrot.
+crumb joy|See? Even the parrot left.
+chip anger|Wonderful! I'm back to my boots!
+biscotti surprise|Did you hear that? Truth grows you.
+biscotti sly|Then someone tell me something honest.
+crumb sad|I can't. I drank the whole bottle.
+!crumblet surprise|Everything Crumb says is a lie now!
+crumb fear|No! I mean yes! I mean no!
+biscotti sad|Then the only honest cookie is...
+choc fear|Why is everyone looking at me?
+
+== The honest cookie | living_room | Can Choc tell the truth?
+biscotti sad|Choc. Tell me something true. Please.
+choc sly|I'm the coolest cookie in town.
+biscotti fear|I just got smaller.
+choc anger|That was true! Probably. Mostly.
+hexa sly clock|Midnight makes it permanent. Tick tock.
+crumb fear|Permanent? He'll be a crumb forever!
+crumblet sad|That's your whole family, Crumb.
+chip anger|Talk, Choc! Before the clock talks!
+choc sad|Fine. The chain is chocolate foil.
+biscotti surprise|I grew a tiny bit!
+crumblet joy|It works! Keep going!
+choc sad|The sunglasses are because I cry at weather.
+biscotti joy|I'm as tall as a spoon!
+chip joy|More! Give him the good stuff!
+choc sweat|I practice my cool walk on stairs.
+chip surprise|I've seen it. I thought you were hurt.
+choc sad|I don't even like rap. I like harps.
+biscotti joy|A whole teacup! Don't stop!
+choc love|And I liked Crumb before he lost corners.
+crumb love|Choc. That's the nicest true thing.
+crumblet surprise|Crumb's corner just grew back!
+crumb surprise|I didn't say anything.
+hexa sly|Truth about you works too. How annoying.
+biscotti anger|Choc is out of secrets. I need more!
+choc fear|I have nothing left! I'm just a cookie!
+hexa joy bag|I sell secrets by the dozen.
+crumblet sad|Are they true?
+hexa sly|Some of them have been.
+!biscotti fear|Then it has to be my secret.
+
+== The real speech | office | What did the boss write?
+biscotti sad|The speech. I didn't write it.
+crumblet surprise|Who wrote forty pages?
+biscotti sad|I did. The truth is I wrote one.
+biscotti sad|I printed it forty times.
+biscotti surprise|Oh. I'm a full stapler now.
+crumb sweat|Sir, why did you need so many?
+biscotti sad|I was scared nobody would stay.
+biscotti sad|A long speech keeps everyone in the room.
+crumblet love|We'd stay for a short one.
+biscotti surprise|You would?
+chip sly|If there's food. Obviously.
+choc joy|And if it has a harp.
+biscotti joy|Look at me! I'm almost management size!
+hexa sly clock|Ten seconds to midnight.
+chip anger|One more truth! Somebody! Anybody!
+crumb fear|I can only lie! It's in the syrup!
+crumblet joy|Then lie about something you wish wasn't true.
+crumb surprise|That's either genius or nonsense.
+crumb sweat|Okay. I don't care about Mister Biscotti.
+!biscotti love|I'm full size! He cares about me!
+crumb surprise|That is not what I said.
+hexa sly|It's what you meant. Syrup is literal.
+biscotti joy|Crumb. Come here. You're promoted.
+crumb joy|Sir, I'm so happy I could cry.
+crumblet surprise|Is that a lie?
+crumb sweat|I honestly can't tell anymore.
+biscotti joy|Official Speech Listener. All pages.
+crumb sad|I would absolutely love that.
+crumblet fear|Crumb! There goes your other side!
+
+== next | witch_shop | What's on the label?
+crumb sad|Hexa, when does the syrup wear off?
+hexa sly|Did you finally read the label?
+crumb surprise|It says refills are automatic. From whom?
+hexa joy|From whoever hears you next. Sleep well.
+crumblet joy|Good morning, everybody! I feel so lying!

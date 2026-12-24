@@ -1,0 +1,211 @@
+title: In This World, Secrets Weigh Something
+hook: What is he hiding?
+about: A captain keeps sinking into the floor and insists everything is completely fine.
+tags: #cookies #animation #comedy
+
+== teaser | witch_shop | What did Choc say?
+choc fear|The floor broke and I only said one thing!
+chip surprise|You like tiny hats?
+choc sad|I LOVE tiny hats. I have ninety.
+crumb fear|Everyone stop confessing near the hole!
+hexa sly|Too late. The basement loves gossip.
+crumblet fear|Who's holding the captain?
+
+== Heavy captain | living_room | Why is he sinking?
+chip sweat|I'm not hiding anything.
+crumb surprise|You're sinking into the floor.
+chip anger|It's just a small secret!
+crumblet surprise|How small?
+chip sad|Small enough to reach my knees.
+crumb sweat|Now it's your waist.
+chip anger|Stop looking at my secret!
+choc sly|I have no secrets. Look how light I am.
+choc surprise|Why is my chair creaking?
+crumblet joy|I told mine! I'm floating!
+crumb surprise|What was yours?
+crumblet joy|I ate the corner off the map.
+chip fear|MY treasure map?
+crumblet love|I feel so much better now.
+chip sweat|I don't feel better. I feel shorter.
+crumb sweat|Just tell us. Whatever it is.
+chip anger|A captain never tells!
+crumblet fear|He's down to his hat.
+
+== The expert | witch_shop | Can you lift a secret?
+crumb sweat|Hexa, the captain's sinking.
+hexa sly|Secrets weigh something. That's the law.
+crumb joy|Great. Can you lift them?
+hexa sly|I can lighten them. There's a price.
+chip anger|No prices! I'm not sharing!
+hexa joy bag|Secret Balloons. One balloon, one hour light.
+chip joy|Now that's a captain's solution.
+crumblet surprise|Does the secret go away?
+hexa sweat|The secret goes into the balloon.
+crumb surprise|And then?
+hexa sly|Balloons are very talkative when they pop.
+chip fear|You didn't say they pop!
+crumblet joy|There's a pin on the table.
+chip anger|Nobody touch the pin!
+crumb sweat|I'm not touching it. I'm just near it.
+choc sly|I'll take a balloon. For fashion.
+hexa joy|For fashion. Of course.
+crumb sad|Choc, you're sinking too.
+choc anger|It's the weight of being cool.
+!crumblet surprise|I popped it!
+chip surprise|I can't swim!
+
+== The first secret | living_room | A pirate who can't swim?
+crumb surprise|You can't swim?
+chip sad|There. Are you happy? I can't swim.
+crumblet surprise|But you're a pirate.
+chip sweat|A land pirate. With very dry plans.
+choc sly|That's why the boat's in the garden.
+chip anger|It's a garden boat!
+crumb love|That's not shameful. Lots of cookies can't.
+chip surprise|I'm floating. Why am I floating?
+hexa sly|Truth is lighter than the lie.
+chip joy|I can't swim! I can't dance either!
+crumblet joy|He's going up!
+chip joy|I sleep with a nightlight shaped like a fish!
+crumb surprise|Too much! You're on the ceiling!
+chip fear|How do I stop confessing?
+hexa joy|I never answer that before payment.
+crumb sweat|Say something false. Quickly.
+chip anger|I love the sea! I love it very much!
+crumblet sad|Now he's coming down too fast.
+!crumb surprise|He landed on Choc!
+choc anger|Watch the chain!
+
+== Everyone's heavy | office | What's in the boss's drawer?
+biscotti anger|Why is there a hole in my office?
+crumblet joy|We're telling secrets! It's fun!
+biscotti sly|I have none. Management is transparent.
+crumb surprise|Sir, your desk just fell through.
+biscotti fear|That desk had a drawer.
+chip sly|What was in the drawer?
+biscotti anger|Invoices. Boring ones. Move along.
+crumblet fear|The second floor is cracking.
+biscotti sad|Fine. There are crayons in the drawer.
+crumblet surprise|You draw?
+biscotti sad|I draw our office. With everyone smiling.
+crumb love|Can we see?
+biscotti surprise|I'm getting lighter. How unprofessional.
+chip joy|Show the pictures! Show them!
+biscotti sweat|In the pictures I'm not the boss.
+crumblet surprise|What are you?
+biscotti love|Just one of the cookies.
+!choc surprise|The boss is crying frosting!
+biscotti anger|It's a management fluid.
+
+== Secret market | cave | Who buys secrets?
+crumb surprise|Where did all our secrets go?
+hexa sly|Balloons drift. They end up down here.
+crumblet joy|It's a whole cave of balloons!
+chip fear|Which one is mine?
+hexa joy|The one shouting about swimming.
+chip anger|Make it stop shouting!
+hexa sly coin|Quiet costs three coins.
+chip sad coin|I only have a button and a feeling.
+biscotti surprise|That balloon is wearing my tie.
+crumblet surprise|It's saying something about crayons.
+biscotti anger|Pop it! Pop it quietly!
+crumb sweat|Popping makes it louder, sir.
+choc sly|Mine's not even here. Very private.
+crumblet joy|There's a giant one with sunglasses.
+choc fear|Never seen it in my life.
+crumb sly|It's the biggest balloon in the cave.
+choc sweat|Big guys have big balloons. Normal.
+chip joy|Pop it! I popped, he pops!
+choc anger|Touch my balloon and I cry!
+crumb surprise|You cry?
+choc fear|That was a figure of crying.
+crumblet fear|The cave floor is cracking.
+hexa sweat|Too many secrets in one place.
+biscotti fear|What happens to the ceiling?
+hexa sly|It becomes the floor, very quickly.
+crumb anger|Then somebody start telling them on purpose.
+crumb sad|I'll go. I practice smiling in spoons.
+chip surprise|Why would you practice smiling?
+crumb sad|So nobody notices when I'm scared.
+crumblet love|You don't have to smile at us.
+crumb love|I feel lighter already.
+!crumblet surprise|Every balloon is popping at once!
+
+== The loudest day | office | Who heard everything?
+biscotti surprise|The whole town heard us.
+crumblet sad|Even the baker.
+chip sad|Everyone knows I can't swim.
+crumb sweat|Someone's knocking. It's a lot of cookies.
+chip fear|They've come to laugh.
+crumblet surprise|They brought floaties.
+chip surprise|For me?
+crumblet joy|And hats for Choc. Tiny ones.
+choc love|I'm not crying. My eyes are frosting.
+biscotti sly|And for me? A promotion?
+crumblet joy|More crayons.
+biscotti love|That's acceptable. Very acceptable.
+chip joy|I'm so light I could swim in air!
+crumb joy|Maybe secrets only weigh what you hide.
+hexa anger|No morals in my presence. Bad for sales.
+crumb sly|What's your next sale, then?
+hexa sly|Earplugs for people who know too much.
+
+== The last secret | mine | What is Choc hiding?
+choc sly|Well. That was a lot for everyone.
+crumb sly|You're next, Choc.
+choc sly|I have no feelings.
+!crumb surprise|The floor just broke!
+choc fear|I have some feelings!
+crumblet fear|He's still falling!
+choc sad|I have ninety tiny hats!
+chip surprise|You love tiny hats?
+choc love|So light. So ashamed.
+crumb joy|You're floating up. Keep going!
+choc sweat|I give them names at night.
+crumblet joy|What are their names?
+choc sad|The first one is Gerald.
+chip anger|Don't name hats! Hats are serious!
+choc love|And I made one for each of you.
+chip surprise|For me?
+choc love|Yours has a tiny anchor.
+chip love|Nobody has ever made me anything.
+crumblet love|We're all floating now.
+crumb sweat|Is anybody still holding a secret?
+hexa sweat|Why is everyone looking at the witch?
+crumb sly|Because you're standing very, very low.
+hexa sad|Fine. My potions are mostly tea.
+crumblet surprise|All of them?
+hexa sly|The expensive ones have lemon.
+!biscotti anger|We paid three coins for TEA?
+
+crumblet joy|Mister Biscotti, will you draw this?
+biscotti sweat|In front of people? All of them?
+crumb love|You can start with just us.
+biscotti joy|Fine. Captain, stop floating. Hold still.
+chip joy|Draw me swimming. Heroically.
+biscotti sly|I draw realism. You get floaties.
+chip anger|Then give me a very big floatie.
+choc sly|Draw me without the sunglasses.
+crumblet surprise|You're taking them off?
+choc sweat|Just for the picture. Don't stare.
+crumblet love|You have nice eyes.
+choc love|Gerald has been saying that for years.
+crumb surprise|Who's missing from the picture?
+crumblet surprise|The witch is standing by the door.
+hexa sly|Pictures are bad for mysterious people.
+crumb joy|There's space. Come on.
+hexa sad|Nobody usually saves me a space.
+crumblet joy|Stand by me. I'm short. Nobody minds.
+hexa joy|Fine. One picture. Three coins.
+crumb sly|You're paying to be in it?
+hexa anger|I'm charging you to look at me.
+biscotti joy|Done. Everyone's here and nobody's sinking.
+chip surprise|Why did you draw a hole?
+biscotti surprise|I didn't draw a hole.
+
+== next | witch_shop | So who's doing the magic?
+crumb surprise|If it's tea, who made us sink?
+hexa sweat|I honestly thought it was me.
+crumblet fear|The floorboards are laughing.
+crumblet surprise|Is that somebody's secret down there?
+hexa fear|Put the floor back. Right now.

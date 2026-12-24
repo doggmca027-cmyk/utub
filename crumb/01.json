@@ -1,0 +1,1041 @@
+{
+ "title": "In This World, Every Lie Takes a Bite Out of You",
+ "description": "Small lie, small bite. So what happens to a mayor who has never lied?",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "say": "In this world, every lie takes a bite out of you.",
+   "who": "crumb",
+   "place": "square",
+   "shot": "close",
+   "focus": "pip",
+   "cast": [
+    {
+     "id": "pip",
+     "x": 0,
+     "z": 0,
+     "emo": "happy"
+    },
+    {
+     "id": "mocha",
+     "x": 2.6,
+     "z": -2.5,
+     "emo": "neutral"
+    }
+   ],
+   "bite": "pip",
+   "bite_at": 0.35,
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "say": "Literally.",
+   "who": "crumb",
+   "cast": [
+    {
+     "id": "pip",
+     "x": 0,
+     "z": 0,
+     "emo": "scared"
+    },
+    {
+     "id": "mocha",
+     "x": 2.6,
+     "z": -2.5,
+     "emo": "surprised"
+    }
+   ],
+   "min": 1.1
+  },
+  {
+   "say": "Small lie, small bite.",
+   "who": "crumb",
+   "shot": "mid",
+   "focus": "nutmeg",
+   "cast": [
+    {
+     "id": "nutmeg",
+     "x": 0,
+     "z": 0,
+     "emo": "surprised"
+    },
+    {
+     "id": "sugar",
+     "x": -2.3,
+     "z": -1,
+     "emo": "happy"
+    }
+   ],
+   "bite": "nutmeg",
+   "bite_at": 0.6
+  },
+  {
+   "say": "Big lie?",
+   "who": "crumb",
+   "shot": "low",
+   "focus": "biscuit",
+   "cast": [
+    {
+     "id": "biscuit",
+     "x": 0,
+     "z": 0,
+     "emo": "scared",
+     "act": "jump"
+    }
+   ],
+   "sfx": [
+    "boom"
+   ]
+  },
+  {
+   "say": "That's Uncle Dunk.",
+   "who": "crumb",
+   "shot": "mid",
+   "focus": "dunk",
+   "cast": [
+    {
+     "id": "dunk",
+     "x": 0,
+     "z": 0,
+     "emo": "neutral",
+     "act": "legs"
+    },
+    {
+     "id": "sugar",
+     "x": -2.3,
+     "z": 0.6,
+     "emo": "sad"
+    }
+   ]
+  },
+  {
+   "say": "He said he was fine.",
+   "who": "crumb",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "dunk",
+     "x": 0,
+     "z": 0,
+     "emo": "neutral",
+     "act": "legs"
+    }
+   ],
+   "sfx": [
+    "sad@0.2"
+   ],
+   "gap": 0.3
+  },
+  {
+   "say": "So everyone here tells the truth.",
+   "who": "crumb",
+   "shot": "wide",
+   "focus": null,
+   "cast": [
+    {
+     "id": "pip",
+     "x": -2.6,
+     "z": 0,
+     "emo": "neutral"
+    },
+    {
+     "id": "nutmeg",
+     "x": -0.9,
+     "z": -1,
+     "emo": "neutral"
+    },
+    {
+     "id": "biscuit",
+     "x": 1.1,
+     "z": -0.4,
+     "emo": "neutral"
+    },
+    {
+     "id": "mocha",
+     "x": 2.8,
+     "z": -1.4,
+     "emo": "neutral"
+    }
+   ]
+  },
+  {
+   "say": "Which is awful.",
+   "who": "crumb",
+   "shot": "close",
+   "focus": "mocha",
+   "cast": [
+    {
+     "id": "mocha",
+     "x": 0,
+     "z": 0,
+     "emo": "sad"
+    },
+    {
+     "id": "pip",
+     "x": 2.4,
+     "z": -1.5,
+     "emo": "angry"
+    }
+   ]
+  },
+  {
+   "say": "\"Nice hat?\"",
+   "who": "biscuit",
+   "shot": "mid",
+   "focus": null,
+   "cast": [
+    {
+     "id": "biscuit",
+     "x": -1.3,
+     "z": 0,
+     "emo": "happy",
+     "ry": 0.3
+    },
+    {
+     "id": "pip",
+     "x": 1.4,
+     "z": 0,
+     "emo": "neutral",
+     "ry": -0.3
+    }
+   ]
+  },
+  {
+   "say": "\"No.\"",
+   "who": "pip",
+   "cast": [
+    {
+     "id": "biscuit",
+     "x": -1.3,
+     "z": 0,
+     "emo": "sad",
+     "ry": 0.3
+    },
+    {
+     "id": "pip",
+     "x": 1.4,
+     "z": 0,
+     "emo": "angry",
+     "ry": -0.3
+    }
+   ],
+   "sfx": [
+    "sad@0.15"
+   ],
+   "gap": 0.45
+  },
+  {
+   "say": "I'm Crumb.",
+   "who": "crumb",
+   "shot": "close",
+   "focus": "crumb",
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 0,
+     "emo": "happy",
+     "act": "jump"
+    }
+   ],
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "say": "Zero chocolate chips. Zero bites.",
+   "who": "crumb",
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 0,
+     "emo": "happy"
+    }
+   ],
+   "shot": "mid"
+  },
+  {
+   "say": "I've never lied.",
+   "who": "crumb",
+   "shot": "low",
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 0,
+     "emo": "happy"
+    }
+   ],
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "say": "So they made me mayor.",
+   "who": "crumb",
+   "shot": "wide",
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 1,
+     "emo": "happy",
+     "act": "jump",
+     "acc": [
+      "sash"
+     ]
+    },
+    {
+     "id": "pip",
+     "x": -2.2,
+     "z": -0.5,
+     "emo": "happy"
+    },
+    {
+     "id": "nutmeg",
+     "x": 2.2,
+     "z": -0.8,
+     "emo": "happy"
+    },
+    {
+     "id": "biscuit",
+     "x": 0,
+     "z": -2.6,
+     "emo": "neutral"
+    }
+   ],
+   "sfx": [
+    "pop",
+    "ding@0.4"
+   ]
+  },
+  {
+   "say": "On my first day, someone asks:",
+   "who": "crumb",
+   "place": "city",
+   "shot": "mid",
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 1.2,
+     "z": 0.5,
+     "emo": "happy",
+     "acc": [
+      "sash"
+     ]
+    },
+    {
+     "id": "nutmeg",
+     "x": -3.6,
+     "z": -0.5,
+     "emo": "scared",
+     "to": [
+      -1.3,
+      0
+     ]
+    }
+   ],
+   "world": {
+    "tilt": 0.04,
+    "gate": 1
+   }
+  },
+  {
+   "say": "\"Is our town safe?\"",
+   "who": "nutmeg",
+   "focus": "nutmeg",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "nutmeg",
+     "x": -0.3,
+     "z": 0,
+     "emo": "scared"
+    },
+    {
+     "id": "crumb",
+     "x": 2.0,
+     "z": -0.6,
+     "emo": "neutral",
+     "acc": [
+      "sash"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "I look outside.",
+   "who": "crumb",
+   "shot": "low",
+   "focus": "crumb",
+   "cast": [
+    {
+     "id": "crumb",
+     "x": -0.8,
+     "z": 0,
+     "emo": "neutral",
+     "ry": 0.5,
+     "acc": [
+      "sash"
+     ]
+    }
+   ],
+   "world": {
+    "tilt": 0.08,
+    "gate": 1
+   }
+  },
+  {
+   "say": "There's a giant glass of milk.",
+   "who": "crumb",
+   "shot": "sky",
+   "focus": null,
+   "cast": [
+    {
+     "id": "crumb",
+     "x": -1.6,
+     "z": 1,
+     "emo": "surprised",
+     "acc": [
+      "sash"
+     ]
+    }
+   ],
+   "world": {
+    "tilt": 0.14
+   },
+   "sfx": [
+    "boom"
+   ]
+  },
+  {
+   "say": "And it's tipping.",
+   "who": "crumb",
+   "world": {
+    "tilt": 0.36
+   },
+   "sfx": [
+    "creak"
+   ],
+   "cast": [
+    {
+     "id": "crumb",
+     "x": -1.6,
+     "z": 1,
+     "emo": "scared",
+     "acc": [
+      "sash"
+     ]
+    }
+   ],
+   "gap": 0.3
+  },
+  {
+   "say": "If I tell the truth, everyone panics at one tiny gate.",
+   "who": "crumb",
+   "shot": "high",
+   "focus": null,
+   "world": {
+    "tilt": 0.38,
+    "gate": 1
+   },
+   "cast": [
+    {
+     "id": "pip",
+     "x": -0.7,
+     "z": -2.2,
+     "emo": "scared",
+     "act": "jump"
+    },
+    {
+     "id": "nutmeg",
+     "x": 0.5,
+     "z": -2.0,
+     "emo": "scared"
+    },
+    {
+     "id": "biscuit",
+     "x": -1.9,
+     "z": -1.4,
+     "emo": "scared"
+    },
+    {
+     "id": "mocha",
+     "x": 1.8,
+     "z": -1.5,
+     "emo": "scared"
+    },
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 2.2,
+     "emo": "sad",
+     "acc": [
+      "sash"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "So I say, \"Totally safe.\"",
+   "who": "crumb",
+   "shot": "mid",
+   "focus": "crumb",
+   "world": {
+    "tilt": 0.42,
+    "gate": 1
+   },
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 0.5,
+     "emo": "happy",
+     "acc": [
+      "sash"
+     ]
+    },
+    {
+     "id": "pip",
+     "x": -2.5,
+     "z": -1,
+     "emo": "neutral"
+    }
+   ]
+  },
+  {
+   "say": "Chomp.",
+   "who": "crumb",
+   "shot": "close",
+   "bite": "crumb",
+   "bite_at": 0.1,
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 0.5,
+     "emo": "scared",
+     "acc": [
+      "sash"
+     ]
+    }
+   ],
+   "min": 1.1
+  },
+  {
+   "say": "\"Then why are we leaving?\"",
+   "who": "pip",
+   "shot": "mid",
+   "focus": null,
+   "world": {
+    "tilt": 0.48,
+    "gate": 1
+   },
+   "cast": [
+    {
+     "id": "pip",
+     "x": -1.5,
+     "z": 0,
+     "emo": "angry",
+     "ry": 0.35
+    },
+    {
+     "id": "crumb",
+     "x": 1.2,
+     "z": 0.3,
+     "emo": "neutral",
+     "ry": -0.35,
+     "acc": [
+      "sash"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "\"Field trip.\"",
+   "who": "crumb",
+   "cast": [
+    {
+     "id": "pip",
+     "x": -1.5,
+     "z": 0,
+     "emo": "surprised",
+     "ry": 0.35
+    },
+    {
+     "id": "crumb",
+     "x": 1.2,
+     "z": 0.3,
+     "emo": "happy",
+     "ry": -0.35,
+     "acc": [
+      "sash"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Chomp.",
+   "who": "crumb",
+   "shot": "close",
+   "focus": "crumb",
+   "bite": "crumb",
+   "bite_at": 0.1,
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 0.3,
+     "emo": "scared",
+     "acc": [
+      "sash"
+     ]
+    }
+   ],
+   "min": 1.1
+  },
+  {
+   "say": "\"Crumb, are you okay?\"",
+   "who": "nutmeg",
+   "shot": "mid",
+   "focus": "crumb",
+   "world": {
+    "tilt": 0.56,
+    "gate": 1
+   },
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 0.5,
+     "emo": "sad",
+     "acc": [
+      "sash"
+     ]
+    },
+    {
+     "id": "nutmeg",
+     "x": -1.9,
+     "z": -0.3,
+     "emo": "sad",
+     "ry": 0.4
+    }
+   ]
+  },
+  {
+   "say": "\"Never better.\"",
+   "who": "crumb",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 0.5,
+     "emo": "happy",
+     "acc": [
+      "sash"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "Chomp.",
+   "who": "crumb",
+   "bite": "crumb",
+   "bite_at": 0.1,
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 0.5,
+     "emo": "sad",
+     "acc": [
+      "sash"
+     ]
+    }
+   ],
+   "sfx": [
+    "boom"
+   ],
+   "min": 1.2
+  },
+  {
+   "say": "They walk out laughing.",
+   "who": "crumb",
+   "shot": "high",
+   "focus": null,
+   "world": {
+    "tilt": 0.66,
+    "gate": 1
+   },
+   "cast": [
+    {
+     "id": "pip",
+     "x": -0.6,
+     "z": -1.2,
+     "emo": "happy",
+     "to": [
+      -0.4,
+      -6
+     ]
+    },
+    {
+     "id": "nutmeg",
+     "x": 0.7,
+     "z": -0.6,
+     "emo": "happy",
+     "to": [
+      0.3,
+      -5.5
+     ]
+    },
+    {
+     "id": "biscuit",
+     "x": -1.6,
+     "z": 0.2,
+     "emo": "happy",
+     "to": [
+      -0.8,
+      -4.5
+     ]
+    },
+    {
+     "id": "crumb",
+     "x": 1.6,
+     "z": 1.4,
+     "emo": "happy",
+     "acc": [
+      "sash"
+     ]
+    }
+   ]
+  },
+  {
+   "say": "The milk falls.",
+   "who": "crumb",
+   "shot": "far",
+   "world": {
+    "tilt": 1.0
+   },
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 2,
+     "emo": "scared",
+     "acc": [
+      "sash"
+     ]
+    }
+   ],
+   "sfx": [
+    "creak",
+    "whoosh@0.5"
+   ],
+   "min": 1.6
+  },
+  {
+   "say": "The town is gone.",
+   "who": "crumb",
+   "world": {
+    "tilt": 1.0,
+    "flood": 0.85
+   },
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 6,
+     "emo": "scared",
+     "acc": [
+      "sash"
+     ]
+    }
+   ],
+   "sfx": [
+    "splash",
+    "boom@0.3"
+   ],
+   "gap": 0.6
+  },
+  {
+   "say": "Everyone's alive.",
+   "who": "crumb",
+   "place": "table",
+   "shot": "wide",
+   "focus": null,
+   "cast": [
+    {
+     "id": "pip",
+     "x": -2.4,
+     "z": -0.5,
+     "emo": "happy",
+     "act": "jump"
+    },
+    {
+     "id": "nutmeg",
+     "x": -0.8,
+     "z": -1.2,
+     "emo": "happy"
+    },
+    {
+     "id": "biscuit",
+     "x": 1.0,
+     "z": -0.6,
+     "emo": "happy"
+    },
+    {
+     "id": "mocha",
+     "x": 2.6,
+     "z": -1.4,
+     "emo": "happy",
+     "act": "jump"
+    }
+   ],
+   "sfx": [
+    "ding"
+   ]
+  },
+  {
+   "say": "And I'm the size of, well, a crumb.",
+   "who": "crumb",
+   "shot": "close",
+   "focus": "crumb",
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0,
+     "z": 1,
+     "emo": "sad",
+     "s": 0.34
+    }
+   ],
+   "sfx": [
+    "pop"
+   ]
+  },
+  {
+   "say": "A little cookie picks me up.",
+   "who": "crumb",
+   "shot": "mid",
+   "focus": "sugar",
+   "cast": [
+    {
+     "id": "sugar",
+     "x": -2.6,
+     "z": 1,
+     "emo": "happy",
+     "to": [
+      -0.6,
+      1
+     ]
+    },
+    {
+     "id": "crumb",
+     "x": 0.7,
+     "z": 1.6,
+     "emo": "surprised",
+     "s": 0.34
+    }
+   ]
+  },
+  {
+   "say": "\"Did you lie to us?\"",
+   "who": "sugar",
+   "shot": "close",
+   "cast": [
+    {
+     "id": "sugar",
+     "x": -0.5,
+     "z": 0.6,
+     "emo": "sad",
+     "ry": 0.25
+    },
+    {
+     "id": "crumb",
+     "x": 0.8,
+     "z": 1.2,
+     "emo": "scared",
+     "s": 0.34,
+     "y": 0.9
+    }
+   ],
+   "gap": 0.5
+  },
+  {
+   "say": "And I finally tell the truth.",
+   "who": "crumb",
+   "focus": "crumb",
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0.6,
+     "z": 2.2,
+     "emo": "sad",
+     "s": 0.34,
+     "y": 0.7
+    },
+    {
+     "id": "sugar",
+     "x": -0.5,
+     "z": -0.4,
+     "emo": "sad",
+     "ry": 0.25
+    }
+   ],
+   "gap": 0.45
+  },
+  {
+   "say": "\"Yes.\"",
+   "who": "crumb",
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0.6,
+     "z": 2.2,
+     "emo": "neutral",
+     "s": 0.34,
+     "y": 0.7
+    },
+    {
+     "id": "sugar",
+     "x": -0.5,
+     "z": -0.4,
+     "emo": "surprised",
+     "ry": 0.25
+    }
+   ],
+   "gap": 0.6,
+   "min": 1.4
+  },
+  {
+   "say": "And one piece grows back.",
+   "who": "crumb",
+   "grow": "crumb",
+   "bite_at": 0.3,
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0.6,
+     "z": 2.2,
+     "emo": "surprised",
+     "s": 0.34,
+     "y": 0.7
+    },
+    {
+     "id": "sugar",
+     "x": -0.5,
+     "z": -0.4,
+     "emo": "surprised",
+     "ry": 0.25
+    }
+   ],
+   "gap": 0.5
+  },
+  {
+   "say": "Huh.",
+   "who": "crumb",
+   "cast": [
+    {
+     "id": "crumb",
+     "x": 0.6,
+     "z": 2.2,
+     "emo": "happy",
+     "s": 0.34,
+     "y": 0.7
+    },
+    {
+     "id": "sugar",
+     "x": -0.5,
+     "z": -0.4,
+     "emo": "surprised",
+     "ry": 0.25
+    }
+   ],
+   "min": 1.2
+  },
+  {
+   "say": "Nobody told us it works both ways.",
+   "who": "crumb",
+   "shot": "wide",
+   "focus": null,
+   "cast": [
+    {
+     "id": "pip",
+     "x": -2.5,
+     "z": -0.6,
+     "emo": "surprised"
+    },
+    {
+     "id": "sugar",
+     "x": -0.6,
+     "z": 0.6,
+     "emo": "happy"
+    },
+    {
+     "id": "crumb",
+     "x": 0.6,
+     "z": 1.3,
+     "emo": "happy",
+     "s": 0.34
+    },
+    {
+     "id": "nutmeg",
+     "x": 1.6,
+     "z": -1,
+     "emo": "surprised"
+    },
+    {
+     "id": "biscuit",
+     "x": 3,
+     "z": -0.4,
+     "emo": "surprised"
+    }
+   ]
+  },
+  {
+   "say": "Probably because they'd have to admit they lied.",
+   "who": "crumb",
+   "shot": "high",
+   "cast": [
+    {
+     "id": "pip",
+     "x": -2.5,
+     "z": -0.6,
+     "emo": "scared"
+    },
+    {
+     "id": "sugar",
+     "x": -0.6,
+     "z": 0.6,
+     "emo": "surprised"
+    },
+    {
+     "id": "crumb",
+     "x": 0.6,
+     "z": 1.3,
+     "emo": "angry",
+     "s": 0.34
+    },
+    {
+     "id": "nutmeg",
+     "x": 1.6,
+     "z": -1,
+     "emo": "scared"
+    },
+    {
+     "id": "biscuit",
+     "x": 3,
+     "z": -0.4,
+     "emo": "sad"
+    }
+   ],
+   "sfx": [
+    "sad@1.6"
+   ],
+   "gap": 0.5
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": "crumb-03",
+ "title": "In This World, More Chips Means More Power",
+ "hook": "Is the king real?",
+ "background": "office",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "Twelve chips. I'm in charge."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sad",
+   "say": "I have zero."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "prop": "bag",
+   "say": "Glue some on. Nobody checks."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Fifty chips! Bow to me."
+  },
+  {
+   "who": "choc",
+   "emotion": "anger",
+   "say": "Fifty? Then carry our bags."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Chips bring responsibilities?"
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "And you're sailing into danger."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "My chips are melting!",
+   "reveal": true
+  },
+  {
+   "who": "biscotti",
+   "emotion": "surprise",
+   "say": "Those are raisins."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sad",
+   "say": "Congratulations to me. Fruit king."
+  }
+ ]
+}

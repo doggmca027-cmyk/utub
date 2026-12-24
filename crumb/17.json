@@ -1,0 +1,62 @@
+{
+ "id": "crumb-17",
+ "title": "In This World, Naps Last A Hundred Years",
+ "hook": "Who wakes him up?",
+ "background": "living_room",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Just five minutes."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "fear",
+   "say": "No! Never nap here!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "What year is it?"
+  },
+  {
+   "who": "choc",
+   "emotion": "sad",
+   "say": "I have grandchildren now."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "You owe me rent!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "prop": "coin",
+   "say": "For one nap?"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "prop": "clock",
+   "say": "Turn time back."
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Too far. Everyone's dough.",
+   "reveal": true
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Finally. Nobody can bill me."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "anger",
+   "say": "Dough remembers invoices."
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "crumb-15",
+ "title": "In This World, Doors Ask Riddles",
+ "hook": "What's behind the door?",
+ "background": "cave",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "prop": "chest",
+   "say": "Treasure's behind this door."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Answer my riddle first."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "I didn't study."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "prop": "bomb",
+   "say": "Riddle this, door."
+  },
+  {
+   "who": "choc",
+   "emotion": "sad",
+   "say": "The door filed complaints."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "anger",
+   "say": "Now there are three doors."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "joy",
+   "say": "I'll just knock."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "It was never locked.",
+   "reveal": true
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "prop": "chest",
+   "say": "It's full of riddles."
+  },
+  {
+   "who": "hexa",
+   "emotion": "joy",
+   "say": "Congratulations. Endless homework."
+  }
+ ]
+}

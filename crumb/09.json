@@ -1,0 +1,60 @@
+{
+ "id": "crumb-09",
+ "title": "In This World, The Fanciest Hat Goes First",
+ "hook": "Whose hat is best?",
+ "background": "office",
+ "made_for_kids": false,
+ "beats": [
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "Best hat goes first in line."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Look at my hat!"
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Mine is taller."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Mine has a lamp."
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "Mine has a second hat."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "joy",
+   "say": "I'm winning with a chandelier!"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "First in line, everyone."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "The line goes into the oven.",
+   "reveal": true
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Nice hat, chip. Take mine."
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "Congratulations. You're bareheaded and alive."
+  }
+ ]
+}

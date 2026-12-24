@@ -4,6 +4,18 @@
  "hook": "One umbrella. Who gets it?",
  "background": "living_room",
  "made_for_kids": false,
+ "hook_object": "umbrella",
+ "show": "umbrella",
+ "holders": [
+  [
+   0,
+   "crumb"
+  ],
+  [
+   2,
+   "chip"
+  ]
+ ],
  "series": "Crumb's Bad Day",
  "series_number": 1,
  "description": "One umbrella, one very strange rain.\n#cookies #animation #funny",

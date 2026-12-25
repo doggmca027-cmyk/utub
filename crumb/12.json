@@ -44,6 +44,21 @@
    "say": "It walks to the sea!"
   },
   {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "My shadow wants a raise too."
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "They're holding a meeting!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Without us? Is that legal?"
+  },
+  {
    "who": "chip",
    "emotion": "joy",
    "say": "Pirate shadow. Obviously."
@@ -64,5 +79,6 @@
    "emotion": "sad",
    "say": "He even got a promotion."
   }
- ]
+ ],
+ "length_group": "short"
 }

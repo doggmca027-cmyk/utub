@@ -38,6 +38,46 @@
    "say": "The roof is cracking."
   },
   {
+   "who": "choc",
+   "emotion": "joy",
+   "say": "Your shoes are very shiny."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "Yes! I grow from shoes!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Sir, amazing mustache. Truly historic."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "The ceiling is bending!"
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Sell tickets. Giant boss, one coin."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "surprise",
+   "say": "I can see my childhood."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Somebody stop being nice!"
+  },
+  {
+   "who": "chip",
+   "emotion": "sweat",
+   "say": "I can't. I want a raise."
+  },
+  {
    "who": "hexa",
    "emotion": "sly",
    "prop": "bag",
@@ -60,9 +100,20 @@
    "say": "The office is flooding!"
   },
   {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Nobody compliment the pool."
+  },
+  {
+   "who": "choc",
+   "emotion": "anger",
+   "say": "What a deep, lovely pool."
+  },
+  {
    "who": "crumb",
    "emotion": "joy",
    "say": "Lovely pool, sir. Oh no."
   }
- ]
+ ],
+ "length_group": "long"
 }

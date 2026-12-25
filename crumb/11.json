@@ -38,6 +38,46 @@
    "say": "The chain floats too!"
   },
   {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Look! I'm doing the backstroke."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "anger",
+   "say": "Swim back to your desk."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "The clock is floating away!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "No clock. Still break time."
+  },
+  {
+   "who": "chip",
+   "emotion": "fear",
+   "say": "Grab something heavy! Anything!"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "I grabbed Biscotti's opinions."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sweat",
+   "say": "Put those down. They're fragile."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Break ends when you pay."
+  },
+  {
    "who": "hexa",
    "emotion": "sly",
    "prop": "bag",
@@ -60,9 +100,20 @@
    "say": "Downstairs. Way downstairs."
   },
   {
+   "who": "biscotti",
+   "emotion": "surprise",
+   "say": "You're fired! Come back up!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Can't. Gravity says no."
+  },
+  {
    "who": "crumblet",
    "emotion": "joy",
    "say": "Employee of the basement!"
   }
- ]
+ ],
+ "length_group": "long"
 }

@@ -40,6 +40,46 @@
   },
   {
    "who": "crumb",
+   "emotion": "joy",
+   "say": "I demand a bigger chair."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sweat",
+   "say": "Fine. Take mine. It wobbles."
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Sir, the dragon needs a leader."
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "A dragon? Since when?"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "Fifty chips fights the dragon."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "I might have only forty."
+  },
+  {
+   "who": "hexa",
+   "emotion": "anger",
+   "say": "No refunds on glued chips."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Is it warm in here?"
+  },
+  {
+   "who": "crumb",
    "emotion": "sweat",
    "say": "Chips bring responsibilities?"
   },
@@ -60,9 +100,20 @@
    "say": "Those are raisins."
   },
   {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Save the ship, captain!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sad",
+   "say": "I'm mostly stickiness now."
+  },
+  {
    "who": "crumb",
    "emotion": "sad",
    "say": "Congratulations to me. Fruit king."
   }
- ]
+ ],
+ "length_group": "long"
 }

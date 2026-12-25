@@ -38,6 +38,46 @@
    "say": "Then you take every risk."
   },
   {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Jump off the shelf first!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Why would I do that?"
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Forever people bounce. Probably."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "The oven is calling you!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "I only have one question."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Questions are for mortal cookies."
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "Mine says tonight. Just saying."
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Then why are you smiling?"
+  },
+  {
    "who": "crumb",
    "emotion": "fear",
    "prop": "bomb",
@@ -62,7 +102,18 @@
   {
    "who": "crumb",
    "emotion": "sad",
+   "say": "I never even tasted good?"
+  },
+  {
+   "who": "hexa",
+   "emotion": "joy",
+   "say": "You taste like a factory."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sad",
    "say": "Congratulations. I'm made of plastic."
   }
- ]
+ ],
+ "length_group": "long"
 }

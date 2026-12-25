@@ -39,6 +39,46 @@
   },
   {
    "who": "crumb",
+   "emotion": "surprise",
+   "say": "What happens if you look?"
+  },
+  {
+   "who": "chip",
+   "emotion": "fear",
+   "say": "Nobody remembers. That's the problem."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "My neck is getting tired!"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "The cave punishes curious cookies."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "I'll just look with one eye."
+  },
+  {
+   "who": "choc",
+   "emotion": "anger",
+   "say": "One eye still counts!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "It's breathing on my hat."
+  },
+  {
+   "who": "chip",
+   "emotion": "sweat",
+   "say": "Act like a boring rock."
+  },
+  {
+   "who": "crumb",
    "emotion": "joy",
    "say": "Looking up, but sideways!"
   },
@@ -60,8 +100,19 @@
   },
   {
    "who": "crumb",
+   "emotion": "surprise",
+   "say": "It's putting my hat back?"
+  },
+  {
+   "who": "chip",
+   "emotion": "fear",
+   "say": "It wants you to thank it."
+  },
+  {
+   "who": "crumb",
    "emotion": "joy",
    "say": "Look alive. Or just look."
   }
- ]
+ ],
+ "length_group": "long"
 }

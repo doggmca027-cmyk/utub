@@ -39,6 +39,46 @@
    "say": "Never look at it."
   },
   {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "I'll walk backwards. Trick it."
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Now it's drawing backwards too."
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "Something rumbles under my seat."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "The map only moves when watched."
+  },
+  {
+   "who": "chip",
+   "emotion": "fear",
+   "say": "Then who is watching it?"
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "Little footprints! Right behind us!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Those are probably mine. Probably."
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Dig there! Nobody blink!"
+  },
+  {
    "who": "choc",
    "emotion": "sly",
    "say": "I'll sit on it."
@@ -62,9 +102,20 @@
    "say": "Someone's marking an X."
   },
   {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "The X is under Chip."
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Run! I'm not treasure!"
+  },
+  {
    "who": "chip",
    "emotion": "sad",
    "say": "I hate being valuable."
   }
- ]
+ ],
+ "length_group": "long"
 }

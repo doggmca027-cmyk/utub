@@ -40,6 +40,46 @@
   {
    "who": "choc",
    "emotion": "sad",
+   "say": "My legs signed up without me."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Join the club. We dance."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Tie their feet together!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Now we dance as one."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "Even the chairs are dancing!"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "fear",
+   "say": "My mustache is doing the worm."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Stop only if someone sleeps."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Who can sleep through this?"
+  },
+  {
+   "who": "choc",
+   "emotion": "sad",
    "say": "I'm dancing and crying."
   },
   {
@@ -60,8 +100,19 @@
   },
   {
    "who": "crumb",
+   "emotion": "surprise",
+   "say": "Can we ask for a slow song?"
+  },
+  {
+   "who": "chip",
+   "emotion": "fear",
+   "say": "Don't! It plays for hours."
+  },
+  {
+   "who": "crumb",
    "emotion": "sweat",
    "say": "A very bored baker."
   }
- ]
+ ],
+ "length_group": "long"
 }

@@ -49,6 +49,46 @@
    "say": "I'll buy all the seats."
   },
   {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "One coin? I brought twenty."
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Twenty coins buys the whole roof."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "But I was here first."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "First cookies pay double."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "The puddle is getting deeper!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "My feet are going soft!"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "Soft cookies ride in the back."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Look up before you pay."
+  },
+  {
    "who": "crumb",
    "emotion": "sad",
    "say": "Where do I sit?"
@@ -70,9 +110,20 @@
    "say": "Then who's drinking?"
   },
   {
+   "who": "chip",
+   "emotion": "fear",
+   "say": "Sail away! Use the umbrella!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "It costs one coin now."
+  },
+  {
    "who": "crumb",
    "emotion": "fear",
    "say": "We're the snack menu."
   }
- ]
+ ],
+ "length_group": "long"
 }

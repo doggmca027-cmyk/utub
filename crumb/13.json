@@ -39,6 +39,46 @@
    "say": "It's building up."
   },
   {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Allergies are billed double."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "I can't afford a nose."
+  },
+  {
+   "who": "choc",
+   "emotion": "joy",
+   "say": "I'll rent you mine. Cheap."
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "It's sneezing already!"
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "The flour bag just tipped!"
+  },
+  {
+   "who": "chip",
+   "emotion": "fear",
+   "say": "Everybody hide your wallets!"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sweat",
+   "say": "One big sneeze costs everything."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Don't. Say. The word. Pepper."
+  },
+  {
    "who": "crumblet",
    "emotion": "joy",
    "say": "Bless you in advance!"
@@ -62,9 +102,20 @@
    "say": "Keep the coins! Please!"
   },
   {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "I'll pay you to hold it!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "My price just went up."
+  },
+  {
    "who": "crumb",
    "emotion": "joy",
    "say": "Congratulations. I'm rich and loaded."
   }
- ]
+ ],
+ "length_group": "long"
 }

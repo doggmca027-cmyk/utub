@@ -38,6 +38,46 @@
    "say": "You owe me rent!"
   },
   {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "It's twenty one twenty six."
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Is pizza still a thing?"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sweat",
+   "say": "Pizza rules the city now."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "My bed grew roots!"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "fear",
+   "say": "I slept through my own party."
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "Your slippers became a museum."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Do I get a ticket discount?"
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "First pay one hundred years' rent."
+  },
+  {
    "who": "crumb",
    "emotion": "sweat",
    "prop": "coin",
@@ -61,9 +101,20 @@
    "say": "Finally. Nobody can bill me."
   },
   {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Everyone is rising like bread!"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "Somebody open the oven. Kidding."
+  },
+  {
    "who": "biscotti",
    "emotion": "anger",
    "say": "Dough remembers invoices."
   }
- ]
+ ],
+ "length_group": "long"
 }

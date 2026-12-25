@@ -115,7 +115,13 @@
    "who": "crumb",
    "emotion": "joy",
    "say": "Congratulations. I'm rich and loaded."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "And Biscotti repeats the rule"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "And Biscotti repeats the rule"
 }

@@ -78,7 +78,13 @@
    "who": "crumb",
    "emotion": "sad",
    "say": "He even got a promotion."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Which is why Crumb reports"
   }
  ],
- "length_group": "short"
+ "length_group": "short",
+ "loop_bridge_end": "Which is why Crumb reports"
 }

@@ -115,7 +115,13 @@
    "who": "chip",
    "emotion": "sad",
    "say": "I hate being valuable."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Until Chip unrolls it again yelling"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "Until Chip unrolls it again yelling"
 }

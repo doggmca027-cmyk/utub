@@ -66,6 +66,30 @@ jobs:
         id: gate
         run: python3 scripts/quiet.py crumb_gate -- python scripts/crumb_publish.py --gate
 
+      - name: Нужны новые сценарии?
+        id: need
+        run: python3 scripts/quiet.py crumb_need -- python scripts/crumb_weekly.py --gate
+
+      - name: Claude Code CLI, доверие папке и хук под pwsh
+        if: steps.need.outputs.write == 'true'
+        continue-on-error: true
+        run: |
+          npm install -g @anthropic-ai/claude-code@2.1.337
+          python3 scripts/quiet.py trust -- python3 scripts/cloud.py trust
+          sudo tee /usr/local/bin/powershell.exe > /dev/null <<'WRAP'
+          #!/usr/bin/env bash
+          args=()
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              -ExecutionPolicy|-ep|-ex) shift; [ $# -gt 0 ] && shift ;;
+              *) args+=("$1"); shift ;;
+            esac
+          done
+          exec pwsh "${args[@]}"
+          WRAP
+          sudo chmod +x /usr/local/bin/powershell.exe
+          python3 scripts/quiet.py hook-selftest -- python3 scripts/cloud.py hook-selftest
+
       - name: Системные пакеты
         if: steps.gate.outputs.run == 'true'
         run: |
@@ -97,6 +121,14 @@ jobs:
           REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
         run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
 
+      - name: Новые эпизоды (Claude, турнир хуков)
+        if: steps.need.outputs.write == 'true'
+        continue-on-error: true
+        timeout-minutes: 40
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python3 scripts/quiet.py crumb_weekly -- python scripts/crumb_weekly.py
+
       - name: Конвейер Crumb (рендер, длина, шов, отправка)
         id: crumb
         if: steps.gate.outputs.run == 'true'
@@ -109,7 +141,7 @@ jobs:
 
       - name: Сохранить данные (data/, logs/, published/*.json)
         id: commit
-        if: always() && steps.unlock.outcome == 'success' && steps.gate.outputs.run == 'true'
+        if: always() && steps.unlock.outcome == 'success' && (steps.gate.outputs.run == 'true' || steps.need.outputs.write == 'true')
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"

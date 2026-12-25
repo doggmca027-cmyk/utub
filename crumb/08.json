@@ -84,7 +84,13 @@
    "who": "crumb",
    "emotion": "sweat",
    "say": "So why is it smoking?"
+  },
+  {
+   "who": "hexa",
+   "emotion": "joy",
+   "say": "And the next customer brags"
   }
  ],
- "length_group": "short"
+ "length_group": "short",
+ "loop_bridge_end": "And the next customer brags"
 }

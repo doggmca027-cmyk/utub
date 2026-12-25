@@ -77,7 +77,13 @@
    "who": "choc",
    "emotion": "love",
    "say": "So light. So ashamed."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "And Chip swears once more"
   }
  ],
- "length_group": "short"
+ "length_group": "short",
+ "loop_bridge_end": "And Chip swears once more"
 }

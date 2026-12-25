@@ -113,7 +113,13 @@
    "who": "crumb",
    "emotion": "sad",
    "say": "Congratulations to me. Fruit king."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "And then Biscotti proudly announces"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "And then Biscotti proudly announces"
 }

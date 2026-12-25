@@ -113,7 +113,13 @@
    "who": "crumb",
    "emotion": "joy",
    "say": "Lovely pool, sir. Oh no."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "Dry again, Biscotti waits to hear"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "Dry again, Biscotti waits to hear"
 }

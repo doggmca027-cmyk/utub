@@ -78,7 +78,13 @@
    "who": "crumb",
    "emotion": "joy",
    "say": "Nice to meet you, strangers."
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "So he politely asks again"
   }
  ],
- "length_group": "short"
+ "length_group": "short",
+ "loop_bridge_end": "So he politely asks again"
 }

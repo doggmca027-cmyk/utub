@@ -113,7 +113,13 @@
    "who": "crumblet",
    "emotion": "joy",
    "say": "Employee of the basement!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Then Monday, Biscotti asks again"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "Then Monday, Biscotti asks again"
 }

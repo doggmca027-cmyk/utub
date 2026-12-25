@@ -112,7 +112,13 @@
    "who": "crumb",
    "emotion": "sweat",
    "say": "A very bored baker."
+  },
+  {
+   "who": "chip",
+   "emotion": "fear",
+   "say": "Until somebody new walks in yelling"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "Until somebody new walks in yelling"
 }

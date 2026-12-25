@@ -113,7 +113,13 @@
    "who": "crumb",
    "emotion": "love",
    "say": "Congratulations, sir. You're bite sized."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "And he still turns and asks"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "And he still turns and asks"
 }

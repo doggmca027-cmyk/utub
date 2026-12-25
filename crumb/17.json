@@ -114,7 +114,13 @@
    "who": "biscotti",
    "emotion": "anger",
    "say": "Dough remembers invoices."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Yet Crumb yawns and says"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "Yet Crumb yawns and says"
 }

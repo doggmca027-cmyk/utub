@@ -114,7 +114,13 @@
    "emotion": "love",
    "prop": "coin",
    "say": "It counts in my pocket."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Next tunnel, Chip starts again"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "Next tunnel, Chip starts again"
 }

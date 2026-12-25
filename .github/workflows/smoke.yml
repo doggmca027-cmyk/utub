@@ -185,7 +185,9 @@ jobs:
 
       - name: Очередь Crumb и поля отправки (без сети и загрузки)
         if: ${{ !cancelled() && steps.pydeps.outcome == 'success' }}
-        run: python3 scripts/quiet.py smoke_crumb -- python scripts/crumb_publish.py --check
+        run: |
+          python3 scripts/quiet.py smoke_crumb -- python scripts/crumb_publish.py --check
+          python3 scripts/quiet.py smoke_crumb_tests -- python scripts/test_crumb_publish.py
 
       # Тесты шифрования на Linux. Без файла ключа проекта: тесты делают временные репозитории со своими ключами.
       # Вывод — только итог и имена упавших тестов (тем и текстов проекта там нет).

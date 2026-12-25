@@ -71,7 +71,7 @@ jobs:
         run: python3 scripts/quiet.py crumb_need -- python scripts/crumb_weekly.py --gate
 
       - name: Claude Code CLI, доверие папке и хук под pwsh
-        if: steps.need.outputs.write == 'true'
+        if: steps.need.outputs.write == 'true' || steps.gate.outputs.run == 'true'
         continue-on-error: true
         run: |
           npm install -g @anthropic-ai/claude-code@2.1.337
@@ -135,6 +135,7 @@ jobs:
         timeout-minutes: 300
         env:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # только ревизор (crumb_qa); ключ Upload-Post вложенному claude не передаётся
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"
           python3 scripts/quiet.py crumb -- python scripts/crumb_publish.py --publish
@@ -147,6 +148,7 @@ jobs:
           git config user.email "shorts-bot@users.noreply.github.com"
           mkdir -p out/logs
           git add -A -- data logs
+          if [ -d docs/qa ]; then git add -A -- docs/qa; fi
           if [ -d published ]; then git add -A -- 'published/*.json' 2>/dev/null || true; fi
           if ! git diff --cached --quiet; then git commit -q -m "Облако: crumb"; fi
           for i in 1 2 3; do

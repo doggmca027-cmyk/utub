@@ -184,6 +184,9 @@ jobs:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # только чтение статистики своих роликов (scripts/performance.py); пусто — обучение на данных пропускается; claude этот ключ не получает
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          # F9: текст пишут Gemini -> OpenRouter -> Claude (запасной); нет секрета — пустая строка, провайдер пропускается; claude эти ключи не получает
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           # удержание и подписки из YouTube Analytics (scripts/analytics.py, только чтение); нет секретов или доступа — шаг пропускается; claude их не получает
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

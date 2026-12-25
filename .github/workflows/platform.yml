@@ -292,6 +292,9 @@ jobs:
           AUTONOMOUS_MODE: "true"
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          # F9: текст пишут Gemini -> OpenRouter -> Claude (запасной); нет секрета — пустая строка, провайдер пропускается; claude эти ключи не получает
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           HF_HUB_OFFLINE: "1"
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"

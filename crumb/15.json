@@ -40,6 +40,46 @@
    "say": "The door filed complaints."
   },
   {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Door, what's your favorite color?"
+  },
+  {
+   "who": "hexa",
+   "emotion": "anger",
+   "say": "Questions go one way only."
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "I'll pick the middle door."
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "Behind it: a smaller door."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "The torches are going out!"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "fear",
+   "say": "Open something! I'm too old."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "One riddle left. Choose wisely."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "I choose a different answer."
+  },
+  {
    "who": "biscotti",
    "emotion": "anger",
    "say": "Now there are three doors."
@@ -62,9 +102,20 @@
    "say": "It's full of riddles."
   },
   {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "The chest has a lock too!"
+  },
+  {
+   "who": "hexa",
+   "emotion": "joy",
+   "say": "With its own little riddle."
+  },
+  {
    "who": "hexa",
    "emotion": "joy",
    "say": "Congratulations. Endless homework."
   }
- ]
+ ],
+ "length_group": "long"
 }

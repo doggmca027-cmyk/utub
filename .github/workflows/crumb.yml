@@ -1,0 +1,128 @@
+name: crumb
+
+# Crumb World (channels/crumb): Shorts и лонги по слотам из channel.json. Замок: approved_shorts / approved_long + дата старта.
+# Замок закрыт — прогон кончается за минуту (зелёный). Та же группа, что у daily: вдвоём данные не пишут.
+on:
+  schedule:
+    - cron: "7 13 * * *"
+    - cron: "7 1 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  crumb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - name: Получить репозиторий
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан. Ничего не опубликовано."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+
+      - name: Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Python-пакеты
+        id: pydeps
+        run: |
+          python -m pip install torch==2.6.0 --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+
+      - name: Ворота (замок и свободные слоты)
+        id: gate
+        run: python3 scripts/quiet.py crumb_gate -- python scripts/crumb_publish.py --gate
+
+      - name: Системные пакеты
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg espeak-ng fonts-noto-color-emoji fonts-dejavu-core \
+            libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev \
+            libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+
+      - name: Node 24
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+
+      - name: Node-пакеты и браузер Remotion
+        if: steps.gate.outputs.run == 'true'
+        working-directory: video
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx remotion browser ensure
+
+      - name: Ключ шифрования файлом для следующих шагов (вне репозитория, права 600)
+        id: cryptkey
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
+
+      - name: Конвейер Crumb (рендер, длина, шов, отправка)
+        id: crumb
+        if: steps.gate.outputs.run == 'true'
+        timeout-minutes: 300
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+        run: |
+          export REMOTION_CONCURRENCY="$(nproc)"
+          python3 scripts/quiet.py crumb -- python scripts/crumb_publish.py --publish
+
+      - name: Сохранить данные (data/, logs/, published/*.json)
+        id: commit
+        if: always() && steps.unlock.outcome == 'success' && steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          mkdir -p out/logs
+          git add -A -- data logs
+          if [ -d published ]; then git add -A -- 'published/*.json' 2>/dev/null || true; fi
+          if ! git diff --cached --quiet; then git commit -q -m "Облако: crumb"; fi
+          for i in 1 2 3; do
+            if git pull -q --rebase --autostash origin main >> out/logs/git.log 2>&1 && git push -q origin HEAD:main >> out/logs/git.log 2>&1; then
+              exit 0
+            fi
+            git rebase --abort >> out/logs/git.log 2>&1 || true
+            sleep $((i * 10))
+          done
+          echo "::error title=Данные не сохранены::проверьте прогон crumb"
+          exit 1

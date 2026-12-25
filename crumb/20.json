@@ -38,6 +38,21 @@
    "say": "I can't swim."
   },
   {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Is that why you wear boots?"
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "The boots are unrelated!"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "The floor knows when you lie."
+  },
+  {
    "who": "crumblet",
    "emotion": "joy",
    "say": "I told mine! I'm floating!"
@@ -63,5 +78,6 @@
    "emotion": "love",
    "say": "So light. So ashamed."
   }
- ]
+ ],
+ "length_group": "short"
 }

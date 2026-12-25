@@ -45,6 +45,21 @@
   },
   {
    "who": "crumb",
+   "emotion": "joy",
+   "say": "I knitted you a hat."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "It's already very warm."
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "He forgot us again. Classic."
+  },
+  {
+   "who": "crumb",
    "emotion": "sweat",
    "say": "Now I'm toasting."
   },
@@ -64,5 +79,6 @@
    "emotion": "joy",
    "say": "Nice to meet you, strangers."
   }
- ]
+ ],
+ "length_group": "short"
 }

@@ -38,6 +38,46 @@
    "say": "Mine has a second hat."
   },
   {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "A chandelier is not a hat!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "It is if I believe."
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "I brought a whole wedding cake."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "surprise",
+   "say": "Cake hat! Very fancy!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Add candles. Light them all."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Fancy hats get special treatment."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "fear",
+   "say": "Why is the front so hot?"
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "Special treatment sounds wonderful!"
+  },
+  {
    "who": "crumblet",
    "emotion": "joy",
    "say": "I'm winning with a chandelier!"
@@ -59,9 +99,20 @@
    "say": "Nice hat, chip. Take mine."
   },
   {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Keep it. It suits you."
+  },
+  {
+   "who": "chip",
+   "emotion": "fear",
+   "say": "Stop! I'm too beautiful now!"
+  },
+  {
    "who": "chip",
    "emotion": "sad",
    "say": "Congratulations. You're bareheaded and alive."
   }
- ]
+ ],
+ "length_group": "long"
 }

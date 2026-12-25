@@ -38,6 +38,46 @@
    "say": "Best speech ever!"
   },
   {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "And my jokes? Are they funny?"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "So funny. I forgot to laugh."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "Another bite! Right there!"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "surprise",
+   "say": "Who keeps eating me?"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Every lie takes one bite."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "So just say nothing?"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "anger",
+   "say": "Silence is also an answer."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Then I love your speech."
+  },
+  {
    "who": "hexa",
    "emotion": "sly",
    "prop": "bag",
@@ -60,9 +100,20 @@
    "say": "I said they won't hurt you."
   },
   {
+   "who": "biscotti",
+   "emotion": "fear",
+   "say": "Say something true! Quickly!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Truth is, you taste great."
+  },
+  {
    "who": "crumb",
    "emotion": "love",
    "say": "Congratulations, sir. You're bite sized."
   }
- ]
+ ],
+ "length_group": "long"
 }

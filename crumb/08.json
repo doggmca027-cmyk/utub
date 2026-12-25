@@ -40,6 +40,26 @@
    "say": "Take all my coins!"
   },
   {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "I wished for more wishes."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "And how did that go?"
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "She charged me for them."
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "Smell that? Something's burning."
+  },
+  {
    "who": "hexa",
    "emotion": "joy",
    "say": "Wish denied. No refunds."
@@ -65,5 +85,6 @@
    "emotion": "sweat",
    "say": "So why is it smoking?"
   }
- ]
+ ],
+ "length_group": "short"
 }

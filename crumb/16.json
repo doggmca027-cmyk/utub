@@ -42,6 +42,21 @@
   },
   {
    "who": "biscotti",
+   "emotion": "sly",
+   "say": "Again. The office needs a king."
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Third time is the charm."
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "The dice are laughing at him."
+  },
+  {
+   "who": "biscotti",
    "emotion": "surprise",
    "say": "Dice stop at six."
   },
@@ -67,5 +82,6 @@
    "prop": "dice",
    "say": "I rolled myself fired."
   }
- ]
+ ],
+ "length_group": "short"
 }

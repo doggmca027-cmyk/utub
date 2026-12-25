@@ -38,6 +38,46 @@
    "say": "Now I'm always right."
   },
   {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "I have two voices now."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "That's cheating. Get one mouth!"
+  },
+  {
+   "who": "hexa",
+   "emotion": "joy",
+   "say": "Megaphones. Three coins. Very wise."
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "A rock fell on my speaker."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "The tunnel is cracking louder!"
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Louder! We're winning the cave!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "The cave is shouting back."
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "The cave is now in charge."
+  },
+  {
    "who": "crumblet",
    "emotion": "sweat",
    "say": "The ceiling disagrees."
@@ -60,10 +100,21 @@
    "say": "Quiet gold doesn't count!"
   },
   {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "I found it first! LOUDEST!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Please don't. Not again."
+  },
+  {
    "who": "crumblet",
    "emotion": "love",
    "prop": "coin",
    "say": "It counts in my pocket."
   }
- ]
+ ],
+ "length_group": "long"
 }

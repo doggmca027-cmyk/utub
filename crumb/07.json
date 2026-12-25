@@ -38,6 +38,46 @@
    "say": "Still thirteen."
   },
   {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Everyone show your birth crumbs!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Mine got eaten last week."
+  },
+  {
+   "who": "choc",
+   "emotion": "joy",
+   "say": "I have a receipt. Stamped."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Receipts beat memories. Very nice."
+  },
+  {
+   "who": "crumblet",
+   "emotion": "surprise",
+   "say": "The clock says eleven fifty!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "Why is everyone looking at me?"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "The jar never lies about numbers."
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Let's all point together."
+  },
+  {
    "who": "hexa",
    "emotion": "sly",
    "prop": "clock",
@@ -60,9 +100,20 @@
    "say": "Me? I'm the main character!"
   },
   {
+   "who": "crumb",
+   "emotion": "sad",
+   "say": "So what does a bonus do?"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Gets eaten first. Congratulations."
+  },
+  {
    "who": "crumblet",
    "emotion": "joy",
    "say": "Congratulations, you're a bonus."
   }
- ]
+ ],
+ "length_group": "long"
 }

@@ -81,7 +81,13 @@
    "emotion": "sad",
    "prop": "dice",
    "say": "I rolled myself fired."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "And Biscotti hands out the dice"
   }
  ],
- "length_group": "short"
+ "length_group": "short",
+ "loop_bridge_end": "And Biscotti hands out the dice"
 }

@@ -123,7 +123,13 @@
    "who": "crumb",
    "emotion": "fear",
    "say": "We're the snack menu."
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "So next morning Crumb yells"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "So next morning Crumb yells"
 }

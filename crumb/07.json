@@ -113,7 +113,13 @@
    "who": "crumblet",
    "emotion": "joy",
    "say": "Congratulations, you're a bonus."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "So Biscotti starts counting again"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "So Biscotti starts counting again"
 }

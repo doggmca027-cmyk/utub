@@ -115,7 +115,13 @@
    "who": "hexa",
    "emotion": "joy",
    "say": "Congratulations. Endless homework."
+  },
+  {
+   "who": "hexa",
+   "emotion": "joy",
+   "say": "And Crumb finds one more door"
   }
  ],
- "length_group": "long"
+ "length_group": "long",
+ "loop_bridge_end": "And Crumb finds one more door"
 }

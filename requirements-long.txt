@@ -5,7 +5,7 @@ requests
 numpy
 pillow
 soundfile
-edge-tts
+edge-tts==7.4.2
 num2words
 faster-whisper
 pyspellchecker

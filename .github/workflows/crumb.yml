@@ -63,6 +63,17 @@ jobs:
           python -m pip install torch==2.6.0 --extra-index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements.txt
 
+      # Сверка с YouTube (только чтение, без ключей Upload-Post и Claude): ролики, удалённые владельцем в Studio, освобождают слот
+      # и возвращаются в очередь (пройдут проверки заново). Нет токена/сети — шаг молча пропускается.
+      - name: Сверка с YouTube (только чтение)
+        id: reclaim
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
+        run: python3 scripts/quiet.py crumb_reclaim -- python scripts/crumb_publish.py --reclaim
+
       - name: Ворота (замок и свободные слоты)
         id: gate
         run: python3 scripts/quiet.py crumb_gate -- python scripts/crumb_publish.py --gate
@@ -151,7 +162,7 @@ jobs:
 
       - name: Сохранить данные (data/, logs/, published/*.json)
         id: commit
-        if: always() && steps.unlock.outcome == 'success' && (steps.gate.outputs.run == 'true' || steps.need.outputs.write == 'true')
+        if: always() && steps.unlock.outcome == 'success' && (steps.gate.outputs.run == 'true' || steps.need.outputs.write == 'true' || steps.reclaim.outcome == 'success')
         run: |
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"

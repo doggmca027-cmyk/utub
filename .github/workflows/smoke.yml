@@ -191,6 +191,7 @@ jobs:
           python3 scripts/quiet.py smoke_crumb_heroes -- python scripts/test_crumb_heroes.py
           python3 scripts/quiet.py smoke_lang_gate -- python scripts/test_lang_gate.py
           python3 scripts/quiet.py smoke_crumb_unique -- python scripts/test_crumb_unique.py
+          python3 scripts/quiet.py smoke_long_trial -- python scripts/test_long_trial.py
 
       # Тесты шифрования на Linux. Без файла ключа проекта: тесты делают временные репозитории со своими ключами.
       # Вывод — только итог и имена упавших тестов (тем и текстов проекта там нет).

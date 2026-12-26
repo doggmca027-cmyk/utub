@@ -1,0 +1,112 @@
+# Пробный Long (пункт 3 активного плана 26.12): ОДИН ролик канала it или us, 8–12 минут, только ручной запуск (workflow_dispatch).
+# Всё идёт на раннере GitHub: факты → сценарий (Gemini → OpenRouter → Claude) → озвучка → рендер → проверки → ворота длины и языка →
+# загрузка через Upload-Post ПРИВАТНО и БЕЗ даты выхода (scripts/long_trial.py). Ролик сам не выйдет: владелец смотрит его в Studio.
+# Репозиторий публичный: в журнал идёт одна строка статуса (scripts/quiet.py), полный отчёт (сценарий, метаданные) — только в запароленный артефакт.
+# Ничего не коммитится (права только на чтение). Расписания нет: повторный запуск — только по решению автопилота/владельца.
+name: long-trial
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Канал пробного Long: it или us"
+        required: true
+        default: "us"
+        type: choice
+        options:
+          - us
+          - it
+      upload:
+        description: "Загрузить приватно без даты (false — только собрать и проверить)"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: long-trial
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - name: Код
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан. Прогон остановлен."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
+          echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Системные пакеты (ffmpeg)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          ffmpeg -version | head -1
+
+      - name: Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-long.txt
+
+      - name: Python-пакеты Long
+        run: pip install -r requirements-long.txt
+
+      - name: Пробный Long (факты → сценарий → озвучка → рендер → проверки → приватная загрузка)
+        id: trial
+        timeout-minutes: 320
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          UPLOAD_POST_API_KEY: ${{ inputs.upload && secrets.UPLOAD_POST_API_KEY || '' }}
+          PYTHONUNBUFFERED: "1"
+          CHANNEL: ${{ inputs.channel }}
+          UPLOAD: ${{ inputs.upload }}
+        run: |
+          mkdir -p out
+          if [ "$UPLOAD" = "true" ]; then
+            python scripts/quiet.py longtrial -- python scripts/long_trial.py "$CHANNEL"
+          else
+            python scripts/quiet.py longtrial -- python scripts/long_trial.py "$CHANNEL" --no-upload
+          fi
+
+      - name: Упаковать результат под паролем (отчёт, ролик, журнал)
+        if: always()
+        env:
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          mkdir -p out/art/long
+          "$RC_PY" scripts/artifact_pack.py pack out/art/long/long_trial.zip out/report_long.md 'out/long/projects/*/video/final.mp4' 'out/long/logs/*' 'out/logs/longtrial.log'
+
+      - name: Артефакт — зашифрованный архив
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: long-trial-${{ github.run_id }}
+          path: out/art/long/long_trial.zip
+          if-no-files-found: warn
+          retention-days: 5

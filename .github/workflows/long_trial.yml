@@ -94,6 +94,11 @@ jobs:
             python scripts/quiet.py longtrial -- python scripts/long_trial.py "$CHANNEL" --no-upload
           fi
 
+      # Журнал провайдеров текста: только время, метка, роль, провайдер, модель, ok/fail и код ответа — тем и текстов в нём нет
+      - name: Журнал провайдеров текста (последние строки)
+        if: always()
+        run: tail -n 25 out/long/logs/llm_providers.log 2>/dev/null | cut -c1-260 || true
+
       - name: Упаковать результат под паролем (отчёт, ролик, журнал)
         if: always()
         env:

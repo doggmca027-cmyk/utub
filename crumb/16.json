@@ -56,6 +56,36 @@
    "say": "The dice are laughing at him."
   },
   {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Roll again, or pay a fee."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "What fee? I have crumbs."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Dice insurance. Ten coins."
+  },
+  {
+   "who": "crumb",
+   "emotion": "anger",
+   "say": "Insurance against what, exactly?"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Against rolling a seven."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Is seven really that bad?"
+  },
+  {
    "who": "biscotti",
    "emotion": "surprise",
    "say": "Dice stop at six."
@@ -88,6 +118,7 @@
    "say": "And Biscotti hands out the dice"
   }
  ],
- "length_group": "short",
- "loop_bridge_end": "And Biscotti hands out the dice"
+ "length_group": "long",
+ "loop_bridge_end": "And Biscotti hands out the dice",
+ "len_v2": true
 }

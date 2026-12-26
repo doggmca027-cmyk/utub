@@ -59,6 +59,36 @@
    "say": "Without us? Is that legal?"
   },
   {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Shadows have lawyers now."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "What are they voting on?"
+  },
+  {
+   "who": "choc",
+   "emotion": "sad",
+   "say": "Whether we deserve shadows."
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Mine voted yes. Free snacks."
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "Shadows work for snacks. Smart."
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "I'll bribe them with crumbs!"
+  },
+  {
    "who": "chip",
    "emotion": "joy",
    "say": "Pirate shadow. Obviously."
@@ -85,6 +115,7 @@
    "say": "Which is why Crumb reports"
   }
  ],
- "length_group": "short",
- "loop_bridge_end": "Which is why Crumb reports"
+ "length_group": "long",
+ "loop_bridge_end": "Which is why Crumb reports",
+ "len_v2": true
 }

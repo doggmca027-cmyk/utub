@@ -55,6 +55,36 @@
    "say": "She charged me for them."
   },
   {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Your wishes cost extra today."
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "Then I wish for a discount."
+  },
+  {
+   "who": "hexa",
+   "emotion": "joy",
+   "say": "Wishing for discounts costs double."
+  },
+  {
+   "who": "chip",
+   "emotion": "sweat",
+   "say": "Then I wish I stayed home."
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Granted. The door is there."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "I'll leave a one-star review."
+  },
+  {
    "who": "choc",
    "emotion": "surprise",
    "say": "Smell that? Something's burning."
@@ -91,6 +121,7 @@
    "say": "And the next customer brags"
   }
  ],
- "length_group": "short",
- "loop_bridge_end": "And the next customer brags"
+ "length_group": "long",
+ "loop_bridge_end": "And the next customer brags",
+ "len_v2": true
 }

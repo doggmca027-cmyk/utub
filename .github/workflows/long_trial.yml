@@ -133,7 +133,7 @@ jobs:
           ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
         run: |
           mkdir -p out/art/long
-          "$RC_PY" scripts/artifact_pack.py pack out/art/long/long_trial.zip out/report_long.md 'out/long/projects/*/video/final.mp4' 'out/long/logs/*' 'out/logs/longtrial.log'
+          "$RC_PY" scripts/artifact_pack.py pack out/art/long/long_trial.zip out/report_long.md 'out/long/upload/*.mp4' 'out/long/logs/*' 'out/logs/longtrial.log'
 
       - name: Артефакт — зашифрованный архив
         if: always()

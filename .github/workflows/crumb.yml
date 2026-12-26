@@ -14,6 +14,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 env:
   PYTHONUTF8: "1"
@@ -139,6 +140,14 @@ jobs:
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"
           python3 scripts/quiet.py crumb -- python scripts/crumb_publish.py --publish
+
+      - name: Issue при остановке генерации (3 непрошедших подряд; текст нейтральный, без тем)
+        if: always() && hashFiles('out/crumb_issue.txt') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Crumb: генерация остановлена (3 непрошедших подряд)" --body-file out/crumb_issue.txt
 
       - name: Сохранить данные (data/, logs/, published/*.json)
         id: commit

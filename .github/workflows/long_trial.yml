@@ -76,6 +76,22 @@ jobs:
       - name: Python-пакеты Long
         run: pip install -r requirements-long.txt
 
+      # Быстрая проверка озвучки до тяжёлой работы: edge-tts с раннера (если Microsoft не отвечает — прогон останавливается сразу, а не через 15 минут)
+      - name: Проверка озвучки edge-tts (одна фраза)
+        run: |
+          python - <<'PY'
+          import asyncio, sys, edge_tts
+          async def go(voice):
+              await edge_tts.Communicate("This is a short test of the narration voice.", voice).save("edge_probe.mp3")
+          for voice in ("en-US-AndrewMultilingualNeural", "it-IT-GiuseppeMultilingualNeural"):
+              try:
+                  asyncio.run(go(voice))
+                  print("edge-tts ok:", voice)
+              except Exception as e:
+                  print("ОШИБКА edge-tts:", voice, type(e).__name__, str(e)[:300])
+                  sys.exit(1)
+          PY
+
       # Запасной автор: Claude (только если Gemini и OpenRouter не ответили; цепочка scripts/llm_chain.py)
       - name: Claude Code CLI (запасной автор)
         run: |

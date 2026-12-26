@@ -42,3 +42,7 @@ assets/photos/*
 # кроме банка одобренных фото: его проверяли глазами, облако берёт фото из него
 !assets/photos/approved.json
 !assets/photos/approved/
+
+# почасовой замер просмотров: локальная база и лог
+data/hourly_views.sqlite
+logs/hourly_views.log

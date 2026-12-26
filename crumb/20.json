@@ -58,6 +58,36 @@
    "say": "I told mine! I'm floating!"
   },
   {
+   "who": "chip",
+   "emotion": "sweat",
+   "say": "Mine is getting heavier now."
+  },
+  {
+   "who": "crumb",
+   "emotion": "fear",
+   "say": "You're sinking up to your knees!"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "A secret grows when ignored."
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Fine! It's small and silly!"
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "Say it louder! The floor listens."
+  },
+  {
+   "who": "hexa",
+   "emotion": "joy",
+   "say": "The walls blush. That's normal."
+  },
+  {
    "who": "choc",
    "emotion": "sly",
    "say": "I have no feelings."
@@ -84,6 +114,7 @@
    "say": "And Chip swears once more"
   }
  ],
- "length_group": "short",
- "loop_bridge_end": "And Chip swears once more"
+ "length_group": "long",
+ "loop_bridge_end": "And Chip swears once more",
+ "len_v2": true
 }

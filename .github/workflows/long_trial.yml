@@ -33,6 +33,7 @@ env:
   PYTHONUTF8: "1"
   PYTHONIOENCODING: utf-8
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  CLAUDE_CODE_VERSION: "2.1.337"   # как в weekly.yml
 
 defaults:
   run:
@@ -75,11 +76,22 @@ jobs:
       - name: Python-пакеты Long
         run: pip install -r requirements-long.txt
 
+      # Запасной автор: Claude (только если Gemini и OpenRouter не ответили; цепочка scripts/llm_chain.py)
+      - name: Claude Code CLI (запасной автор)
+        run: |
+          npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+          claude --version
+
+      - name: Доверие Claude Code к папке проекта
+        run: python3 scripts/quiet.py trust -- python3 scripts/cloud.py trust
+
       - name: Пробный Long (факты → сценарий → озвучка → рендер → проверки → приватная загрузка)
         id: trial
         timeout-minutes: 320
         env:
           REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          AUTONOMOUS_MODE: "true"
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           UPLOAD_POST_API_KEY: ${{ inputs.upload && secrets.UPLOAD_POST_API_KEY || '' }}

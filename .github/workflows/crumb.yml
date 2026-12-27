@@ -19,6 +19,7 @@ permissions:
 
 env:
   PYTHONUTF8: "1"
+  CLAUDE_DAILY_MAX: "5"  # Claude только запасной после Gemini → OpenRouter
   PYTHONIOENCODING: utf-8
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
 

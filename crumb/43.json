@@ -3,7 +3,7 @@
  "title": "Why Looking Costs One Coin",
  "hook": "Why pay to look?",
  "hook_prop": "coin",
- "hook_object": "jester",
+ "hook_object": "choc",
  "background": "witch_shop",
  "made_for_kids": false,
  "show": null,
@@ -15,7 +15,7 @@
  "family": "crumb_dialogue",
  "beats": [
   {
-   "who": "jester",
+   "who": "choc",
    "emotion": "surprise",
    "say": "Stop! Looking costs one coin!",
    "action": {
@@ -39,7 +39,7 @@
    "prop": "coin"
   },
   {
-   "who": "jester",
+   "who": "choc",
    "emotion": "sly",
    "say": "That was a long look.",
    "action": {
@@ -63,7 +63,7 @@
    "turn": true
   },
   {
-   "who": "jester",
+   "who": "choc",
    "emotion": "sly",
    "say": "Dreaming of coins costs two.",
    "action": {
@@ -88,7 +88,7 @@
    "turn": true
   },
   {
-   "who": "jester",
+   "who": "choc",
    "emotion": "sly",
    "say": "Something you really want to see.",
    "action": {
@@ -113,7 +113,7 @@
    "turn": true
   },
   {
-   "who": "jester",
+   "who": "choc",
    "emotion": "joy",
    "say": "As you wish. Look closely.",
    "action": {
@@ -138,7 +138,7 @@
    "reveal": true
   },
   {
-   "who": "jester",
+   "who": "choc",
    "emotion": "sly",
    "say": "Seeing them again costs extra.",
    "action": {
@@ -162,7 +162,7 @@
    }
   },
   {
-   "who": "jester",
+   "who": "choc",
    "emotion": "surprise",
    "say": "Stop! Not looking costs one coin!",
    "action": {

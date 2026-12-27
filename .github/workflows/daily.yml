@@ -46,7 +46,6 @@ concurrency:
 permissions:
   contents: write
   actions: read
-  issues: write
 
 env:
   PYTHONUTF8: "1"
@@ -354,17 +353,9 @@ jobs:
       - name: "Самообучение форматов (веса семейств по просмотрам на 48-й час, без ИИ)"
         if: always() && steps.unlock.outcome == 'success'
         continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           python3 -m pip install -q pyyaml >/dev/null 2>&1 || true
-          python3 scripts/format_weights.py --changes out/format_changes.txt
-          # репозиторий открытый: в Issue только нейтральные строки «канал, семейство, вес»
-          if [ -s out/format_changes.txt ]; then
-            num=$(gh issue list --state open --search "Веса форматов in:title" --json number --jq '.[0].number // empty')
-            if [ -n "$num" ]; then gh issue comment "$num" --body-file out/format_changes.txt
-            else gh issue create --title "Веса форматов" --body-file out/format_changes.txt; fi
-          fi
+          python3 scripts/format_weights.py   # изменения весов — в docs/learning/<канал>.md
 
       - name: Сохранить данные в репозиторий (data/, ideas/, logs/, reports/, published/*.json — без mp4; в git всё шифруется)
         id: commit

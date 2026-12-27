@@ -1,0 +1,97 @@
+name: formulas
+
+# Пункт G: раз в сутки ищет ролики-выбросы образцов и ниши (YouTube Data API, только чтение), извлекает ОТВЛЕЧЁННЫЕ формулы одним вызовом писателя
+# (Gemini -> OpenRouter; Claude выключен) и сохраняет data/formulas/ (в git зашифровано). Публикаций и рендера нет.
+# Публичный репозиторий: в лог идёт одна строка статуса (scripts/quiet.py) — только числа, без тем и названий.
+# Своя группа concurrency: в общей daily-publish ожидающий прогон вытеснил бы ожидающий daily. Пишет только data/formulas/ — с другими не пересекается.
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: formulas
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  CLAUDE_DAILY_MAX: "0"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  formulas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Получить репозиторий (свежий main)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан."
+            exit 1
+          fi
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Пакет для настроек
+        run: python3 -m pip install --quiet pyyaml
+
+      - name: Ключ шифрования файлом для следующих шагов (вне репозитория, права 600)
+        id: cryptkey
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
+
+      - name: Формулы вирусных роликов
+        id: run
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python3 scripts/quiet.py formulas -- python3 scripts/formulas.py run
+
+      # Квота и найденные образцы сохраняются и при сбое писателя.
+      - name: Сохранить data/formulas (в git всё шифруется)
+        if: always() && steps.unlock.outcome == 'success'
+        run: |
+          if [ ! -d data/formulas ]; then
+            echo "Сохранять нечего."
+            exit 0
+          fi
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          git add -A -- data/formulas
+          if git diff --cached --quiet; then
+            echo "Данные не менялись — коммит не нужен."
+            exit 0
+          fi
+          git commit -q -m "formulas: образцы и формулы (облако)"
+          mkdir -p out/logs
+          for i in 1 2 3; do
+            if git pull -q --rebase --autostash origin main >> out/logs/git.log 2>&1 && git push -q origin HEAD:main >> out/logs/git.log 2>&1; then
+              echo "Данные сохранены в репозиторий."
+              exit 0
+            fi
+            sleep $((i * 10))
+          done
+          echo "::error title=Данные не сохранены::формулы остались только на раннере (следующий прогон соберёт заново)"
+          exit 1

@@ -194,6 +194,7 @@ jobs:
           python3 scripts/quiet.py smoke_long_trial -- python scripts/test_long_trial.py
           python3 scripts/quiet.py smoke_format_weights -- python scripts/test_format_weights.py
           python3 scripts/quiet.py smoke_mil_gate -- python scripts/test_mil_story_gate.py
+          python3 scripts/quiet.py smoke_formulas -- python scripts/test_formulas.py --quiet
 
       # Тесты шифрования на Linux. Без файла ключа проекта: тесты делают временные репозитории со своими ключами.
       # Вывод — только итог и имена упавших тестов (тем и текстов проекта там нет).

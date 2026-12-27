@@ -46,6 +46,7 @@ concurrency:
 permissions:
   contents: write
   actions: read
+  issues: write
 
 env:
   PYTHONUTF8: "1"
@@ -350,6 +351,21 @@ jobs:
             daily=${{ steps.daily.outcome }} finish=${{ steps.finish.outcome }}
         run: python3 scripts/notify.py archive --gate out/cloud_gate.json --report out/cloud_report.json --run-url "$RUN_URL" --outcomes "$OUTCOMES"
 
+      - name: "Самообучение форматов (веса семейств по просмотрам на 48-й час, без ИИ)"
+        if: always() && steps.unlock.outcome == 'success'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m pip install -q pyyaml >/dev/null 2>&1 || true
+          python3 scripts/format_weights.py --changes out/format_changes.txt
+          # репозиторий открытый: в Issue только нейтральные строки «канал, семейство, вес»
+          if [ -s out/format_changes.txt ]; then
+            num=$(gh issue list --state open --search "Веса форматов in:title" --json number --jq '.[0].number // empty')
+            if [ -n "$num" ]; then gh issue comment "$num" --body-file out/format_changes.txt
+            else gh issue create --title "Веса форматов" --body-file out/format_changes.txt; fi
+          fi
+
       - name: Сохранить данные в репозиторий (data/, ideas/, logs/, reports/, published/*.json — без mp4; в git всё шифруется)
         id: commit
         if: always() && steps.unlock.outcome == 'success'
@@ -362,6 +378,7 @@ jobs:
           mkdir -p reports out
           git add -A -- data ideas logs reports
           git add -A -- 'published/*.json'
+          if [ -d docs/learning ]; then git add -A -- docs/learning; fi
           # коммит брони или итога, не дошедший во время конвейера, отправляется здесь, даже если новых изменений нет
           if git diff --cached --quiet; then
             if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then

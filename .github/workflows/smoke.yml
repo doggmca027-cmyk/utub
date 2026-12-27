@@ -189,6 +189,7 @@ jobs:
           python3 scripts/quiet.py smoke_crumb -- python scripts/crumb_publish.py --check
           python3 scripts/quiet.py smoke_crumb_tests -- python scripts/test_crumb_publish.py
           python3 scripts/quiet.py smoke_crumb_heroes -- python scripts/test_crumb_heroes.py
+          python3 scripts/quiet.py smoke_crumb_frame -- python scripts/test_crumb_frame_gate.py
           python3 scripts/quiet.py smoke_lang_gate -- python scripts/test_lang_gate.py
           python3 scripts/quiet.py smoke_crumb_unique -- python scripts/test_crumb_unique.py
           python3 scripts/quiet.py smoke_long_trial -- python scripts/test_long_trial.py

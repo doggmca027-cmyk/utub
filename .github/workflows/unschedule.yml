@@ -79,8 +79,8 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
-          YT_REFRESH_TOKEN_AS: ${{ secrets.YT_REFRESH_TOKEN_AS }}
-          YT_REFRESH_TOKEN_ASES: ${{ secrets.YT_REFRESH_TOKEN_ASES }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
           UPLOAD_POST_API_KEY: ${{ inputs.mode == 'apply' && secrets.UPLOAD_POST_API_KEY || '' }}
           MODE: ${{ inputs.mode }}
           BEFORE: ${{ inputs.before }}

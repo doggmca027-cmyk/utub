@@ -1,0 +1,103 @@
+name: unschedule
+
+# Снять с расписания (private без publishAt, без удаления) провальные Shorts: scripts/unschedule.py. По умолчанию только показывает.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry-run (только показать) или apply (снять)"
+        type: choice
+        options: [dry-run, apply]
+        default: dry-run
+      before:
+        description: "crumb: снимать загруженное раньше (ISO UTC, например 2026-12-28T00:00:00Z); пусто — из config/safety.json"
+        type: string
+        default: ""
+
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  unschedule:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Получить репозиторий
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 50
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан. Ничего не сделано."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+          ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+
+      - name: Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Python-пакеты
+        run: |
+          python -m pip install torch==2.6.0 --extra-index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+
+      - name: Снять с расписания (в выводе только id)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
+          YT_REFRESH_TOKEN_AS: ${{ secrets.YT_REFRESH_TOKEN_AS }}
+          YT_REFRESH_TOKEN_ASES: ${{ secrets.YT_REFRESH_TOKEN_ASES }}
+          UPLOAD_POST_API_KEY: ${{ inputs.mode == 'apply' && secrets.UPLOAD_POST_API_KEY || '' }}
+          MODE: ${{ inputs.mode }}
+          BEFORE: ${{ inputs.before }}
+        run: |
+          args=()
+          if [ "$MODE" = "apply" ]; then args+=(--apply); fi
+          if [ -n "$BEFORE" ]; then args+=(--before "$BEFORE"); fi
+          python scripts/unschedule.py "${args[@]}"
+
+      - name: Сохранить данные (data/, logs/)
+        if: always() && steps.unlock.outcome == 'success' && inputs.mode == 'apply'
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          mkdir -p out/logs
+          git add -A -- data logs
+          if ! git diff --cached --quiet; then git commit -q -m "Облако: снято с расписания"; fi
+          for i in 1 2 3; do
+            if git pull -q --rebase --autostash origin main >> out/logs/git.log 2>&1 && git push -q origin HEAD:main >> out/logs/git.log 2>&1; then
+              exit 0
+            fi
+            git rebase --abort >> out/logs/git.log 2>&1 || true
+            sleep $((i * 10))
+          done
+          echo "::error title=Данные не сохранены::проверьте прогон unschedule"
+          exit 1

@@ -159,6 +159,7 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 scripts/quiet.py crumb_weekly -- python scripts/crumb_weekly.py
 
@@ -168,7 +169,9 @@ jobs:
         timeout-minutes: 300
         env:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # ревизор кадров
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # ревизор кадров (общий пул llm_chain)
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # только ревизор (crumb_qa); ключ Upload-Post вложенному claude не передаётся
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"

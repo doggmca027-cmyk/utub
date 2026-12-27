@@ -199,6 +199,7 @@ jobs:
           python3 scripts/quiet.py smoke_safety -- python scripts/test_safety.py
           python3 scripts/quiet.py smoke_cloud_f -- python scripts/test_cloud_f.py
           python3 scripts/quiet.py smoke_llm_chain -- python scripts/test_llm_chain.py --quiet
+          python3 scripts/quiet.py smoke_llm_pool -- python scripts/test_llm_pool.py
           python3 scripts/quiet.py smoke_workflows -- python scripts/test_workflow_yaml.py
           python3 scripts/quiet.py smoke_retention -- python scripts/test_retention.py
 

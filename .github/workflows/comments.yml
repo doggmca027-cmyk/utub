@@ -113,6 +113,8 @@ jobs:
           YT_REFRESH_TOKEN_5: ${{ secrets.YT_REFRESH_TOKEN_5 }}
           YT_REFRESH_TOKEN_6: ${{ secrets.YT_REFRESH_TOKEN_6 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: |
           args=(--summary-file "$GITHUB_STEP_SUMMARY")
@@ -130,6 +132,7 @@ jobs:
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
           git add -A -- data/comments_state.json
+          if [ -d data/llm_keys ]; then git add -A -- data/llm_keys; fi   # квота и расход ключей пула (только номера ключей)
           if [ -d data/requests ]; then git add -A -- data/requests; fi   # просьбы зрителей (шаг 3.2): только очищенные темы и хэши авторов, в git шифруется
           if git diff --cached --quiet; then
             echo "Состояние не менялось."

@@ -2,6 +2,7 @@
  "id": "crumb-09",
  "title": "In This World, The Fanciest Hat Goes First",
  "hook": "Whose hat is best?",
+ "hook_prop": "coin",
  "background": "office",
  "made_for_kids": false,
  "hook_object": "biscotti",

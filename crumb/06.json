@@ -2,6 +2,7 @@
  "id": "crumb-06",
  "title": "In This World, Never Look Up",
  "hook": "What's above the cave?",
+ "hook_prop": "pickaxe",
  "background": "cave",
  "made_for_kids": false,
  "hook_object": "chip",

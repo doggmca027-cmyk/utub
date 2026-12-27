@@ -49,6 +49,7 @@ permissions:
 
 env:
   PYTHONUTF8: "1"
+  CLAUDE_DAILY_MAX: "0"
   PYTHONIOENCODING: utf-8
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
 
@@ -356,6 +357,7 @@ jobs:
         run: |
           python3 -m pip install -q pyyaml >/dev/null 2>&1 || true
           python3 scripts/format_weights.py   # изменения весов — в docs/learning/<канал>.md
+          python3 scripts/cloud_digest.py     # сводка по каналам — в docs/STATUS.md
 
       - name: Сохранить данные в репозиторий (data/, ideas/, logs/, reports/, published/*.json — без mp4; в git всё шифруется)
         id: commit
@@ -369,7 +371,7 @@ jobs:
           mkdir -p reports out
           git add -A -- data ideas logs reports
           git add -A -- 'published/*.json'
-          if [ -d docs/learning ]; then git add -A -- docs/learning; fi
+          if [ -d docs/learning ]; then git add -A -- docs/learning docs/STATUS.md; fi
           # коммит брони или итога, не дошедший во время конвейера, отправляется здесь, даже если новых изменений нет
           if git diff --cached --quiet; then
             if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then

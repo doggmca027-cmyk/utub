@@ -34,7 +34,7 @@ permissions:
 env:
   CLAUDE_CODE_VERSION: "2.1.337"   # версия, на которой проверены вызовы claude; обновить — поменять здесь
   PYTHONUTF8: "1"
-  CLAUDE_DAILY_MAX: "5"  # Claude только запасной после Gemini → OpenRouter
+  CLAUDE_DAILY_MAX: "0"  # Claude в облаке не используется: пишут и проверяют Gemini → OpenRouter
   PYTHONIOENCODING: utf-8
 
 defaults:

@@ -31,6 +31,7 @@ concurrency:
 
 env:
   PYTHONUTF8: "1"
+  CLAUDE_DAILY_MAX: "0"
   PYTHONIOENCODING: utf-8
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
   CLAUDE_CODE_VERSION: "2.1.337"   # как в weekly.yml

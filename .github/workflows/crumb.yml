@@ -19,7 +19,7 @@ permissions:
 
 env:
   PYTHONUTF8: "1"
-  CLAUDE_DAILY_MAX: "5"  # Claude только запасной после Gemini → OpenRouter
+  CLAUDE_DAILY_MAX: "0"  # Claude в облаке не используется: пишут и проверяют Gemini → OpenRouter
   PYTHONIOENCODING: utf-8
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
 
@@ -84,6 +84,14 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
         run: python3 scripts/quiet.py crumb_ytstate -- python scripts/youtube_sync.py --channel crumb --from "$(date -u -d '-2 days' +%F)" --to "$(date -u -d '+10 days' +%F)" --state-out out/yt_state.json
+
+      - name: Аналитика crumb (только чтение; веса подачи)
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
+        run: python3 scripts/quiet.py crumb_stats -- python scripts/cloud_digest.py --crumb-stats
 
       - name: Ворота (замок и свободные слоты)
         id: gate
@@ -160,6 +168,7 @@ jobs:
         timeout-minutes: 300
         env:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # ревизор кадров
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # только ревизор (crumb_qa); ключ Upload-Post вложенному claude не передаётся
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"

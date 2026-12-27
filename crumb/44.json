@@ -1,0 +1,182 @@
+{
+ "id": "crumb-44",
+ "title": "Never Lie Next To This Bomb",
+ "hook": "Why is it ticking?",
+ "hook_prop": "bomb",
+ "hook_object": "choc",
+ "background": "office",
+ "made_for_kids": false,
+ "show": null,
+ "holders": [],
+ "description": "One small lie, one loud tick.\n#cookies #animation #funny",
+ "first_comment": "What would set your bomb off?",
+ "setup_beat": 2,
+ "loop_bridge_end": "Don't lie! The bomb hears you!",
+ "family": "crumb_dialogue",
+ "beats": [
+  {
+   "who": "choc",
+   "emotion": "fear",
+   "say": "Don't lie! The bomb hears you!",
+   "action": {
+    "see": "a bomb appears",
+    "do": [
+     "close"
+    ]
+   },
+   "prop": "bomb"
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "I never lie. Never ever!",
+   "action": {
+    "see": "bomb smokes",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "bomb"
+  },
+  {
+   "who": "choc",
+   "emotion": "fear",
+   "say": "It just started ticking louder!",
+   "action": {
+    "see": "bomb shakes",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "bomb",
+   "turn": true
+  },
+  {
+   "who": "crumb",
+   "emotion": "sweat",
+   "say": "Fine. I ate one sprinkle.",
+   "action": {
+    "see": "crumb sweats",
+    "do": [
+     "close"
+    ]
+   }
+  },
+  {
+   "who": "choc",
+   "emotion": "anger",
+   "say": "Still ticking. Tell me more!",
+   "action": {
+    "see": "bomb",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "bomb",
+   "turn": true
+  },
+  {
+   "who": "crumb",
+   "emotion": "sad",
+   "say": "Okay, I ate your whole bag!",
+   "action": {
+    "see": "an empty bag",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "bag"
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "My bag? My sprinkle bag?",
+   "action": {
+    "see": "bag",
+    "do": [
+     "close"
+    ]
+   },
+   "prop": "bag"
+  },
+  {
+   "who": "crumb",
+   "emotion": "joy",
+   "say": "The bomb stopped. We're safe!",
+   "action": {
+    "see": "quiet bomb",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "bomb",
+   "turn": true
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "I'm not angry at all.",
+   "action": {
+    "see": "choc smiles",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "bomb"
+  },
+  {
+   "who": "crumb",
+   "emotion": "surprise",
+   "say": "It's ticking again. You lied!",
+   "action": {
+    "see": "huge smoking bomb",
+    "do": [
+     "shake"
+    ]
+   },
+   "prop": "bomb",
+   "reveal": true
+  },
+  {
+   "who": "choc",
+   "emotion": "anger",
+   "say": "Okay! I'm furious! Happy now?",
+   "action": {
+    "see": "choc yells",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "bomb",
+   "turn": true
+  },
+  {
+   "who": "crumb",
+   "emotion": "sly",
+   "say": "Very happy. Not lying either.",
+   "action": {
+    "see": "bomb smokes",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "bomb"
+  },
+  {
+   "who": "choc",
+   "emotion": "fear",
+   "say": "Don't lie! The bomb hears you!",
+   "action": {
+    "see": "bomb again",
+    "do": [
+     "close"
+    ]
+   },
+   "prop": "bomb"
+  }
+ ],
+ "est_sec": 32.5,
+ "goal": "Crumb wants the bomb to stop ticking",
+ "surprise": "Choc polite calm lie restarts the bomb",
+ "aftermath": "Happy now? Not lying either."
+}

@@ -1,0 +1,181 @@
+{
+ "id": "crumb-45",
+ "title": "Never Roll Dice With A Witch",
+ "hook": "Who always pays here?",
+ "hook_prop": "dice",
+ "hook_object": "witch",
+ "background": "witch_shop",
+ "made_for_kids": false,
+ "show": null,
+ "holders": [],
+ "description": "Her shop, her dice, your bill.\n#cookies #animation #funny",
+ "first_comment": "Would you roll again?",
+ "setup_beat": 5,
+ "loop_bridge_end": "Roll the dice. Loser pays!",
+ "family": "crumb_dialogue",
+ "beats": [
+  {
+   "who": "witch",
+   "emotion": "joy",
+   "say": "Roll the dice. Loser pays!",
+   "action": {
+    "see": "big dice",
+    "do": [
+     "close"
+    ]
+   },
+   "prop": "dice"
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "I didn't even order anything!",
+   "action": {
+    "see": "dice roll",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "dice"
+  },
+  {
+   "who": "witch",
+   "emotion": "sly",
+   "say": "Six! That means you pay.",
+   "action": {
+    "see": "dice lands",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "dice"
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Roll again. Best of three!",
+   "action": {
+    "see": "dice",
+    "do": [
+     "close"
+    ]
+   },
+   "prop": "dice",
+   "turn": true
+  },
+  {
+   "who": "witch",
+   "emotion": "sly",
+   "say": "Rolling again costs a bag.",
+   "action": {
+    "see": "bag of coins",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "bag"
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "Then I'll use my own dice.",
+   "action": {
+    "see": "a second dice",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "dice",
+   "turn": true
+  },
+  {
+   "who": "witch",
+   "emotion": "surprise",
+   "say": "Yours only rolls sixes too?",
+   "action": {
+    "see": "dice",
+    "do": [
+     "close"
+    ]
+   },
+   "prop": "dice"
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "So you pay this time!",
+   "action": {
+    "see": "chip celebrates",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "witch",
+   "emotion": "sly",
+   "say": "Read the rule, sweet cookie.",
+   "action": {
+    "see": "witch's chest",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "chest"
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "My own dice says I pay!",
+   "action": {
+    "see": "huge dice",
+    "do": [
+     "shake"
+    ]
+   },
+   "prop": "dice",
+   "reveal": true
+  },
+  {
+   "who": "witch",
+   "emotion": "joy",
+   "say": "Two payments. What a lucky day!",
+   "action": {
+    "see": "full chest",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "chest",
+   "turn": true
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "I want a new game.",
+   "action": {
+    "see": "chip sulks",
+    "do": [
+     "zoom"
+    ]
+   }
+  },
+  {
+   "who": "witch",
+   "emotion": "joy",
+   "say": "Roll the dice. Loser pays!",
+   "action": {
+    "see": "big dice again",
+    "do": [
+     "close"
+    ]
+   },
+   "prop": "dice"
+  }
+ ],
+ "est_sec": 32.5,
+ "goal": "Chip wants to avoid paying the witch",
+ "surprise": "Chip own trick dice makes Chip pay",
+ "aftermath": "Two payments. What a lucky day!"
+}

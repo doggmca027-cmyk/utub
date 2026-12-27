@@ -1,0 +1,181 @@
+{
+ "id": "crumb-43",
+ "title": "Why Looking Costs One Coin",
+ "hook": "Why pay to look?",
+ "hook_prop": "coin",
+ "hook_object": "jester",
+ "background": "witch_shop",
+ "made_for_kids": false,
+ "show": null,
+ "holders": [],
+ "description": "Eyes off, or pay up.\n#cookies #animation #funny",
+ "first_comment": "What would you pay to see?",
+ "setup_beat": 5,
+ "loop_bridge_end": "Stop! Not looking costs one coin!",
+ "family": "crumb_dialogue",
+ "beats": [
+  {
+   "who": "jester",
+   "emotion": "surprise",
+   "say": "Stop! Looking costs one coin!",
+   "action": {
+    "see": "a coin pops up",
+    "do": [
+     "close"
+    ]
+   },
+   "prop": "coin"
+  },
+  {
+   "who": "chip",
+   "emotion": "fear",
+   "say": "I only looked at you!",
+   "action": {
+    "see": "coin spins",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "coin"
+  },
+  {
+   "who": "jester",
+   "emotion": "sly",
+   "say": "That was a long look.",
+   "action": {
+    "see": "coin",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "coin"
+  },
+  {
+   "who": "chip",
+   "emotion": "sweat",
+   "say": "Fine. I'll close my eyes.",
+   "action": {
+    "see": "chip hides",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "jester",
+   "emotion": "sly",
+   "say": "Dreaming of coins costs two.",
+   "action": {
+    "see": "coins",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "coin"
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "What's in that chest anyway?",
+   "action": {
+    "see": "a chest appears",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "chest",
+   "turn": true
+  },
+  {
+   "who": "jester",
+   "emotion": "sly",
+   "say": "Something you really want to see.",
+   "action": {
+    "see": "chest",
+    "do": [
+     "close"
+    ]
+   },
+   "prop": "chest"
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Take my whole bag. Open it!",
+   "action": {
+    "see": "bag of coins",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "bag",
+   "turn": true
+  },
+  {
+   "who": "jester",
+   "emotion": "joy",
+   "say": "As you wish. Look closely.",
+   "action": {
+    "see": "chest glows",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "chest"
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Those are all my coins!",
+   "action": {
+    "see": "huge chest of coins",
+    "do": [
+     "shake"
+    ]
+   },
+   "prop": "chest",
+   "reveal": true
+  },
+  {
+   "who": "jester",
+   "emotion": "sly",
+   "say": "Seeing them again costs extra.",
+   "action": {
+    "see": "coin",
+    "do": [
+     "zoom"
+    ]
+   },
+   "prop": "coin",
+   "turn": true
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Then I am not looking!",
+   "action": {
+    "see": "chip turns away",
+    "do": [
+     "zoom"
+    ]
+   }
+  },
+  {
+   "who": "jester",
+   "emotion": "surprise",
+   "say": "Stop! Not looking costs one coin!",
+   "action": {
+    "see": "coin again",
+    "do": [
+     "close"
+    ]
+   },
+   "prop": "coin"
+  }
+ ],
+ "est_sec": 32.5,
+ "goal": "Chip wants to look without paying",
+ "surprise": "The chest holds all of Chip own coins",
+ "aftermath": "Seeing them again costs extra."
+}

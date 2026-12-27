@@ -1,0 +1,70 @@
+name: queue_watch
+
+# Сторож запаса очередей (scripts/queue_watch.py, без ИИ): если у канала меньше 3 дней запаса, запускает генерацию ДЛЯ НЕГО
+# (weekly.yml или crumb.yml). Один канал за прогон, 4 прогона в сутки — запросы к писателям распределены по окнам квоты.
+# Сам ничего не пишет в репозиторий и не публикует. В лог — только коды каналов и числа.
+on:
+  schedule:
+    - cron: "50 2,6,15,19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write   # только запуск weekly/crumb
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  watch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Получить репозиторий
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Запас очередей
+        id: watch
+        run: |
+          "$RUNNER_TEMP/rc/bin/pip" install --quiet numpy==1.26.4 pillow==13.0.0 pyyaml==6.0.4   # нужны для очереди crumb
+          "$RUNNER_TEMP/rc/bin/python" scripts/queue_watch.py --github-output
+
+      # Только когда общая очередь прогонов свободна: лишний ожидающий прогон вытеснил бы ожидающий daily.
+      - name: Запустить генерацию для срочного канала
+        if: steps.watch.outputs.channel != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ steps.watch.outputs.channel }}
+        run: |
+          busy=$(gh run list --repo "$GITHUB_REPOSITORY" --limit 30 --json status,workflowName \
+            --jq '[.[] | select(.status != "completed") | select(.workflowName == "daily" or .workflowName == "weekly" or .workflowName == "crumb" or .workflowName == "smoke")] | length')
+          if [ "$busy" != "0" ]; then
+            echo "Идёт другой прогон — запуск в следующий раз."
+            exit 0
+          fi
+          if [ "$CHANNEL" = "crumb" ]; then
+            gh workflow run crumb.yml --repo "$GITHUB_REPOSITORY"
+          else
+            gh workflow run weekly.yml --repo "$GITHUB_REPOSITORY" -f channel="$CHANNEL"
+          fi
+          echo "Генерация запущена: $CHANNEL"

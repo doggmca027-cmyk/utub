@@ -2,6 +2,7 @@
  "id": "crumb-10",
  "title": "In This World, Dancing Is Contagious",
  "hook": "Can you stop dancing?",
+ "hook_prop": "clock",
  "background": "living_room",
  "made_for_kids": false,
  "hook_object": "crumblet",

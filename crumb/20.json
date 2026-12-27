@@ -2,6 +2,7 @@
  "id": "crumb-20",
  "title": "In This World, Secrets Weigh Something",
  "hook": "What is he hiding?",
+ "hook_prop": "chest",
  "background": "witch_shop",
  "made_for_kids": false,
  "hook_object": "chip",

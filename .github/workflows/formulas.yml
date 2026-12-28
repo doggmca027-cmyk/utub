@@ -80,6 +80,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
         run: |
+          python3 scripts/quiet.py queries -- python3 scripts/cards.py expand
           python3 scripts/quiet.py sources -- python3 scripts/formula_extract.py search
           python3 scripts/quiet.py cards -- python3 scripts/formula_extract.py cards
           python3 scripts/quiet.py cards_report -- python3 scripts/cards.py report
@@ -98,6 +99,7 @@ jobs:
           if [ -d config/source_pool ]; then git add -A -- config/source_pool; fi
           if [ -d config/formulas ]; then git add -A -- config/formulas; fi
           git add -A -- docs/STATUS.md
+          for f in config/source_queries.json config/source_stoplist.json data/formula_sources.json; do if [ -f "$f" ]; then git add -A -- "$f"; fi; done
           if [ -d data/llm_keys ]; then git add -A -- data/llm_keys; fi
           if git diff --cached --quiet; then
             echo "Данные не менялись — коммит не нужен."

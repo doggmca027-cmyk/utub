@@ -290,6 +290,7 @@ jobs:
           YT_REFRESH_TOKEN_GM: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_GM || '' }}
           YT_REFRESH_TOKEN_IT: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_IT || '' }}
           YT_REFRESH_TOKEN_US: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_US || '' }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}  # стоковые клипы в тесте на it (scripts/stock.py)
           HF_HUB_OFFLINE: "1"
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"   # потоков рендера = ядер раннера

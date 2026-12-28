@@ -166,7 +166,7 @@ jobs:
       - name: Конвейер Crumb (рендер, длина, шов, отправка)
         id: crumb
         if: steps.gate.outputs.run == 'true'
-        timeout-minutes: 300
+        timeout-minutes: 180
         env:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # ревизор кадров (общий пул llm_chain)

@@ -115,10 +115,10 @@
   {
    "who": "crumb",
    "emotion": "fear",
-   "say": "And Biscotti hands out the dice"
+   "say": "And Biscotti hands out the dice."
   }
  ],
  "length_group": "long",
- "loop_bridge_end": "And Biscotti hands out the dice",
+ "loop_bridge_end": "And Biscotti hands out the dice.",
  "len_v2": true
 }

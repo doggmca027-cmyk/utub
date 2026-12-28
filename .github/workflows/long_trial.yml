@@ -141,6 +141,28 @@ jobs:
         if: always()
         run: tail -n 25 out/long/logs/llm_providers.log 2>/dev/null | cut -c1-260 || true
 
+      # В публичный журнал — только цифры о видео; лист кадров — артефактом, зашифрованным ключом репозитория (для проверки глазами)
+      - name: Цифры о видео и зашифрованный лист кадров
+        if: always()
+        continue-on-error: true
+        env:
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          grep -h "запросов к Pixabay" out/logs/longtrial.log | tail -1 || true
+          sheet="docs/audit_frames/long_${CHANNEL}.jpg"
+          if [ ! -f "$sheet" ]; then echo "листа кадров нет"; exit 0; fi
+          mkdir -p out/art/sheet
+          "$RC_PY" scripts/repo_crypt.py clean "$sheet" < "$sheet" > "out/art/sheet/long_${CHANNEL}.jpg.enc"
+
+      - name: Артефакт — лист кадров (шифртекст)
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: long-sheet-${{ github.run_id }}
+          path: out/art/sheet/*.enc
+          if-no-files-found: warn
+          retention-days: 3
+
       - name: Упаковать результат под паролем (отчёт, ролик, журнал)
         if: always()
         env:

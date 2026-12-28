@@ -371,7 +371,8 @@ def merge_plain(base, ours, theirs, path):
             f = Path(d) / name
             f.write_bytes(data)
             files.append(str(f))
-        union = ["--union"] if fnmatch.fnmatch(str(path).replace("\\", "/"), "logs/*.log") else []
+        name = str(path).replace("\\", "/")  # STATUS.md пишут разные прогоны: лучше лишняя строка, чем «конфликт данных»
+        union = ["--union"] if fnmatch.fnmatch(name, "logs/*.log") or name == "docs/STATUS.md" else []
         r = subprocess.run(["git", "merge-file", "-p", *union, "-L", "ours", "-L", "base", "-L", "theirs", *files], capture_output=True)
         if r.returncode < 0 or r.returncode > 127:
             raise CryptError("git merge-file не сработал")

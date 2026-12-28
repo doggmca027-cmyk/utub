@@ -19,7 +19,7 @@ concurrency:
 
 env:
   PYTHONUTF8: "1"
-  CLAUDE_DAILY_MAX: "0"
+  CLAUDE_DAILY_MAX: ${{ vars.CLAUDE_DAILY_MAX || '40' }}
 
 jobs:
   build:

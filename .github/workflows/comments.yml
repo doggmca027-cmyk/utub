@@ -86,6 +86,13 @@ jobs:
       - name: Python-пакеты (только requests)
         run: python -m pip install --quiet requests==2.34.2
 
+      # Ответы пишет Claude (tools нет), запасные — Gemini → OpenRouter. Не установился CLI — прогон идёт дальше на запасных.
+      - name: Claude Code CLI и доверие к папке
+        continue-on-error: true
+        run: |
+          npm install -g @anthropic-ai/claude-code@2.1.337
+          python3 scripts/quiet.py trust -- python3 scripts/cloud.py trust
+
       # Ключ появляется на диске только здесь — ПОСЛЕ установки чужих пакетов (их установочные скрипты файла не застанут).
       - name: Ключ шифрования файлом для следующих шагов (вне репозитория, права 600)
         id: cryptkey
@@ -116,6 +123,9 @@ jobs:
           GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          CLAUDE_DAILY_MAX: ${{ vars.CLAUDE_DAILY_MAX || '40' }}
+          CLAUDE_FALLBACK: "1"
         run: |
           args=(--summary-file "$GITHUB_STEP_SUMMARY")
           if [ "$DRY" = "true" ]; then args+=(--dry-run); fi
@@ -133,6 +143,8 @@ jobs:
           git config user.email "shorts-bot@users.noreply.github.com"
           git add -A -- data/comments_state.json
           if [ -d data/llm_keys ]; then git add -A -- data/llm_keys; fi   # квота и расход ключей пула (только номера ключей)
+          if [ -f data/claude_calls.json ]; then git add -A -- data/claude_calls.json; fi
+          git add -A -- docs/STATUS.md
           if [ -d data/requests ]; then git add -A -- data/requests; fi   # просьбы зрителей (шаг 3.2): только очищенные темы и хэши авторов, в git шифруется
           if git diff --cached --quiet; then
             echo "Состояние не менялось."

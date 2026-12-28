@@ -36,7 +36,8 @@ concurrency:
 
 env:
   PYTHONUTF8: "1"
-  CLAUDE_DAILY_MAX: "0"
+  CLAUDE_DAILY_MAX: ${{ vars.CLAUDE_DAILY_MAX || '40' }}  # предел вызовов Claude в сутки UTC (переменная репозитория, без неё 40)
+  CLAUDE_FALLBACK: "1"  # отказ Claude: пишет Gemini → OpenRouter, пометка в docs/STATUS.md
   PYTHONIOENCODING: utf-8
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
   CLAUDE_CODE_VERSION: "2.1.337"   # как в weekly.yml

@@ -20,7 +20,7 @@ env:
   PYTHONUTF8: "1"
   PYTHONIOENCODING: utf-8
   PIP_DISABLE_PIP_VERSION_CHECK: "1"
-  CLAUDE_DAILY_MAX: "0"
+  CLAUDE_DAILY_MAX: ${{ vars.CLAUDE_DAILY_MAX || '40' }}
 
 defaults:
   run:

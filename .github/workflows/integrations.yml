@@ -67,6 +67,9 @@ jobs:
       - name: Claude Code CLI
         run: npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" && claude --version
 
+      - name: Доверие Claude Code к папке проекта (без него claude -p не стартует)
+        run: python3 scripts/quiet.py trust -- python3 scripts/cloud.py trust
+
       - name: Проверка интеграций (только чтение)
         env:
           LIVE: ${{ inputs.live }}

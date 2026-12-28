@@ -8,6 +8,11 @@ name: smoke
 # Новый канал отдельной правки не требует: все шаги идут по channels/*/channel.json (scripts/smoke.py).
 on:
   workflow_dispatch:
+    inputs:
+      anim:
+        description: "пробный рендер 3D-роликов (без публикации), замер времени"
+        type: boolean
+        default: false
 
 # Та же очередь, что у daily и weekly: одновременно с ними не идёт (ждёт, не отменяет).
 concurrency:
@@ -30,7 +35,7 @@ defaults:
 jobs:
   smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25   # цель — до 5 минут при тёплых кэшах; первый прогон без кэшей дольше
+    timeout-minutes: 40  # цель — до 5 минут при тёплых кэшах; первый прогон без кэшей дольше
     steps:
       - name: Получить репозиторий
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -177,6 +182,12 @@ jobs:
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"
           python scripts/quiet.py smoke_render -- python scripts/smoke.py render
+
+      - name: Пробные 3D-ролики as и ases (только по флагу anim)
+        if: ${{ !cancelled() && inputs.anim && steps.pydeps.outcome == 'success' }}
+        run: |
+          export REMOTION_CONCURRENCY="$(nproc)"
+          python scripts/anim_test.py as_033 ases_039 | grep -E "код|ПРОБНЫЙ|СТОП" || { echo "пробный рендер не прошёл"; exit 1; }
 
       - name: Данные Upload-Post без сети (загрузка не выполняется)
         id: upload

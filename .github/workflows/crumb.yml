@@ -83,7 +83,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
-        run: python3 scripts/quiet.py crumb_ytstate -- python scripts/youtube_sync.py --channel crumb --from "$(date -u -d '-2 days' +%F)" --to "$(date -u -d '+10 days' +%F)" --state-out out/yt_state.json
+        run: python3 scripts/quiet.py crumb_ytstate -- python scripts/youtube_sync.py --channel crumb --from "$(date -u -d '-2 days' +%F)" --to "$(date -u -d '+10 days' +%F)" --apply-moves --state-out out/yt_state.json
 
       - name: Аналитика crumb (только чтение; веса подачи)
         continue-on-error: true

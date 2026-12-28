@@ -29,7 +29,7 @@ defaults:
 jobs:
   formulas:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - name: Получить репозиторий (свежий main)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -70,6 +70,20 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 scripts/quiet.py formulas -- python3 scripts/formulas.py run
 
+      # 28.12: широкий поиск источников и карточки формул (config/source_pool, config/formulas), отчёт в docs/STATUS.md.
+      - name: Источники и карточки формул
+        if: always() && steps.unlock.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+        run: |
+          python3 scripts/quiet.py sources -- python3 scripts/formula_extract.py search
+          python3 scripts/quiet.py cards -- python3 scripts/formula_extract.py cards
+          python3 scripts/quiet.py cards_report -- python3 scripts/cards.py report
+
       # Квота и найденные образцы сохраняются и при сбое писателя.
       - name: Сохранить data/formulas (в git всё шифруется)
         if: always() && steps.unlock.outcome == 'success'
@@ -81,6 +95,9 @@ jobs:
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
           git add -A -- data/formulas
+          if [ -d config/source_pool ]; then git add -A -- config/source_pool; fi
+          if [ -d config/formulas ]; then git add -A -- config/formulas; fi
+          git add -A -- docs/STATUS.md
           if [ -d data/llm_keys ]; then git add -A -- data/llm_keys; fi
           if git diff --cached --quiet; then
             echo "Данные не менялись — коммит не нужен."

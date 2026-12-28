@@ -267,7 +267,7 @@ jobs:
           YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
           YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
           YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
-        run: python scripts/quiet.py ytstate -- python scripts/youtube_sync.py --from "$(date -u -d '-2 days' +%F)" --to "$(date -u -d '+10 days' +%F)" --state-out out/yt_state.json --report out/yt_sync_before.json
+        run: python scripts/quiet.py ytstate -- python scripts/youtube_sync.py --from "$(date -u -d '-2 days' +%F)" --to "$(date -u -d '+10 days' +%F)" --apply-moves --state-out out/yt_state.json --report out/yt_sync_before.json
 
       # --- главный шаг ---
       # Весь вывод daily.py (темы, названия, тексты) уходит в out/logs/daily.log и потом в зашифрованный reports/; в лог Actions — одна строка.
@@ -356,6 +356,7 @@ jobs:
         continue-on-error: true
         run: |
           python3 -m pip install -q pyyaml >/dev/null 2>&1 || true
+          python3 scripts/quality.py          # базовая линия и качество роликов (config/quality_baseline.json)
           python3 scripts/format_weights.py   # изменения весов — в docs/learning/<канал>.md
           python3 scripts/cloud_digest.py     # сводка по каналам — в docs/STATUS.md
 
@@ -371,6 +372,7 @@ jobs:
           mkdir -p reports out
           git add -A -- data ideas logs reports
           git add -A -- 'published/*.json'
+          if [ -f config/quality_baseline.json ]; then git add -A -- config/quality_baseline.json; fi
           if [ -d docs/learning ]; then git add -A -- docs/learning docs/STATUS.md; fi
           # коммит брони или итога, не дошедший во время конвейера, отправляется здесь, даже если новых изменений нет
           if git diff --cached --quiet; then

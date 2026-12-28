@@ -112,10 +112,10 @@
   {
    "who": "hexa",
    "emotion": "sly",
-   "say": "And Chip swears once more"
+   "say": "And Chip swears once more."
   }
  ],
  "length_group": "long",
- "loop_bridge_end": "And Chip swears once more",
+ "loop_bridge_end": "And Chip swears once more.",
  "len_v2": true
 }

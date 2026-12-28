@@ -28,9 +28,9 @@
   {"who": "hexa", "emotion": "sly", "say": "Raisins have rank too."},
   {"who": "choc", "emotion": "anger", "say": "Fruit king? Give back my bag."},
   {"who": "crumb", "emotion": "sad", "say": "Congratulations to me. Fruit king."},
-  {"who": "biscotti", "emotion": "joy", "say": "So the old boss proudly says"}
+  {"who": "biscotti", "emotion": "joy", "say": "So the old boss proudly says again."}
  ],
  "length_group": "long",
  "setup_beat": 10,
- "loop_bridge_end": "So the old boss proudly says"
+ "loop_bridge_end": "So the old boss proudly says again."
 }

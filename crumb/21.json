@@ -28,9 +28,9 @@
   {"who": "crumblet", "emotion": "fear", "say": "Then who's drinking it?"},
   {"who": "hexa", "emotion": "sly", "say": "A giant. We're his cookies."},
   {"who": "chip", "emotion": "fear", "say": "Sail! Use the umbrella!"},
-  {"who": "crumblet", "emotion": "sweat", "say": "So Crumblet looks up and yells"}
+  {"who": "crumblet", "emotion": "sweat", "say": "So Crumblet looks up and yells again."}
  ],
  "length_group": "long",
  "setup_beat": 5,
- "loop_bridge_end": "So Crumblet looks up and yells"
+ "loop_bridge_end": "So Crumblet looks up and yells again."
 }

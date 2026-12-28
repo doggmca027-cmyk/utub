@@ -28,9 +28,9 @@
   {"who": "chip", "emotion": "anger", "say": "Then who owes me thirty coins?"},
   {"who": "choc", "emotion": "sad", "say": "I paid for dry air?"},
   {"who": "crumb", "emotion": "sly", "say": "Dry air costs extra. Thank you."},
-  {"who": "crumb", "emotion": "joy", "say": "So Crumb cheerfully shouts"}
+  {"who": "crumb", "emotion": "joy", "say": "So Crumb cheerfully shouts again."}
  ],
  "length_group": "long",
  "setup_beat": 4,
- "loop_bridge_end": "So Crumb cheerfully shouts"
+ "loop_bridge_end": "So Crumb cheerfully shouts again."
 }

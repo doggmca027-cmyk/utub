@@ -118,10 +118,10 @@
   {
    "who": "hexa",
    "emotion": "joy",
-   "say": "And the next customer brags"
+   "say": "And the next customer brags too."
   }
  ],
  "length_group": "long",
- "loop_bridge_end": "And the next customer brags",
+ "loop_bridge_end": "And the next customer brags too.",
  "len_v2": true
 }

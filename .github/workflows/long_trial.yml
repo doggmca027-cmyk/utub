@@ -21,6 +21,11 @@ on:
         required: true
         default: true
         type: boolean
+      short:
+        description: "Короткий тест 2–3 минуты (перед полным 8–12)"
+        required: true
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -116,13 +121,13 @@ jobs:
           PYTHONUNBUFFERED: "1"
           CHANNEL: ${{ inputs.channel }}
           UPLOAD: ${{ inputs.upload }}
+          SHORT: ${{ inputs.short }}
         run: |
           mkdir -p out
-          if [ "$UPLOAD" = "true" ]; then
-            python scripts/quiet.py longtrial -- python scripts/long_trial.py "$CHANNEL"
-          else
-            python scripts/quiet.py longtrial -- python scripts/long_trial.py "$CHANNEL" --no-upload
-          fi
+          args=("$CHANNEL")
+          if [ "$UPLOAD" != "true" ]; then args+=(--no-upload); fi
+          if [ "$SHORT" = "true" ]; then args+=(--short); fi
+          python scripts/quiet.py longtrial -- python scripts/long_trial.py "${args[@]}"
 
       # Журнал провайдеров текста: только время, метка, роль, провайдер, модель, ok/fail и код ответа — тем и текстов в нём нет
       - name: Журнал провайдеров текста (последние строки)

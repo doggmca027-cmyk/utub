@@ -485,3 +485,10 @@ jobs:
         env:
           CONFLICT: ${{ steps.commit.outputs.conflict }}
         run: python3 scripts/quiet.py human -- python3 scripts/cloud.py human --gate out/cloud_gate.json --report out/cloud_report.json --conflict "$CONFLICT"
+
+      - name: Строка о прогоне в docs/STATUS.md
+        if: always()
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          JOB_STATUS: ${{ job.status }}
+        run: python3 scripts/status_line.py daily "$JOB_STATUS"

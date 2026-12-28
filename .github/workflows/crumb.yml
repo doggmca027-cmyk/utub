@@ -207,3 +207,10 @@ jobs:
           done
           echo "::error title=Данные не сохранены::проверьте прогон crumb"
           exit 1
+
+      - name: Строка о прогоне в docs/STATUS.md
+        if: always()
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          JOB_STATUS: ${{ job.status }}
+        run: python3 scripts/status_line.py crumb "$JOB_STATUS"

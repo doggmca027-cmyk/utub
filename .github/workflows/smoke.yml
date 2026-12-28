@@ -214,6 +214,8 @@ jobs:
           python3 scripts/quiet.py smoke_llm_chain -- python scripts/test_llm_chain.py --quiet
           python3 scripts/quiet.py smoke_llm_pool -- python scripts/test_llm_pool.py
           python3 scripts/quiet.py smoke_workflows -- python scripts/test_workflow_yaml.py
+          python3 scripts/quiet.py smoke_status_line -- python scripts/test_status_line.py
+          python3 scripts/quiet.py smoke_report_gate -- python .claude/hooks/report_gate.py --selftest
           python3 scripts/quiet.py smoke_retention -- python scripts/test_retention.py
           python3 scripts/quiet.py smoke_cards -- python scripts/test_cards.py
           python3 scripts/quiet.py smoke_stock -- python scripts/test_stock.py

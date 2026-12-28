@@ -11,7 +11,7 @@ on:
         default: as
 
 permissions:
-  contents: read
+  contents: write  # только строка о прогоне в docs/STATUS.md (scripts/status_line.py)
 
 concurrency:
   group: long-excerpt
@@ -81,3 +81,10 @@ jobs:
           path: out/art/excerpt/excerpt.zip
           retention-days: 5
           if-no-files-found: warn
+
+      - name: Строка о прогоне в docs/STATUS.md
+        if: always()
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          JOB_STATUS: ${{ job.status }}
+        run: python3 scripts/status_line.py long_excerpt "$JOB_STATUS"

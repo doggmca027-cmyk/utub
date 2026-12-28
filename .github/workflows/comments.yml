@@ -178,3 +178,10 @@ jobs:
         if: always() && steps.unlock.outcome != 'success'
         run: |
           echo "Статус: ошибка — репозиторий не расшифрован (нет или неверен ключ REPO_CRYPT_KEY), ничего не опубликовано" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Строка о прогоне в docs/STATUS.md
+        if: always()
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          JOB_STATUS: ${{ job.status }}
+        run: python3 scripts/status_line.py comments "$JOB_STATUS"

@@ -28,7 +28,7 @@ on:
         type: boolean
 
 permissions:
-  contents: read
+  contents: write  # только строка о прогоне в docs/STATUS.md (scripts/status_line.py)
 
 concurrency:
   group: long-trial
@@ -180,3 +180,10 @@ jobs:
           path: out/art/long/long_trial.zip
           if-no-files-found: warn
           retention-days: 5
+
+      - name: Строка о прогоне в docs/STATUS.md
+        if: always()
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          JOB_STATUS: ${{ job.status }}
+        run: python3 scripts/status_line.py long_trial "$JOB_STATUS"

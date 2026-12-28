@@ -116,3 +116,10 @@ jobs:
           done
           echo "::error title=Данные не сохранены::формулы остались только на раннере (следующий прогон соберёт заново)"
           exit 1
+
+      - name: Строка о прогоне в docs/STATUS.md
+        if: always()
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          JOB_STATUS: ${{ job.status }}
+        run: python3 scripts/status_line.py formulas "$JOB_STATUS"

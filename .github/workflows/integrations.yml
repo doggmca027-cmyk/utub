@@ -70,6 +70,18 @@ jobs:
       - name: Доверие Claude Code к папке проекта (без него claude -p не стартует)
         run: python3 scripts/quiet.py trust -- python3 scripts/cloud.py trust
 
+      - name: "Токены YouTube: каждый от своего канала (чужой канал — стоп)"
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+        run: python3 scripts/token_check.py
+
       - name: Проверка интеграций (только чтение)
         env:
           LIVE: ${{ inputs.live }}

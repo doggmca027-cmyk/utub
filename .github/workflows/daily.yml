@@ -96,6 +96,18 @@ jobs:
           echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
 
+      - name: "Токены YouTube: каждый от своего канала (чужой канал — стоп)"
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+        run: python3 scripts/token_check.py
+
       # Ролики, сделанные раньше и ещё не отправленные, берём из артефакта того прогона: второй раз их не делаем.
       - name: Достать готовые ролики прошлых прогонов
         id: restore
@@ -355,9 +367,20 @@ jobs:
       - name: "Самообучение форматов (веса семейств по просмотрам на 48-й час, без ИИ)"
         if: always() && steps.unlock.outcome == 'success'
         continue-on-error: true
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
         run: |
           python3 -m pip install -q pyyaml >/dev/null 2>&1 || true
-          python3 scripts/quality.py          # базовая линия и качество роликов (config/quality_baseline.json)
+          python3 scripts/refresh_stats.py    # YouTube Analytics всех каналов (досмотр, engagedViews, подписки) — до расчёта интереса
+          python3 scripts/quality.py         # базовая линия и качество роликов (config/quality_baseline.json)
           python3 scripts/format_weights.py   # изменения весов — в docs/learning/<канал>.md
           python3 scripts/cloud_digest.py     # сводка по каналам — в docs/STATUS.md
 

@@ -101,6 +101,18 @@ jobs:
           REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
         run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
 
+      - name: "Токены YouTube: каждый от своего канала (чужой канал — стоп)"
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+        run: python3 scripts/token_check.py
+
       # Весь вывод скрипта — коды каналов и счётчики. Сбой одного канала другие не останавливает (код выхода 1 — была ошибка).
       - name: Автоответчик на комментарии
         id: replier

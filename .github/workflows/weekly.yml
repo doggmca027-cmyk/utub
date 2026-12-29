@@ -119,6 +119,18 @@ jobs:
           echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
 
+      - name: "Токены YouTube: каждый от своего канала (чужой канал — стоп)"
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+        run: python3 scripts/token_check.py
+
       # Ещё раз на свежем main: пока ждали очереди, всё могло измениться. Пакеты проекта для сценариев не нужны.
       - name: Ворота на свежих данных
         id: gate

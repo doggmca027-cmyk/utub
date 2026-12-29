@@ -66,6 +66,18 @@ jobs:
           python -m pip install torch==2.6.0 --extra-index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements.txt
 
+      - name: "Токены YouTube: каждый от своего канала (чужой канал — стоп)"
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+        run: python3 scripts/token_check.py
+
       # Сверка с YouTube (только чтение, без ключей Upload-Post и Claude): ролики, удалённые владельцем в Studio, освобождают слот
       # и возвращаются в очередь (пройдут проверки заново). Нет токена/сети — шаг молча пропускается.
       - name: Сверка с YouTube (только чтение)

@@ -8,7 +8,7 @@ on:
       channel:
         description: "Канал"
         type: choice
-        options: [as, ases]
+        options: [as, ases, crumb_long]
         default: as
       publish:
         description: "Отправить на свободный слот канала"
@@ -34,7 +34,7 @@ defaults:
 jobs:
   bite:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - name: Получить репозиторий
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -77,6 +77,7 @@ jobs:
         run: python3 scripts/token_check.py
 
       - name: Расписание канала из YouTube
+        if: inputs.channel != 'crumb_long'
         env:
           CHANNEL: ${{ inputs.channel }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -113,7 +114,19 @@ jobs:
           REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
         run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
 
+      - name: Проба лонга crumb (только рендер, ничего не отправляется)
+        if: inputs.channel == 'crumb_long'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          export REMOTION_CONCURRENCY="$(nproc)"
+          mkdir -p out/logs
+          python3 scripts/quiet.py crumb_long -- python scripts/make_crumb_long.py 06
+          python3 -c "import sys; sys.path.insert(0, 'scripts'); import acceptance_gate as a; g = a.judge_long('review/crumb/long/ep06.mp4', 'crumb'); print('приёмка long crumb:', g['ok'], g['score'], '; '.join(g['reasons'])[:200])"
+
       - name: Рендер, проверки и отправка (без галочки — только показ)
+        if: inputs.channel != 'crumb_long'
         env:
           UPLOAD_POST_API_KEY: ${{ inputs.publish && secrets.UPLOAD_POST_API_KEY || '' }}
           PUBLISH: ${{ inputs.publish }}
@@ -123,6 +136,23 @@ jobs:
           mode=--dry-run
           if [ "$PUBLISH" = "true" ] && [ "$GITHUB_REF_NAME" = main ]; then mode=--publish; fi
           python3 scripts/quiet.py bite -- python scripts/bite_publish.py "$CHANNEL" "$mode"
+
+      - name: Упаковать пробу под паролем
+        if: always()
+        env:
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+        run: |
+          mkdir -p out/art/bite
+          "$RUNNER_TEMP/rc/bin/python" scripts/artifact_pack.py pack out/art/bite/trial.zip 'ready/*.mp4' 'review/crumb/long/*.mp4' 'docs/audit_frames/crumb_long_06.jpg' 'out/logs/*'
+
+      - name: Артефакт — зашифрованный архив пробы
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trial-${{ inputs.channel }}-${{ github.run_id }}
+          path: out/art/bite/trial.zip
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Сохранить данные (data/, logs/, published/*.json)
         if: always() && inputs.publish && steps.unlock.outcome == 'success' && github.ref == 'refs/heads/main'

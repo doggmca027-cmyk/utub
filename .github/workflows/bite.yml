@@ -16,7 +16,7 @@ on:
         default: false
 
 concurrency:
-  group: ${{ github.ref == 'refs/heads/main' && 'daily-publish' || format('dev-{0}', github.workflow) }}
+  group: ${{ github.ref == 'refs/heads/main' && 'daily-publish' || format('dev-{0}-{1}', github.workflow, inputs.channel) }}
   cancel-in-progress: false
 
 permissions:

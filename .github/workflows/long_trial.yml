@@ -33,7 +33,7 @@ permissions:
   contents: write  # только строка о прогоне в docs/STATUS.md (scripts/status_line.py)
 
 concurrency:
-  group: long-trial
+  group: long-trial-${{ inputs.channel }}
   cancel-in-progress: false
 
 env:

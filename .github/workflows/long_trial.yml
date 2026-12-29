@@ -1,4 +1,4 @@
-# Пробный Long (пункт 3 активного плана 26.12): ОДИН ролик канала it или us, 8–12 минут, только ручной запуск (workflow_dispatch).
+# Пробный Long (пункт 3 активного плана 26.12): ОДИН ролик канала it, us, as или ases, 15–20 минут, только ручной запуск (workflow_dispatch).
 # Всё идёт на раннере GitHub: факты → сценарий (Gemini → OpenRouter → Claude) → озвучка → рендер → проверки → ворота длины и языка →
 # загрузка через Upload-Post ПРИВАТНО и БЕЗ даты выхода (scripts/long_trial.py). Ролик сам не выйдет: владелец смотрит его в Studio.
 # Репозиторий публичный: в журнал идёт одна строка статуса (scripts/quiet.py), полный отчёт (сценарий, метаданные) — только в запароленный артефакт.
@@ -9,20 +9,22 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "Канал пробного Long: it или us"
+        description: "Канал пробного Long: it, us, as или ases"
         required: true
         default: "us"
         type: choice
         options:
           - us
           - it
+          - as
+          - ases
       upload:
         description: "Загрузить приватно без даты (false — только собрать и проверить)"
         required: true
         default: true
         type: boolean
       short:
-        description: "Короткий тест 2–3 минуты (перед полным 8–12)"
+        description: "Короткий тест 2–3 минуты (перед полным 15–20)"
         required: true
         default: false
         type: boolean

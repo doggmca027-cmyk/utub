@@ -5,8 +5,13 @@ name: bite
 on:
   workflow_dispatch:
     inputs:
+      channel:
+        description: "Канал"
+        type: choice
+        options: [as, ases]
+        default: as
       publish:
-        description: "Отправить на свободный слот канала as"
+        description: "Отправить на свободный слот канала"
         type: boolean
         default: false
 
@@ -68,14 +73,17 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
         run: python3 scripts/token_check.py
 
       - name: Расписание канала из YouTube
         env:
+          CHANNEL: ${{ inputs.channel }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
-        run: python3 scripts/quiet.py bite_ytstate -- python scripts/youtube_sync.py --channel as --from "$(date -u -d '-2 days' +%F)" --to "$(date -u -d '+10 days' +%F)" --state-out out/yt_state.json
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+        run: python3 scripts/quiet.py bite_ytstate -- python scripts/youtube_sync.py --channel "$CHANNEL" --from "$(date -u -d '-2 days' +%F)" --to "$(date -u -d '+10 days' +%F)" --state-out out/yt_state.json
 
       - name: Системные пакеты
         run: |
@@ -109,11 +117,12 @@ jobs:
         env:
           UPLOAD_POST_API_KEY: ${{ inputs.publish && secrets.UPLOAD_POST_API_KEY || '' }}
           PUBLISH: ${{ inputs.publish }}
+          CHANNEL: ${{ inputs.channel }}
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"
           mode=--dry-run
           if [ "$PUBLISH" = "true" ]; then mode=--publish; fi
-          python3 scripts/quiet.py bite -- python scripts/bite_publish.py as "$mode"
+          python3 scripts/quiet.py bite -- python scripts/bite_publish.py "$CHANNEL" "$mode"
 
       - name: Сохранить данные (data/, logs/, published/*.json)
         if: always() && inputs.publish && steps.unlock.outcome == 'success'

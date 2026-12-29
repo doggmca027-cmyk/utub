@@ -218,6 +218,7 @@ jobs:
           python3 scripts/quiet.py smoke_refresh_stats -- python scripts/test_refresh_stats.py
           python3 scripts/quiet.py smoke_token_check -- python scripts/test_token_check.py
           python3 scripts/quiet.py smoke_repo_check -- python scripts/test_repo_check.py
+          python3 scripts/quiet.py smoke_upload_block -- python scripts/test_upload_block.py
           python3 scripts/quiet.py smoke_acceptance -- python scripts/test_acceptance.py
           python3 scripts/quiet.py smoke_report_gate -- python .claude/hooks/report_gate.py --selftest
           python3 scripts/quiet.py smoke_retention -- python scripts/test_retention.py

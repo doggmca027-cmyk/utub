@@ -81,6 +81,7 @@ jobs:
           python3 scripts/quiet.py queries -- python3 scripts/cards.py expand
           python3 scripts/quiet.py sources -- python3 scripts/formula_extract.py search
           python3 scripts/quiet.py cards -- python3 scripts/formula_extract.py cards
+          python3 scripts/quiet.py long_cards -- python3 scripts/long_formulas.py
           python3 scripts/quiet.py cards_report -- python3 scripts/cards.py report
 
       # Квота и найденные образцы сохраняются и при сбое писателя.
@@ -96,6 +97,7 @@ jobs:
           git add -A -- data/formulas
           if [ -d config/source_pool ]; then git add -A -- config/source_pool; fi
           if [ -d config/formulas ]; then git add -A -- config/formulas; fi
+          if [ -d config/formulas_long ]; then git add -A -- config/formulas_long; fi
           git add -A -- docs/STATUS.md
           for f in config/source_queries.json config/source_stoplist.json data/formula_sources.json; do if [ -f "$f" ]; then git add -A -- "$f"; fi; done
           if [ -d data/llm_keys ]; then git add -A -- data/llm_keys; fi

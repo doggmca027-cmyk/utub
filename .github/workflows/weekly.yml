@@ -38,7 +38,7 @@ permissions:
 env:
   CLAUDE_CODE_VERSION: "2.1.337"   # версия, на которой проверены вызовы claude; обновить — поменять здесь
   PYTHONUTF8: "1"
-  CLAUDE_DAILY_MAX: ${{ vars.CLAUDE_DAILY_MAX || '40' }}  # предел вызовов Claude в сутки UTC (переменная репозитория, без неё 40)
+  CLAUDE_DAILY_MAX: ${{ inputs.trial && '40' || vars.CLAUDE_DAILY_MAX || '40' }}  # предел вызовов Claude в сутки UTC (переменная репозитория, без неё 40)
   CLAUDE_FALLBACK: "1"  # отказ Claude: пишет Gemini → OpenRouter, пометка в docs/STATUS.md
   PYTHONIOENCODING: utf-8
 

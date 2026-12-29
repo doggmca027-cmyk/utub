@@ -1,0 +1,109 @@
+name: audit_scheduled
+
+# Проверка запланированных роликов (scripts/audit_scheduled.py): только ручной запуск. Без галочки apply — только список брака.
+# С галочкой брак переводится в private, ничего не удаляется. Та же группа, что у daily и crumb: вдвоём данные не пишут.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Перевести брак в private"
+        type: boolean
+        default: false
+
+concurrency:
+  group: daily-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Получить репозиторий
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 50
+
+      - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
+        id: unlock
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          if [ -z "$REPO_CRYPT_KEY" ]; then
+            echo "::error title=Нет ключа шифрования::секрет REPO_CRYPT_KEY не задан. Ничего не опубликовано."
+            exit 1
+          fi
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+
+      - name: Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Python-пакеты
+        run: python -m pip install --quiet -r requirements.txt pyyaml
+
+      - name: Ключ шифрования файлом для следующих шагов (вне репозитория, права 600)
+        id: cryptkey
+        if: always() && steps.unlock.outcome == 'success'
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
+
+      - name: Проверка запланированных
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          mode=()
+          if [ "$APPLY" = "true" ]; then mode=(--apply); fi
+          python scripts/audit_scheduled.py "${mode[@]}"
+
+      - name: Сохранить данные (data/, logs/, published/*.json)
+        if: always() && inputs.apply && steps.unlock.outcome == 'success'
+        run: |
+          git config user.name "shorts-bot"
+          git config user.email "shorts-bot@users.noreply.github.com"
+          mkdir -p out/logs
+          git add -A -- data logs
+          if [ -d published ]; then git add -A -- 'published/*.json' 2>/dev/null || true; fi
+          if ! git diff --cached --quiet; then git commit -q -m "Облако: audit"; fi
+          for i in 1 2 3; do
+            if git pull -q --rebase --autostash origin main >> out/logs/git.log 2>&1 && git push -q origin HEAD:main >> out/logs/git.log 2>&1; then
+              exit 0
+            fi
+            git rebase --abort >> out/logs/git.log 2>&1 || true
+            sleep $((i * 10))
+          done
+          echo "::error title=Данные не сохранены::проверьте прогон audit_scheduled"
+          exit 1
+
+      - name: Строка о прогоне в docs/STATUS.md
+        if: always() && inputs.apply
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+          JOB_STATUS: ${{ job.status }}
+        run: python3 scripts/status_line.py audit_scheduled "$JOB_STATUS"

@@ -14,7 +14,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 40
     steps:
       - name: Получить репозиторий
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,7 +31,19 @@ jobs:
           echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
 
-      - name: Пробный рисунок
+      - name: Головы и позы
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 scripts/heads.py probe
+        run: python3 scripts/heads.py all
+
+      # это наши же рисунки (выдуманные головы и наши герои), не данные каналов: без пароля, чтобы скачать и проверить
+      - name: Картинки — артефакт
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: heads-${{ github.run_id }}
+          path: |
+            assets/heads/*.png
+            assets/poses/**/*.png
+          retention-days: 3
+          if-no-files-found: ignore

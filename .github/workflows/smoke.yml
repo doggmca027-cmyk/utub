@@ -16,7 +16,7 @@ on:
 
 # Та же очередь, что у daily и weekly: одновременно с ними не идёт (ждёт, не отменяет).
 concurrency:
-  group: daily-publish
+  group: ${{ github.ref == 'refs/heads/main' && 'daily-publish' || format('dev-{0}', github.workflow) }}
   cancel-in-progress: false
 
 # contents: write — как у daily: пробный коммит и «git push --dry-run» ходят в репозиторий с правом записи (в main ничего не уходит).
@@ -40,7 +40,7 @@ jobs:
       - name: Получить репозиторий
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           fetch-depth: 50
 
       - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)

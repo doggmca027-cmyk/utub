@@ -39,7 +39,7 @@ on:
 
 # Два прогона одновременно не идут: второй ждёт первого (не отменяет).
 concurrency:
-  group: daily-publish
+  group: ${{ github.ref == 'refs/heads/main' && 'daily-publish' || format('dev-{0}', github.workflow) }}
   cancel-in-progress: false
 
 # Права: запись в репозиторий (сохранить data/, ideas/, logs/, reports/) и чтение артефактов прошлых прогонов (готовые ролики).
@@ -72,7 +72,7 @@ jobs:
       - name: Получить репозиторий
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           fetch-depth: 50
 
       # --- расшифровка: ПЕРВЫЙ шаг после получения репозитория. Нет ключа или пароля — понятная ошибка, дальше ничего не идёт ---
@@ -378,19 +378,18 @@ jobs:
           YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
           YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # выбор лучшей из двух обложек (scripts/thumbs.py)
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           python3 -m pip install -q pyyaml >/dev/null 2>&1 || true
           python3 scripts/refresh_stats.py    # YouTube Analytics всех каналов (досмотр, engagedViews, подписки) — до расчёта интереса
-          YT_THUMBS=1 python3 scripts/thumbs.py || true   # обложки прямым thumbnails.set (кадр из data/thumbs)
+          if [ "$GITHUB_REF_NAME" = main ]; then YT_THUMBS=1 python3 scripts/thumbs.py || true; fi   # обложки прямым thumbnails.set (кадр из data/thumbs)
           python3 scripts/quality.py         # базовая линия и качество роликов (config/quality_baseline.json)
           python3 scripts/format_weights.py   # изменения весов — в docs/learning/<канал>.md
           python3 scripts/cloud_digest.py     # сводка по каналам — в docs/STATUS.md
 
       - name: Сохранить данные в репозиторий (data/, ideas/, logs/, reports/, published/*.json — без mp4; в git всё шифруется)
         id: commit
-        if: always() && steps.unlock.outcome == 'success'
+        if: always() && steps.unlock.outcome == 'success' && github.ref == 'refs/heads/main'
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |

@@ -43,7 +43,7 @@ jobs:
       - name: Получить репозиторий
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           fetch-depth: 50
 
       # --- расшифровка: как в daily. Нет ключа — понятная ошибка, дальше ничего не идёт ---
@@ -75,6 +75,7 @@ jobs:
           else
             dry=true
           fi
+          if [ "$GITHUB_REF_NAME" != main ]; then dry=true; fi
           echo "dry=$dry" >> "$GITHUB_OUTPUT"
           echo "режим: dry_run=$dry"
 
@@ -132,7 +133,6 @@ jobs:
           YT_REFRESH_TOKEN_5: ${{ secrets.YT_REFRESH_TOKEN_5 }}
           YT_REFRESH_TOKEN_6: ${{ secrets.YT_REFRESH_TOKEN_6 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -145,7 +145,7 @@ jobs:
 
       # Счётчик квоты и память «уже отвечено» — в зашифрованный data/comments_state.json (в git всё шифруется фильтром).
       - name: Сохранить состояние (data/comments_state.json)
-        if: always() && steps.unlock.outcome == 'success'
+        if: always() && steps.unlock.outcome == 'success' && github.ref == 'refs/heads/main'
         run: |
           if [ ! -f data/comments_state.json ]; then
             echo "Состояния нет — сохранять нечего."

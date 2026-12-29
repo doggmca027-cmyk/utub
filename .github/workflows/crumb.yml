@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: daily-publish
+  group: ${{ github.ref == 'refs/heads/main' && 'daily-publish' || format('dev-{0}', github.workflow) }}
   cancel-in-progress: false
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
       - name: Получить репозиторий
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           fetch-depth: 50
 
       - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
@@ -172,18 +172,16 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 scripts/quiet.py crumb_weekly -- python scripts/crumb_weekly.py
 
       - name: Конвейер Crumb (рендер, длина, шов, отправка)
         id: crumb
-        if: steps.gate.outputs.run == 'true'
+        if: steps.gate.outputs.run == 'true' && github.ref == 'refs/heads/main'
         timeout-minutes: 180
         env:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # ревизор кадров (общий пул llm_chain)
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # только ревизор (crumb_qa); ключ Upload-Post вложенному claude не передаётся
         run: |
@@ -205,6 +203,14 @@ jobs:
           git config user.name "shorts-bot"
           git config user.email "shorts-bot@users.noreply.github.com"
           mkdir -p out/logs
+          if [ "$GITHUB_REF_NAME" != main ]; then
+            git add -- data/queue/crumb 2>/dev/null || true
+            [ -f data/crumb_rejects.json ] && git add -- data/crumb_rejects.json
+            git diff --cached --quiet && exit 0
+            git commit -q -m "Пробный прогон: эпизоды crumb"
+            git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" >> out/logs/git.log 2>&1 && git push -q origin HEAD:"$GITHUB_REF_NAME" >> out/logs/git.log 2>&1
+            exit $?
+          fi
           git add -A -- data logs
           if [ -d docs/qa ]; then git add -A -- docs/qa; fi
           git add -A -- docs/STATUS.md

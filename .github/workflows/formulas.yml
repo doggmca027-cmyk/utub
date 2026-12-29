@@ -34,7 +34,7 @@ jobs:
       - name: Получить репозиторий (свежий main)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           fetch-depth: 50
 
       - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
@@ -66,7 +66,6 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python3 scripts/quiet.py formulas -- python3 scripts/formulas.py run
 
@@ -78,7 +77,6 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
         run: |
           python3 scripts/quiet.py queries -- python3 scripts/cards.py expand
           python3 scripts/quiet.py sources -- python3 scripts/formula_extract.py search
@@ -108,7 +106,7 @@ jobs:
           git commit -q -m "formulas: образцы и формулы (облако)"
           mkdir -p out/logs
           for i in 1 2 3; do
-            if git pull -q --rebase --autostash origin main >> out/logs/git.log 2>&1 && git push -q origin HEAD:main >> out/logs/git.log 2>&1; then
+            if git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" >> out/logs/git.log 2>&1 && git push -q origin HEAD:"$GITHUB_REF_NAME" >> out/logs/git.log 2>&1; then
               echo "Данные сохранены в репозиторий."
               exit 0
             fi

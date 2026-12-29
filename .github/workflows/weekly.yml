@@ -55,7 +55,7 @@ jobs:
       - name: Получить репозиторий
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           fetch-depth: 1
 
       - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
@@ -85,7 +85,7 @@ jobs:
     timeout-minutes: 170   # до 3 каналов по ~45 минут
     # Общая очередь с daily: два прогона одновременно в main не пишут.
     concurrency:
-      group: daily-publish
+      group: ${{ github.ref == 'refs/heads/main' && 'daily-publish' || format('dev-{0}', github.workflow) }}
       cancel-in-progress: false
     permissions:
       contents: write
@@ -96,7 +96,7 @@ jobs:
       - name: Получить репозиторий
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main   # свежий main, даже если прогон ждал в очереди
+          ref: ${{ github.ref_name }}
           fetch-depth: 50
 
       - name: Расшифровать репозиторий (секрет REPO_CRYPT_KEY)
@@ -200,7 +200,6 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           # F9: текст пишут Gemini -> OpenRouter -> Claude (запасной); нет секрета — пустая строка, провайдер пропускается; claude эти ключи не получает
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           # удержание и подписки из YouTube Analytics (scripts/analytics.py, только чтение); нет секретов или доступа — шаг пропускается; claude их не получает
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -264,8 +263,8 @@ jobs:
           mkdir -p out/logs
           ok=0
           for i in 1 2 3; do
-            if git pull -q --rebase --autostash origin main >> out/logs/git.log 2>&1; then
-              if git push -q origin HEAD:main >> out/logs/git.log 2>&1; then
+            if git pull -q --rebase --autostash origin "$GITHUB_REF_NAME" >> out/logs/git.log 2>&1; then
+              if git push -q origin HEAD:"$GITHUB_REF_NAME" >> out/logs/git.log 2>&1; then
                 ok=1
                 break
               fi

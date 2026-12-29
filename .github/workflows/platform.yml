@@ -296,7 +296,6 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           # F9: текст пишут Gemini -> OpenRouter -> Claude (запасной); нет секрета — пустая строка, провайдер пропускается; claude эти ключи не получает
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           HF_HUB_OFFLINE: "1"
         run: |

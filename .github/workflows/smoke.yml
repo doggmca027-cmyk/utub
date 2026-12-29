@@ -210,6 +210,7 @@ jobs:
           python3 scripts/quiet.py smoke_mil_gate -- python scripts/test_mil_story_gate.py
           python3 scripts/quiet.py smoke_formulas -- python scripts/test_formulas.py --quiet
           python3 scripts/quiet.py smoke_formula_flow -- python scripts/test_formula_flow.py
+          python3 scripts/quiet.py smoke_formula_gate -- python scripts/test_formula_gate.py
           python3 scripts/quiet.py smoke_cover_design -- python scripts/test_cover_design.py
           python3 scripts/quiet.py smoke_safety -- python scripts/test_safety.py
           python3 scripts/quiet.py smoke_cloud_f -- python scripts/test_cloud_f.py

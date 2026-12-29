@@ -94,7 +94,8 @@
           "zoom"
         ]
       },
-      "reveal": true
+      "reveal": true,
+      "prop": "cloud"
     },
     {
       "who": "crumb",

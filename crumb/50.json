@@ -2,7 +2,7 @@
   "id": "crumb-50",
   "title": "The Smallest Cookie Opens The Jar",
   "hook": "Nobody can open it.",
-  "hook_prop": "chest",
+  "hook_prop": "jar",
   "hook_object": "choc",
   "background": "living_room",
   "made_for_kids": false,
@@ -24,7 +24,7 @@
           "close"
         ]
       },
-      "prop": "chest"
+      "prop": "jar"
     },
     {
       "who": "chip",
@@ -36,7 +36,7 @@
           "shake"
         ]
       },
-      "prop": "chest"
+      "prop": "jar"
     },
     {
       "who": "choc",
@@ -115,7 +115,7 @@
           "zoom"
         ]
       },
-      "prop": "chest",
+      "prop": "jar",
       "reveal": true
     },
     {
@@ -162,7 +162,7 @@
           "close"
         ]
       },
-      "prop": "chest"
+      "prop": "jar"
     }
   ],
   "est_sec": 33.0,

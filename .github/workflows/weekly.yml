@@ -19,6 +19,10 @@ on:
     - cron: "30 * * * *"   # каждый час: лёгкая проверка ворот (job check, ~10 с); после сброса лимита Claude прогон стартует сам в ближайшие 30–60 минут
   workflow_dispatch:
     inputs:
+      trial:
+        description: "Пробная партия: столько сценариев на канал (пусто — обычный прогон)"
+        required: false
+        default: ""
       channel:
         description: "Код канала (папка в channels/), например it. Пусто — все включённые каналы"
         type: string
@@ -195,6 +199,7 @@ jobs:
         timeout-minutes: 150   # до 5 партий по 8 минут на канал и запас
         env:
           CHANNELS: ${{ steps.gate.outputs.channels }}
+          WEEKLY_TRIAL: ${{ inputs.trial }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # только чтение статистики своих роликов (scripts/performance.py); пусто — обучение на данных пропускается; claude этот ключ не получает
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}

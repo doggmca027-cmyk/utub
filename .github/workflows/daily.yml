@@ -377,6 +377,9 @@ jobs:
           YT_REFRESH_TOKEN_GM: ${{ secrets.YT_REFRESH_TOKEN_GM }}
           YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
           YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # выбор лучшей из двух обложек (scripts/thumbs.py)
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
           python3 -m pip install -q pyyaml >/dev/null 2>&1 || true
           python3 scripts/refresh_stats.py    # YouTube Analytics всех каналов (досмотр, engagedViews, подписки) — до расчёта интереса

@@ -380,6 +380,7 @@ jobs:
         run: |
           python3 -m pip install -q pyyaml >/dev/null 2>&1 || true
           python3 scripts/refresh_stats.py    # YouTube Analytics всех каналов (досмотр, engagedViews, подписки) — до расчёта интереса
+          YT_THUMBS=1 python3 scripts/thumbs.py || true   # обложки прямым thumbnails.set (кадр из data/thumbs)
           python3 scripts/quality.py         # базовая линия и качество роликов (config/quality_baseline.json)
           python3 scripts/format_weights.py   # изменения весов — в docs/learning/<канал>.md
           python3 scripts/cloud_digest.py     # сводка по каналам — в docs/STATUS.md

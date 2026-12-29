@@ -1,0 +1,174 @@
+{
+  "id": "crumb-48",
+  "title": "What If You Plant A Sprinkle",
+  "hook": "What grows from this?",
+  "hook_prop": "bag",
+  "hook_object": "biscotti",
+  "background": "living_room",
+  "made_for_kids": false,
+  "show": null,
+  "holders": [],
+  "description": "Cookie science has one weak spot.\n#cookies #animation #funny",
+  "first_comment": "What would you plant?",
+  "setup_beat": 3,
+  "loop_bridge_end": "What grows from a sprinkle?",
+  "family": "crumb_dialogue",
+  "beats": [
+    {
+      "who": "biscotti",
+      "emotion": "sly",
+      "say": "What grows from a sprinkle?",
+      "action": {
+        "see": "a sprinkle in soil",
+        "do": [
+          "close"
+        ]
+      },
+      "prop": "bag"
+    },
+    {
+      "who": "crumb",
+      "emotion": "joy",
+      "say": "Plant a chip, get chips.",
+      "action": {
+        "see": "chip bush grows",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "biscotti",
+      "emotion": "surprise",
+      "say": "Plant a coin, get money?",
+      "action": {
+        "see": "coin tree grows",
+        "do": [
+          "zoom"
+        ]
+      },
+      "prop": "coin",
+      "turn": true
+    },
+    {
+      "who": "crumb",
+      "emotion": "joy",
+      "say": "Exactly. Science always works.",
+      "action": {
+        "see": "crumb nods",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "biscotti",
+      "emotion": "sly",
+      "say": "So what does a sprinkle grow?",
+      "action": {
+        "see": "digging",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "surprise",
+      "say": "A tiny cloud is coming up!",
+      "action": {
+        "see": "a small cloud",
+        "do": [
+          "shake"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "biscotti",
+      "emotion": "joy",
+      "say": "It sprinkles. Get it!",
+      "action": {
+        "see": "colorful rain",
+        "do": [
+          "zoom"
+        ]
+      },
+      "reveal": true
+    },
+    {
+      "who": "crumb",
+      "emotion": "fear",
+      "say": "It is raining on my couch!",
+      "action": {
+        "see": "couch buried",
+        "do": [
+          "shake"
+        ]
+      }
+    },
+    {
+      "who": "biscotti",
+      "emotion": "sly",
+      "say": "Do not plant the thunder cookie.",
+      "action": {
+        "see": "biscotti whispers",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "sweat",
+      "say": "Too late. I planted two.",
+      "action": {
+        "see": "two dark clouds",
+        "do": [
+          "zoom"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "biscotti",
+      "emotion": "surprise",
+      "say": "Why did you plant two?",
+      "action": {
+        "see": "lightning",
+        "do": [
+          "shake"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "love",
+      "say": "They looked lonely with one.",
+      "action": {
+        "see": "crumb hugs cloud",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "biscotti",
+      "emotion": "sly",
+      "say": "What grows from a sprinkle?",
+      "action": {
+        "see": "a sprinkle in soil",
+        "do": [
+          "close"
+        ]
+      },
+      "prop": "bag"
+    }
+  ],
+  "est_sec": 33.0,
+  "goal": "Biscotti plants a sprinkle",
+  "surprise": "One planted sprinkle grows a rain cloud, and two grow a storm.",
+  "aftermath": "They looked lonely with one.",
+  "formula": "formula_duckcfilms_nds8a--fukw",
+  "formula_family": "formula_duckcfilms"
+}

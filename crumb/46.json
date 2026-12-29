@@ -1,0 +1,174 @@
+{
+  "id": "crumb-46",
+  "title": "Never Pick Up A Lucky Coin",
+  "hook": "Why is it following me?",
+  "hook_prop": "coin",
+  "hook_object": "chip",
+  "background": "living_room",
+  "made_for_kids": false,
+  "show": null,
+  "holders": [],
+  "description": "Free money is never free.\n#cookies #animation #funny",
+  "first_comment": "Would you keep the coin?",
+  "setup_beat": 3,
+  "loop_bridge_end": "This coin keeps following me!",
+  "family": "crumb_dialogue",
+  "beats": [
+    {
+      "who": "chip",
+      "emotion": "surprise",
+      "say": "This coin keeps following me!",
+      "action": {
+        "see": "a coin rolls",
+        "do": [
+          "close"
+        ]
+      },
+      "prop": "coin"
+    },
+    {
+      "who": "crumb",
+      "emotion": "sly",
+      "say": "Did you pick it up first?",
+      "action": {
+        "see": "coin on table",
+        "do": [
+          "zoom"
+        ]
+      },
+      "prop": "coin"
+    },
+    {
+      "who": "chip",
+      "emotion": "joy",
+      "say": "Of course! Free money, baby!",
+      "action": {
+        "see": "chip hugs coin",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "fear",
+      "say": "Look. It has tiny teeth.",
+      "action": {
+        "see": "coin grows teeth",
+        "do": [
+          "shake"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "chip",
+      "emotion": "anger",
+      "say": "My coin is biting me!",
+      "action": {
+        "see": "coin jumps",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "sweat",
+      "say": "It wants rent per step.",
+      "action": {
+        "see": "crumb counts",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "chip",
+      "emotion": "sad",
+      "say": "I walked five hundred steps.",
+      "action": {
+        "see": "chip sinks",
+        "do": [
+          "zoom"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "chip",
+      "emotion": "sly",
+      "say": "Fine. I will walk backwards.",
+      "action": {
+        "see": "chip backs away",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "surprise",
+      "say": "Wait, now it pays you!",
+      "action": {
+        "see": "coins fall",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "chip",
+      "emotion": "joy",
+      "say": "Backwards all day, every day!",
+      "action": {
+        "see": "coin pile",
+        "do": [
+          "zoom"
+        ]
+      },
+      "turn": true,
+      "reveal": true
+    },
+    {
+      "who": "crumb",
+      "emotion": "sly",
+      "say": "Careful. Behind you is stairs.",
+      "action": {
+        "see": "stairs",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "chip",
+      "emotion": "surprise",
+      "say": "Who put those there?",
+      "action": {
+        "see": "chip falls",
+        "do": [
+          "shake"
+        ]
+      }
+    },
+    {
+      "who": "chip",
+      "emotion": "surprise",
+      "say": "This coin keeps following me!",
+      "action": {
+        "see": "a coin rolls",
+        "do": [
+          "close"
+        ]
+      },
+      "prop": "coin"
+    }
+  ],
+  "est_sec": 33.0,
+  "goal": "Chip wants to keep a free coin",
+  "surprise": "The coin charges rent for every step",
+  "aftermath": "Backwards pays, but the stairs are waiting behind.",
+  "formula": "formula_pixeldeskmates_oe27R0T8WKw",
+  "formula_family": "formula_pixeldeskmates"
+}

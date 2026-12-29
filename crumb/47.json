@@ -1,0 +1,174 @@
+{
+  "id": "crumb-47",
+  "title": "Never Snooze A Cookie Alarm",
+  "hook": "Why is the clock angry?",
+  "hook_prop": "clock",
+  "hook_object": "crumb",
+  "background": "living_room",
+  "made_for_kids": false,
+  "show": null,
+  "holders": [],
+  "description": "Five more minutes has a price.\n#cookies #animation #funny",
+  "first_comment": "How many times do you snooze?",
+  "setup_beat": 3,
+  "loop_bridge_end": "Your alarm clock is furious!",
+  "family": "crumb_dialogue",
+  "beats": [
+    {
+      "who": "choc",
+      "emotion": "surprise",
+      "say": "Your alarm clock is furious!",
+      "action": {
+        "see": "a clock shakes",
+        "do": [
+          "shake"
+        ]
+      },
+      "prop": "clock"
+    },
+    {
+      "who": "crumb",
+      "emotion": "love",
+      "say": "Five more minutes, please.",
+      "action": {
+        "see": "crumb dozes",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "choc",
+      "emotion": "sly",
+      "say": "Every snooze costs one day.",
+      "action": {
+        "see": "calendar flips",
+        "do": [
+          "zoom"
+        ]
+      },
+      "prop": "clock"
+    },
+    {
+      "who": "crumb",
+      "emotion": "surprise",
+      "say": "You mean one whole day?",
+      "action": {
+        "see": "crumb wakes",
+        "do": [
+          "zoom"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "choc",
+      "emotion": "joy",
+      "say": "You pressed it nine times.",
+      "action": {
+        "see": "clock counts",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "fear",
+      "say": "Then I missed my birthday!",
+      "action": {
+        "see": "cake appears",
+        "do": [
+          "shake"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "choc",
+      "emotion": "sly",
+      "say": "Don't worry. I enjoyed it.",
+      "action": {
+        "see": "choc smiles",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "anger",
+      "say": "You ate my birthday cake?",
+      "action": {
+        "see": "empty plate",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "choc",
+      "emotion": "surprise",
+      "say": "It was going to go stale!",
+      "action": {
+        "see": "choc backs off",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "sly",
+      "say": "Then I will snooze you.",
+      "action": {
+        "see": "crumb grabs clock",
+        "do": [
+          "close"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "choc",
+      "emotion": "surprise",
+      "say": "I suddenly feel very sleepy.",
+      "action": {
+        "see": "choc yawns",
+        "do": [
+          "zoom"
+        ]
+      },
+      "reveal": true
+    },
+    {
+      "who": "crumb",
+      "emotion": "joy",
+      "say": "See you next year, buddy!",
+      "action": {
+        "see": "clock rings",
+        "do": [
+          "shake"
+        ]
+      }
+    },
+    {
+      "who": "choc",
+      "emotion": "surprise",
+      "say": "Your alarm clock is furious!",
+      "action": {
+        "see": "a clock shakes",
+        "do": [
+          "shake"
+        ]
+      },
+      "prop": "clock"
+    }
+  ],
+  "est_sec": 33.0,
+  "goal": "Crumb wants five more minutes",
+  "surprise": "Each snooze adds a day",
+  "aftermath": "See you next year, buddy!",
+  "formula": "formula_tycular_1TP2HQbOP00",
+  "formula_family": "formula_tycular"
+}

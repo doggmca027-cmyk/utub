@@ -1,0 +1,175 @@
+{
+  "id": "crumb-49",
+  "title": "My Big Dream Is Under This Rock",
+  "hook": "One day I will dig.",
+  "hook_prop": "pickaxe",
+  "hook_object": "chip",
+  "background": "mine",
+  "made_for_kids": false,
+  "show": null,
+  "holders": [],
+  "description": "Big speeches, small treasure.\n#cookies #animation #funny",
+  "first_comment": "What is your big dream?",
+  "setup_beat": 3,
+  "loop_bridge_end": "Today I chase my dream.",
+  "family": "crumb_dialogue",
+  "beats": [
+    {
+      "who": "chip",
+      "emotion": "joy",
+      "say": "Today I chase my dream.",
+      "action": {
+        "see": "chip raises pickaxe",
+        "do": [
+          "close"
+        ]
+      },
+      "prop": "pickaxe"
+    },
+    {
+      "who": "choc",
+      "emotion": "surprise",
+      "say": "The one you talk about daily?",
+      "action": {
+        "see": "choc watches",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "chip",
+      "emotion": "sly",
+      "say": "They laughed. I kept digging.",
+      "action": {
+        "see": "rocks fly",
+        "do": [
+          "shake"
+        ]
+      },
+      "prop": "pickaxe"
+    },
+    {
+      "who": "choc",
+      "emotion": "joy",
+      "say": "Nobody laughed. You woke everyone.",
+      "action": {
+        "see": "choc yawns",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "chip",
+      "emotion": "anger",
+      "say": "A hero never stops digging!",
+      "action": {
+        "see": "deep hole",
+        "do": [
+          "zoom"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "choc",
+      "emotion": "surprise",
+      "say": "Something is glowing down there!",
+      "action": {
+        "see": "golden light",
+        "do": [
+          "shake"
+        ]
+      }
+    },
+    {
+      "who": "chip",
+      "emotion": "love",
+      "say": "My dream. I found you.",
+      "action": {
+        "see": "chip lifts chest",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "choc",
+      "emotion": "sly",
+      "say": "Open it, legend. Go ahead.",
+      "action": {
+        "see": "lid creaks",
+        "do": [
+          "close"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "chip",
+      "emotion": "surprise",
+      "say": "It is one stale crumb.",
+      "action": {
+        "see": "tiny crumb inside",
+        "do": [
+          "zoom"
+        ]
+      },
+      "prop": "chest",
+      "reveal": true
+    },
+    {
+      "who": "choc",
+      "emotion": "joy",
+      "say": "Was that the whole dream?",
+      "action": {
+        "see": "choc laughs",
+        "do": [
+          "shake"
+        ]
+      }
+    },
+    {
+      "who": "chip",
+      "emotion": "sad",
+      "say": "It was bigger in my head.",
+      "action": {
+        "see": "chip sits",
+        "do": [
+          "zoom"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "chip",
+      "emotion": "sly",
+      "say": "Tomorrow I dream two crumbs.",
+      "action": {
+        "see": "chip digs again",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "chip",
+      "emotion": "joy",
+      "say": "Today I chase my dream.",
+      "action": {
+        "see": "chip raises pickaxe",
+        "do": [
+          "close"
+        ]
+      },
+      "prop": "pickaxe"
+    }
+  ],
+  "est_sec": 33.0,
+  "goal": "Chip digs for the dream of a lifetime",
+  "surprise": "The dream is a single old crumb",
+  "aftermath": "Tomorrow I dream two crumbs.",
+  "formula": "formula_isaactaylor12_KNaOpIyU6-Y",
+  "formula_family": "formula_isaactaylor12"
+}

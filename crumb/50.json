@@ -1,0 +1,174 @@
+{
+  "id": "crumb-50",
+  "title": "The Smallest Cookie Opens The Jar",
+  "hook": "Nobody can open it.",
+  "hook_prop": "chest",
+  "hook_object": "choc",
+  "background": "living_room",
+  "made_for_kids": false,
+  "show": null,
+  "holders": [],
+  "description": "Never judge a cookie by its size.\n#cookies #animation #funny",
+  "first_comment": "Who is the small hero in your family?",
+  "setup_beat": 3,
+  "loop_bridge_end": "Nobody can open this jar!",
+  "family": "crumb_dialogue",
+  "beats": [
+    {
+      "who": "choc",
+      "emotion": "surprise",
+      "say": "Nobody can open this jar!",
+      "action": {
+        "see": "a giant jar",
+        "do": [
+          "close"
+        ]
+      },
+      "prop": "chest"
+    },
+    {
+      "who": "chip",
+      "emotion": "anger",
+      "say": "Step back. I am strong.",
+      "action": {
+        "see": "chip pulls lid",
+        "do": [
+          "shake"
+        ]
+      },
+      "prop": "chest"
+    },
+    {
+      "who": "choc",
+      "emotion": "sly",
+      "say": "You pulled for an hour.",
+      "action": {
+        "see": "clock spins",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "joy",
+      "say": "Can I try it, please?",
+      "action": {
+        "see": "tiny crumb waves",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "chip",
+      "emotion": "joy",
+      "say": "You are smaller than the lid!",
+      "action": {
+        "see": "chip laughs",
+        "do": [
+          "zoom"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "sly",
+      "say": "Watch me. Very carefully.",
+      "action": {
+        "see": "crumb climbs jar",
+        "do": [
+          "zoom"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "choc",
+      "emotion": "surprise",
+      "say": "Is that a tiny knock?",
+      "action": {
+        "see": "knock knock",
+        "do": [
+          "shake"
+        ]
+      }
+    },
+    {
+      "who": "crumb",
+      "emotion": "love",
+      "say": "Dear jar, please open.",
+      "action": {
+        "see": "crumb bows",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "choc",
+      "emotion": "joy",
+      "say": "The lid just said welcome!",
+      "action": {
+        "see": "jar opens",
+        "do": [
+          "zoom"
+        ]
+      },
+      "prop": "chest",
+      "reveal": true
+    },
+    {
+      "who": "chip",
+      "emotion": "sad",
+      "say": "I never thought to ask.",
+      "action": {
+        "see": "chip droops",
+        "do": [
+          "zoom"
+        ]
+      },
+      "turn": true
+    },
+    {
+      "who": "crumb",
+      "emotion": "sly",
+      "say": "Manners weigh more than muscles.",
+      "action": {
+        "see": "crumb eats cookie",
+        "do": [
+          "close"
+        ]
+      }
+    },
+    {
+      "who": "chip",
+      "emotion": "anger",
+      "say": "Dear crumb, please share that!",
+      "action": {
+        "see": "chip begs",
+        "do": [
+          "shake"
+        ]
+      }
+    },
+    {
+      "who": "choc",
+      "emotion": "surprise",
+      "say": "Nobody can open this jar!",
+      "action": {
+        "see": "a giant jar",
+        "do": [
+          "close"
+        ]
+      },
+      "prop": "chest"
+    }
+  ],
+  "est_sec": 33.0,
+  "goal": "Everyone tries to open the jar",
+  "surprise": "Crumb only had to ask politely",
+  "aftermath": "Dear crumb, please share that!",
+  "formula": "formula_thestatuschannelc5e_tJ6mHl3IzT4",
+  "formula_family": "formula_thestatuschannelc5e"
+}

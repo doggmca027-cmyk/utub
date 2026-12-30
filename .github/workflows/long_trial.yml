@@ -96,6 +96,10 @@ jobs:
       - name: Python-пакеты Long
         run: pip install -r requirements-long.txt
 
+      - name: CLIP — бесплатная проверка клипов (только в раннере)
+        continue-on-error: true
+        run: pip install torch==2.6.0 torchvision==0.21.0 open_clip_torch==2.30.0 --extra-index-url https://download.pytorch.org/whl/cpu
+
       # Быстрая проверка озвучки до тяжёлой работы: edge-tts с раннера (если Microsoft не отвечает — прогон останавливается сразу, а не через 15 минут)
       - name: Проверка озвучки edge-tts (одна фраза)
         run: |

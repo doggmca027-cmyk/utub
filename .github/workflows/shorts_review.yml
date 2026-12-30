@@ -9,6 +9,10 @@ on:
         description: "Сколько роликов на канал"
         type: string
         default: "2"
+      from_run:
+        description: "Калибровка анализатора: номер прошлого прогона, на чьих видео проверить (без рендера)"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -28,6 +32,7 @@ defaults:
 
 jobs:
   render:
+    if: inputs.from_run == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -141,3 +146,64 @@ jobs:
           path: out/art/review/shorts_review.zip
           if-no-files-found: warn
           retention-days: 7
+
+  # Калибровка анализатора по оценкам владельца (п.11Б) на видео прошлого прогона.
+  calibrate:
+    if: inputs.from_run != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Код
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Расшифровать репозиторий
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0 pyyaml
+          echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Видео прошлого прогона
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FROM: ${{ inputs.from_run }}
+        run: |
+          [[ "$FROM" =~ ^[0-9]+$ ]] || { echo "номер прогона должен быть числом"; exit 1; }
+          gh run download "$FROM" --pattern 'shorts-review-*' -D "$RUNNER_TEMP/packs"
+
+      - name: Калибровка
+        env:
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          "$RC_PY" scripts/calibrate.py "$RUNNER_TEMP/packs"
+
+      - name: Зашифрованные карточки
+        if: always()
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          mkdir -p out/art/sheet
+          for f in out/review_pack/calibration.md out/review_pack/*/*.json logs/llm_providers.log; do
+            [ -f "$f" ] || continue
+            "$RC_PY" scripts/repo_crypt.py clean "$f" < "$f" > "out/art/sheet/$(basename "$(dirname "$f")")__$(basename "$f").enc"
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: calibration-${{ github.run_id }}
+          path: out/art/sheet/*.enc
+          if-no-files-found: warn
+          retention-days: 3

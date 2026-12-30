@@ -237,6 +237,7 @@ jobs:
           python3 scripts/quiet.py smoke_long_stock -- python scripts/test_long_stock_check.py
           python3 scripts/quiet.py smoke_shot_plan -- python scripts/test_shot_plan.py
           python3 scripts/quiet.py smoke_analyzer -- python scripts/test_analyzer.py
+          python3 scripts/quiet.py smoke_ref_analysis -- python scripts/test_ref_analysis.py
           python3 scripts/quiet.py smoke_cover_scenes -- python scripts/test_cover_scenes.py
 
       # Тесты шифрования на Linux. Без файла ключа проекта: тесты делают временные репозитории со своими ключами.

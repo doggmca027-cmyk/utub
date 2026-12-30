@@ -58,7 +58,7 @@ jobs:
   build:
     strategy:
       fail-fast: false   # сбой одного канала не отменяет остальные
-      max-parallel: 2    # лимиты писателя и Gemini общие на все каналы
+      max-parallel: 4    # лимиты писателя и Gemini общие на все каналы
       matrix:
         channel: ${{ fromJSON(inputs.channel == 'all' && '["it","ases","us","as"]' || format('["{0}"]', inputs.channel)) }}
     runs-on: ubuntu-24.04
@@ -170,12 +170,15 @@ jobs:
         continue-on-error: true
         env:
           CHANNEL: ${{ matrix.channel }}
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
         run: |
           grep -h "запросов к Pixabay" out/logs/longtrial.log | tail -1 || true
-          sheet="docs/audit_frames/long_${CHANNEL}.jpg"
-          if [ ! -f "$sheet" ]; then echo "листа кадров нет"; exit 0; fi
           mkdir -p out/art/sheet
-          "$RC_PY" scripts/repo_crypt.py clean "$sheet" < "$sheet" > "out/art/sheet/long_${CHANNEL}.jpg.enc"
+          # лист кадров, отчёт и хвост журналов — только шифртекстом (ключ репозитория): читаются локально, в публичном журнале их нет
+          for f in "docs/audit_frames/long_${CHANNEL}.jpg" out/report_long.md out/logs/longtrial.log; do
+            [ -f "$f" ] || continue
+            "$RC_PY" scripts/repo_crypt.py clean "$f" < "$f" > "out/art/sheet/${CHANNEL}__$(basename "$f").enc"
+          done
 
       - name: Артефакт — лист кадров (шифртекст)
         if: always()

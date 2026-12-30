@@ -104,6 +104,26 @@ jobs:
           [[ "$PER" =~ ^[1-9]$ ]] || PER=2
           python scripts/quiet.py review -- python scripts/render_review.py --per "$PER" --channel "$CHANNEL"
 
+      # В журнал — только цифры (канал, номер, секунды, оценка); листы кадров и карточки анализатора — зашифрованы ключом репозитория.
+      - name: Цифры и зашифрованные листы кадров
+        if: always()
+        continue-on-error: true
+        run: |
+          cat out/review_pack/index.md || echo "сводки нет"
+          mkdir -p out/art/sheet
+          for f in out/review_pack/*/*.jpg out/review_pack/*/*.json; do
+            [ -f "$f" ] || continue
+            "$RC_PY" scripts/repo_crypt.py clean "$f" < "$f" > "out/art/sheet/$(basename "$(dirname "$f")")__$(basename "$f").enc"
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: review-sheet-${{ matrix.channel }}-${{ github.run_id }}
+          path: out/art/sheet/*.enc
+          if-no-files-found: warn
+          retention-days: 3
+
       - name: Упаковать под паролем
         if: always()
         env:

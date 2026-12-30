@@ -108,6 +108,8 @@ jobs:
       - name: Цифры и зашифрованные листы кадров
         if: always()
         continue-on-error: true
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
         run: |
           cat out/review_pack/index.md || echo "сводки нет"
           mkdir -p out/art/sheet

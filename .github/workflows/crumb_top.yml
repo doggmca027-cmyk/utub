@@ -5,6 +5,9 @@ name: crumb-top
 on:
   schedule:
     - cron: "17 6 * * 6"
+  push:  # проверка из dev/batch (без отправки): правка этого файла-метки
+    branches: [dev/batch]
+    paths: [config/crumb_top_run.txt]
   workflow_dispatch:
     inputs:
       publish:
@@ -31,7 +34,7 @@ defaults:
 jobs:
   crumb_top:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 340
     steps:
       - name: Получить репозиторий
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

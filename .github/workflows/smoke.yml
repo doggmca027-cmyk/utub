@@ -236,6 +236,7 @@ jobs:
           python3 scripts/quiet.py smoke_long_manual -- python scripts/test_long_manual.py
           python3 scripts/quiet.py smoke_long_stock -- python scripts/test_long_stock_check.py
           python3 scripts/quiet.py smoke_shot_plan -- python scripts/test_shot_plan.py
+          python3 scripts/quiet.py smoke_viewer -- python scripts/test_viewer.py
           python3 scripts/quiet.py smoke_analyzer -- python scripts/test_analyzer.py
           python3 scripts/quiet.py smoke_ref_analysis -- python scripts/test_ref_analysis.py
           python3 scripts/quiet.py smoke_plan_check -- python scripts/test_plan_check.py

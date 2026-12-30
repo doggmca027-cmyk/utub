@@ -84,6 +84,18 @@ jobs:
           python3 scripts/quiet.py long_cards -- python3 scripts/long_formulas.py
           python3 scripts/quiet.py cards_report -- python3 scripts/cards.py report
 
+      # 31.12: анализатор v2 — наборы «наши» и «конкуренты», измерения (до 30 роликов в сутки), модель и проверка на отложенных.
+      - name: Анализатор v2 (наборы и модель)
+        if: always() && steps.unlock.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 scripts/quiet.py viewer -- python3 scripts/viewer.py collect
+          python3 scripts/quiet.py viewer_model -- python3 scripts/viewer.py train
+
       # Квота и найденные образцы сохраняются и при сбое писателя.
       - name: Сохранить data/formulas (в git всё шифруется)
         if: always() && steps.unlock.outcome == 'success'
@@ -98,6 +110,8 @@ jobs:
           if [ -d config/source_pool ]; then git add -A -- config/source_pool; fi
           if [ -d config/formulas ]; then git add -A -- config/formulas; fi
           git add -A -- docs/STATUS.md
+          if [ -d data/viewer ]; then git add -A -- data/viewer; fi
+          if [ -f docs/viewer_report.md ]; then git add -A -- docs/viewer_report.md; fi
           for f in config/source_queries.json config/source_stoplist.json data/formula_sources.json; do if [ -f "$f" ]; then git add -A -- "$f"; fi; done
           if [ -d data/llm_keys ]; then git add -A -- data/llm_keys; fi
           if git diff --cached --quiet; then

@@ -5,9 +5,6 @@ name: crumb-top
 on:
   schedule:
     - cron: "17 6 * * 6"
-  push:  # проверка из dev/batch (без отправки): правка этого файла-метки
-    branches: [dev/batch]
-    paths: [config/crumb_top_run.txt]
   workflow_dispatch:
     inputs:
       publish:

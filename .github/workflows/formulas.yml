@@ -97,7 +97,6 @@ jobs:
           git add -A -- data/formulas
           if [ -d config/source_pool ]; then git add -A -- config/source_pool; fi
           if [ -d config/formulas ]; then git add -A -- config/formulas; fi
-          if [ -d config/formulas_long ]; then git add -A -- config/formulas_long; fi
           git add -A -- docs/STATUS.md
           for f in config/source_queries.json config/source_stoplist.json data/formula_sources.json; do if [ -f "$f" ]; then git add -A -- "$f"; fi; done
           if [ -d data/llm_keys ]; then git add -A -- data/llm_keys; fi

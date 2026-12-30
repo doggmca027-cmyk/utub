@@ -28,6 +28,11 @@ on:
         required: true
         default: false
         type: boolean
+      scripted:
+        description: "Сценарий из config/long_scripts/<канал>.json (писатель в лимите)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write  # только строка о прогоне в docs/STATUS.md (scripts/status_line.py)
@@ -131,11 +136,13 @@ jobs:
           CHANNEL: ${{ inputs.channel }}
           UPLOAD: ${{ inputs.upload }}
           SHORT: ${{ inputs.short }}
+          SCRIPTED: ${{ inputs.scripted }}
         run: |
           mkdir -p out
           args=("$CHANNEL")
           if [ "$UPLOAD" != "true" ]; then args+=(--no-upload); fi
           if [ "$SHORT" = "true" ]; then args+=(--short); fi
+          if [ "$SCRIPTED" = "true" ]; then args+=(--scripted); fi
           python scripts/quiet.py longtrial -- python scripts/long_trial.py "${args[@]}"
 
       # Журнал провайдеров текста: только время, метка, роль, провайдер, модель, ok/fail и код ответа — тем и текстов в нём нет

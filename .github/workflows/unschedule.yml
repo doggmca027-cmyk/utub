@@ -13,6 +13,10 @@ on:
         description: "crumb: снимать загруженное раньше (ISO UTC, например 2026-12-28T00:00:00Z); пусто — из config/safety.json"
         type: string
         default: ""
+      ids:
+        description: "Снять именно эти записи (через запятую); скрипт берётся из ветки запуска"
+        type: string
+        default: ""
 
 concurrency:
   group: daily-publish
@@ -81,12 +85,21 @@ jobs:
           YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
           YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
           YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+          IDS: ${{ inputs.ids }}
           UPLOAD_POST_API_KEY: ${{ inputs.mode == 'apply' && secrets.UPLOAD_POST_API_KEY || '' }}
           MODE: ${{ inputs.mode }}
           BEFORE: ${{ inputs.before }}
         run: |
           args=()
           if [ "$MODE" = "apply" ]; then args+=(--apply); fi
+          if [ -n "$IDS" ]; then
+            git fetch -q --depth=1 origin "$GITHUB_REF_NAME"
+            git cat-file --filters FETCH_HEAD:scripts/unschedule_ids.py > "$RUNNER_TEMP/unschedule_ids.py"
+            python "$RUNNER_TEMP/unschedule_ids.py" --ids "$IDS" "${args[@]}"
+            exit $?
+          fi
           if [ -n "$BEFORE" ]; then args+=(--before "$BEFORE"); fi
           python scripts/unschedule.py "${args[@]}"
 

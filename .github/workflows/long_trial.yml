@@ -18,6 +18,7 @@ on:
           - it
           - as
           - ases
+          - all
       upload:
         description: "Загрузить приватно без даты (false — только собрать и проверить)"
         required: true
@@ -55,6 +56,11 @@ defaults:
 
 jobs:
   build:
+    strategy:
+      fail-fast: false   # сбой одного канала не отменяет остальные
+      max-parallel: 2    # лимиты писателя и Gemini общие на все каналы
+      matrix:
+        channel: ${{ fromJSON(inputs.channel == 'all' && '["it","ases","us","as"]' || format('["{0}"]', inputs.channel)) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     steps:
@@ -112,6 +118,14 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: python3 scripts/long_sources_check.py
 
+      # Скачанный сток и ответы проверки клипов переживают прогон: второй раз не качаем и не спрашиваем (клипы — открытые, Pixabay)
+      - name: Кэш стока
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/long/cache/footage
+          key: long-footage-${{ matrix.channel }}-${{ github.run_id }}
+          restore-keys: long-footage-${{ matrix.channel }}-
+
       # Запасной автор: Claude (только если Gemini и OpenRouter не ответили; цепочка scripts/llm_chain.py)
       - name: Claude Code CLI (запасной автор)
         run: |
@@ -133,7 +147,7 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           UPLOAD_POST_API_KEY: ${{ inputs.upload && secrets.UPLOAD_POST_API_KEY || '' }}
           PYTHONUNBUFFERED: "1"
-          CHANNEL: ${{ inputs.channel }}
+          CHANNEL: ${{ matrix.channel }}
           UPLOAD: ${{ inputs.upload }}
           SHORT: ${{ inputs.short }}
           SCRIPTED: ${{ inputs.scripted }}
@@ -155,7 +169,7 @@ jobs:
         if: always()
         continue-on-error: true
         env:
-          CHANNEL: ${{ inputs.channel }}
+          CHANNEL: ${{ matrix.channel }}
         run: |
           grep -h "запросов к Pixabay" out/logs/longtrial.log | tail -1 || true
           sheet="docs/audit_frames/long_${CHANNEL}.jpg"
@@ -167,7 +181,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: long-sheet-${{ github.run_id }}
+          name: long-sheet-${{ matrix.channel }}-${{ github.run_id }}
           path: out/art/sheet/*.enc
           if-no-files-found: warn
           retention-days: 3
@@ -184,7 +198,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: long-trial-${{ github.run_id }}
+          name: long-trial-${{ matrix.channel }}-${{ github.run_id }}
           path: out/art/long/long_trial.zip
           if-no-files-found: warn
           retention-days: 5

@@ -29,7 +29,11 @@ defaults:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false   # несобравшийся канал не останавливает остальные
+      matrix:
+        channel: [crumb, it, us, as, ases]   # каналы рендерятся одновременно
     steps:
       - name: Код
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -88,16 +92,17 @@ jobs:
         run: python scripts/fetch_models.py
 
       - name: Рендер, анализатор и сверка с планом
-        timeout-minutes: 140
+        timeout-minutes: 60
         env:
           PER: ${{ inputs.per }}
+          CHANNEL: ${{ matrix.channel }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           HF_HUB_OFFLINE: "1"
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"
           [[ "$PER" =~ ^[1-9]$ ]] || PER=2
-          python scripts/quiet.py review -- python scripts/render_review.py --per "$PER"
+          python scripts/quiet.py review -- python scripts/render_review.py --per "$PER" --channel "$CHANNEL"
 
       - name: Упаковать под паролем
         if: always()
@@ -110,7 +115,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: shorts-review-${{ github.run_id }}
+          name: shorts-review-${{ matrix.channel }}-${{ github.run_id }}
           path: out/art/review/shorts_review.zip
           if-no-files-found: warn
           retention-days: 7

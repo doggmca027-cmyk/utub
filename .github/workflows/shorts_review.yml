@@ -113,7 +113,7 @@ jobs:
         run: |
           cat out/review_pack/index.md || echo "сводки нет"
           mkdir -p out/art/sheet
-          for f in out/review_pack/*/*.jpg out/review_pack/*/*.json; do
+          for f in out/review_pack/*/*.jpg out/review_pack/*/*.json out/logs/review.log; do
             [ -f "$f" ] || continue
             "$RC_PY" scripts/repo_crypt.py clean "$f" < "$f" > "out/art/sheet/$(basename "$(dirname "$f")")__$(basename "$f").enc"
           done

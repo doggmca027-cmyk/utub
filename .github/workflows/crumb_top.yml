@@ -49,7 +49,7 @@ jobs:
             exit 1
           fi
           python3 -m venv "$RUNNER_TEMP/rc"
-          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
           "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
           echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
 

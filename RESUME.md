@@ -10,7 +10,10 @@
 - as лестница (out/final_as.mp4, скрипт out/check/final_as.json): убраны обрезанные имена, имя первого соперника, плашка SHORT, финальная карточка ниже головы.
 - Релизы review-* через ручной shorts_review.yml (поле items).
 
+- Экзамен сдан: эталоны 8,5–9 (прогон 52929572716). Отчёт: docs/reports/2026-12-31_noch.md.
+- Кандидаты ≥8: out/us_quiz_final.mp4, out/final_as.mp4, out/final_ases.mp4. it Garda — отбракован.
+
 ## Дальше
-1. Тесты → коммит → git push → smoke; задание refs (all) после сброса квоты.
-2. us (out/check/us_quiz_final.json), as до ≥8 у меня и чекера; затем ases, it, Сардиния, crumb.
-3. data/checker/agreement.csv; утренний отчёт с листами.
+1. Упаковать три кандидата (обложка, описание, out/ready, релиз review); us укоротить с 50 с.
+2. Ещё ролики us, as, ases, it (session-it-2/3: photo_query на каждую подсказку), лонг Сардиния, crumb.
+3. data/checker/agreement.csv по каждому новому ролику.

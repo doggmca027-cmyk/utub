@@ -183,7 +183,8 @@ jobs:
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # ревизор кадров (общий пул llm_chain)
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # только ревизор (crumb_qa); ключ Upload-Post вложенному claude не передаётся
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}   # ревизор (crumb_qa) и чекер; ключ Upload-Post вложенному claude не передаётся
+          CHECKER_GATE: "1"  # crumb отправляет только то, что чекер оценил на 8 и выше
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"
           python3 scripts/quiet.py crumb -- python scripts/crumb_publish.py --publish

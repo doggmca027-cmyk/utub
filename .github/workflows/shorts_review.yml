@@ -17,6 +17,10 @@ on:
         description: "Пакет для внешней проверки: JSON [{channel, script}] — релиз review-* (не шифруется)"
         type: string
         default: ""
+      refs:
+        description: "Строгость чекера на вирусных эталонах: all или id через пробел"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -36,7 +40,7 @@ defaults:
 
 jobs:
   render:
-    if: inputs.from_run == '' && inputs.items == ''
+    if: inputs.from_run == '' && inputs.items == '' && inputs.refs == ''
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     strategy:
@@ -211,6 +215,36 @@ jobs:
           path: out/art/sheet/*.enc
           if-no-files-found: warn
           retention-days: 3
+
+  # Чекер на чужих вирусных эталонах: не должен ставить им ниже порога (владелец 31.12). 1 запрос Gemini на ролик.
+  refs:
+    if: inputs.refs != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Код
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Расшифровать репозиторий
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
+          echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+
+      - name: Библиотеки
+        run: python3 -m pip install --quiet pillow pyyaml
+
+      - name: Эталоны
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REFS: ${{ inputs.refs }}
+        run: |
+          [ "$REFS" = "all" ] && REFS=""
+          [[ -z "$REFS" || "$REFS" =~ ^[A-Za-z0-9_[:space:]-]+$ ]] || { echo "в списке только id роликов"; exit 1; }
+          python3 scripts/checker_refs.py $REFS | tee -a "$GITHUB_STEP_SUMMARY"
 
   # Пакет для независимой проверки (владелец 31.12): пробный рендер → лист кадров и цифры → чекер → релиз GitHub (НЕ шифруется).
   package:

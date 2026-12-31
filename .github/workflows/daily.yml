@@ -1,6 +1,6 @@
 name: daily
 
-# Публикация YouTube Shorts в облаке сразу для ВСЕХ каналов (подробно — docs/GUIDE.md). CLAUDE ЗДЕСЬ НЕ ВЫЗЫВАЕТСЯ: сценарии берутся
+# Публикация YouTube Shorts в облаке сразу для ВСЕХ каналов (подробно — docs/GUIDE.md). Claude здесь только чекер (при CHECKER_GATE=1), сценарии он не пишет: сценарии берутся
 # из очередей data/queue/<канал>/, которые наполняет weekly.yml. Установка делается один раз, ролики — на сегодня и 3 следующих
 # дня каждого канала (по 2 в день). Очередь канала мала — делается сколько есть; ошибка одного канала другие не останавливает.
 # Расписание: два запуска в сутки примерно через 12 часов, не на ровном часу (на ровных GitHub задерживает сильнее). Оба — после
@@ -34,6 +34,10 @@ on:
         default: "3"
       release:
         description: "Разово: id запланированных роликов через запятую, которые владелец удалил в YouTube Studio (облако освободит их слоты). Обычно пусто"
+        type: string
+        default: ""
+      pack:
+        description: "Разово: пакет одобренных сценариев вместо очереди (имя файла из config/packs без .json). Обычно пусто"
         type: string
         default: ""
 
@@ -186,6 +190,27 @@ jobs:
         working-directory: video
         run: npm ci --ignore-scripts --no-audit --no-fund
 
+      # Только при CHECKER_GATE=1: чекер листа кадров — Claude по подписке (та же модель, что сдала экзамен).
+      - name: Claude Code CLI для чекера, доверие папке и хук под pwsh
+        id: checkercli
+        if: steps.gate.outputs.run == 'true' && (vars.CHECKER_GATE == '1' || inputs.pack)
+        run: |
+          npm install -g @anthropic-ai/claude-code@2.1.337
+          python3 scripts/quiet.py trust -- python3 scripts/cloud.py trust
+          sudo tee /usr/local/bin/powershell.exe > /dev/null <<'WRAP'
+          #!/usr/bin/env bash
+          args=()
+          while [ $# -gt 0 ]; do
+            case "$1" in
+              -ExecutionPolicy|-ep|-ex) shift; [ $# -gt 0 ] && shift ;;
+              *) args+=("$1"); shift ;;
+            esac
+          done
+          exec pwsh "${args[@]}"
+          WRAP
+          sudo chmod +x /usr/local/bin/powershell.exe
+          python3 scripts/quiet.py hook-selftest -- python3 scripts/cloud.py hook-selftest
+
       # npm ci стирает node_modules вместе с браузером Remotion: без этого кэша браузер скачивался бы заново каждый прогон.
       # Кэш кладётся ПОСЛЕ npm ci и до «browser ensure»: тогда ensure видит браузер и ничего не качает.
       # Кэши браузера и моделей — явные restore + save СРАЗУ после установки (а не «пост-шаг» в конце): если прогон дальше
@@ -304,14 +329,16 @@ jobs:
           YT_REFRESH_TOKEN_US: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_US || '' }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}  # стоковые клипы в тесте на it (scripts/stock.py)
           HF_HUB_OFFLINE: "1"
-          # шлюз «только через чекер» (переменная CHECKER_GATE=1): лист кадров смотрит бесплатный Gemini; не ответил — не выпускаем
-          CHECKER_GATE: ${{ vars.CHECKER_GATE }}
-          GEMINI_API_KEY: ${{ vars.CHECKER_GATE == '1' && secrets.GEMINI_API_KEY || '' }}
+          # шлюз «только через чекер» (переменная CHECKER_GATE=1): лист кадров смотрит Claude по подписке; не ответил — не выпускаем
+          CHECKER_GATE: ${{ inputs.pack && '1' || vars.CHECKER_GATE }}  # пакет одобренных всегда идёт через чекер
+          PACK: ${{ inputs.pack }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ (vars.CHECKER_GATE == '1' || inputs.pack) && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"   # потоков рендера = ядер раннера
           # после 270 минут новые ролики не начинаются: остальные слоты доделает следующий прогон, ничего не обрывается на загрузке
           args=(--report out/cloud_report.json --max-minutes 270)
-          if [ "$MODE" = "publish" ]; then args+=(--auto-publish); fi
+          if [ "$MODE" = "publish" ] && [ "$CHECKER_GATE" = "1" ]; then args+=(--auto-publish); fi  # без чекера ничего не публикуется
+          if [ -n "$PACK" ]; then args+=(--pack "config/packs/$PACK.json"); fi
           if [[ "$PLAN_DAYS_IN" =~ ^[0-9]+$ ]]; then args+=(--days "$PLAN_DAYS_IN"); fi
           if [[ "$RELEASE_IN" =~ ^[A-Za-z0-9_,\ -]+$ ]]; then args+=(--release "$RELEASE_IN"); fi   # только id роликов: никаких посторонних символов
           python scripts/quiet.py daily -- python scripts/daily.py "${args[@]}"

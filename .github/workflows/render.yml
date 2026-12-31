@@ -7,7 +7,11 @@ on:
       batch:
         description: "Имя пакета из config/render без .json"
         type: string
-        required: true
+        default: ""
+      collect_run:
+        description: "Только собрать вердикты прошлого прогона render (его id), без рендера"
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -23,6 +27,7 @@ defaults:
 
 jobs:
   plan:
+    if: inputs.collect_run == ''
     runs-on: ubuntu-24.04
     outputs:
       jobs: ${{ steps.m.outputs.jobs }}
@@ -138,7 +143,7 @@ jobs:
 
   collect:
     needs: render
-    if: always() && needs.render.result != 'skipped' && github.ref == 'refs/heads/main'
+    if: always() && (needs.render.result != 'skipped' || inputs.collect_run != '') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -157,19 +162,25 @@ jobs:
           env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1 pyzipper==0.4.0
           echo "RC_PY=$RUNNER_TEMP/rc/bin/python" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+      - name: Ключ шифрования файлом (коммиту нужен фильтр)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
       - name: Забрать архивы задач
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -p 'job-*' -D out/jobs
+          COLLECT_RUN: ${{ inputs.collect_run || github.run_id }}
+        run: gh run download "$COLLECT_RUN" -R "$GITHUB_REPOSITORY" -p 'job-*' -D out/jobs
       - name: Вердикты и листы кадров в data/buffer и коммит
         env:
           ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+          COLLECT_RUN: ${{ inputs.collect_run || github.run_id }}
         run: |
           for z in out/jobs/*/job.zip; do "$RC_PY" scripts/artifact_pack.py unpack "$z" "$(dirname "$z")/x"; done
-          python3 scripts/render_job.py collect out/jobs "$GITHUB_RUN_ID"
+          python3 scripts/render_job.py collect out/jobs "$COLLECT_RUN"
           git config user.name shorts-bot
           git config user.email shorts-bot@users.noreply.github.com
           git add -A -- data/buffer
-          git commit -q -m "Буфер: вердикты прогона $GITHUB_RUN_ID"
+          git commit -q -m "Буфер: вердикты прогона $COLLECT_RUN"
           for i in 1 2 3 4 5; do git push && exit 0; git pull --no-rebase --no-edit; sleep 10; done
           exit 1

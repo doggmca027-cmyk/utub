@@ -1,0 +1,251 @@
+{
+ "id": "crumb-63",
+ "title": "Would You Rather: Money Edition",
+ "hook": "Which one do you take?",
+ "background": "living_room",
+ "made_for_kids": false,
+ "hook_object": "chip",
+ "show": null,
+ "holders": [],
+ "series": "Would You Rather",
+ "series_number": 63,
+ "description": "Coin, jar or chest? Pick before time runs out.\n#cookies #animation #wouldyourather",
+ "first_comment": "Coin, jar or chest? Tell us 👇",
+ "delivery": "crumb_dialogue",
+ "card_structure": "story",
+ "card_hook_type": "action",
+ "payoff_at": 0.73,
+ "topic_group": "would you rather",
+ "goal": "Chip wants the best prize",
+ "surprise": "The plain clock beats all the money",
+ "aftermath": "Chip picks time",
+ "setup_beat": 3,
+ "length_group": "short",
+ "loop_bridge_end": "Which one do you take?",
+ "family": "crumb_narrator",
+ "mix": "formula",
+ "est_sec": 35.1,
+ "formula_id": "iKZUA_VBiaI",
+ "formula_source": {
+  "video_id": "iKZUA_VBiaI",
+  "channel_id": "UCogF-tvqyTPQLA_Htaa0lGQ",
+  "views": 2743612
+ },
+ "author": "claude/session",
+ "hook_prop": "coin",
+ "cover_fit": true,
+ "beats": [
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "One giant coin right now?",
+   "action": {
+    "see": "One giant coin right now?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "giant": "coin",
+   "giant_act": "phys_drop",
+   "prop": "coin"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Or a jar filled every day?",
+   "action": {
+    "see": "Or a jar filled every day?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "giant": "jar",
+   "giant_act": "drop",
+   "prop": "jar"
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Every single day?",
+   "action": {
+    "see": "Every single day?",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "Small coins, but forever.",
+   "action": {
+    "see": "Small coins, but forever.",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true,
+   "giant_act": "phys_pour",
+   "giant": "coin"
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "I take the jar.",
+   "action": {
+    "see": "I take the jar.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "giant": "jar",
+   "giant_act": "wiggle",
+   "prop": "jar"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Wait. Or this closed chest?",
+   "action": {
+    "see": "Wait. Or this closed chest?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "giant": "chest",
+   "giant_act": "press",
+   "prop": "chest"
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "What is inside it?",
+   "action": {
+    "see": "What is inside it?",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "Maybe treasure. Maybe nothing.",
+   "action": {
+    "see": "Maybe treasure. Maybe nothing.",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "I have to see it.",
+   "action": {
+    "see": "I have to see it.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Open it and lose the jar.",
+   "action": {
+    "see": "Open it and lose the jar.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Open the chest!",
+   "action": {
+    "see": "Open the chest!",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false,
+   "giant": "chest_open",
+   "giant_act": "wiggle",
+   "prop": "chest_open",
+   "effect": "confetti"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Only a clock was inside.",
+   "action": {
+    "see": "Only a clock was inside.",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true,
+   "giant": "clock",
+   "giant_act": "drop",
+   "prop": "clock",
+   "reveal": true
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "I traded money for time?",
+   "action": {
+    "see": "I traded money for time?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "Time is money, my friend.",
+   "action": {
+    "see": "Time is money, my friend.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "giant": "clock",
+   "giant_act": "wiggle",
+   "prop": "clock"
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Can I swap it back?",
+   "action": {
+    "see": "Can I swap it back?",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false
+  }
+ ],
+ "demand": {
+  "based_on": [
+   "YouTube search suggest: \"would you rather money edition\"",
+   "YouTube search suggest: \"would you rather money game\"",
+   "YouTube search suggest: \"would you rather money\""
+  ]
+ }
+}

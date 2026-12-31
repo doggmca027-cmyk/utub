@@ -1,0 +1,250 @@
+{
+ "id": "crumb-61",
+ "title": "Cookie Court: Who Ate the Tip Jar?",
+ "hook": "Who took the tips?",
+ "background": "living_room",
+ "made_for_kids": false,
+ "hook_object": "chip",
+ "show": null,
+ "holders": [],
+ "series": "Cookie Court",
+ "series_number": 61,
+ "description": "Two cookies, one tip jar. You are the jury.\n#cookies #animation #funny",
+ "first_comment": "Guilty or not? Vote in the comments 👇",
+ "delivery": "crumb_dialogue",
+ "card_structure": "story",
+ "card_hook_type": "action",
+ "payoff_at": 0.8,
+ "topic_group": "cookie court",
+ "goal": "Chip wants the tips back",
+ "surprise": "The judge kept the tips",
+ "aftermath": "The court takes a fee",
+ "setup_beat": 3,
+ "length_group": "short",
+ "loop_bridge_end": "Who took the tips?",
+ "family": "crumb_narrator",
+ "mix": "formula",
+ "est_sec": 35.1,
+ "formula_id": "iKZUA_VBiaI",
+ "formula_source": {
+  "video_id": "iKZUA_VBiaI",
+  "channel_id": "UCogF-tvqyTPQLA_Htaa0lGQ",
+  "views": 2743612
+ },
+ "author": "claude/session",
+ "hook_prop": "jar",
+ "cover_fit": true,
+ "beats": [
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Who emptied my tip jar?",
+   "action": {
+    "see": "Who emptied my tip jar?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "giant": "jar",
+   "giant_act": "phys_drop",
+   "prop": "jar"
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "Not me, I swear.",
+   "action": {
+    "see": "Not me, I swear.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Order in Cookie Court.",
+   "action": {
+    "see": "Order in Cookie Court.",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "The jar was full on Friday.",
+   "action": {
+    "see": "The jar was full on Friday.",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true,
+   "giant": "jar",
+   "giant_act": "wiggle",
+   "prop": "jar"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "I only took one coin.",
+   "action": {
+    "see": "I only took one coin.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "giant": "coin",
+   "giant_act": "phys_roll",
+   "prop": "coin"
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Aha, so you admit it!",
+   "action": {
+    "see": "Aha, so you admit it!",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "effect": "explosion"
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "It was for the court fee.",
+   "action": {
+    "see": "It was for the court fee.",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "Yes, court is not free.",
+   "action": {
+    "see": "Yes, court is not free.",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "You keep the fee in that chest?",
+   "action": {
+    "see": "You keep the fee in that chest?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "giant": "chest",
+   "giant_act": "press",
+   "prop": "chest"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "That chest is private.",
+   "action": {
+    "see": "That chest is private.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "choc",
+   "emotion": "joy",
+   "say": "Judge, your chest is open!",
+   "action": {
+    "see": "Judge, your chest is open!",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false,
+   "giant": "chest_open",
+   "giant_act": "wiggle",
+   "prop": "chest_open"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Nobody look inside.",
+   "action": {
+    "see": "Nobody look inside.",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true,
+   "giant": "chest_open",
+   "giant_act": "drop",
+   "prop": "chest_open"
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "The judge has my tips!",
+   "action": {
+    "see": "The judge has my tips!",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "reveal": true,
+   "effect": "angry"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Case closed. Fee is one coin.",
+   "action": {
+    "see": "Case closed. Fee is one coin.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "giant": "coin",
+   "giant_act": "phys_drop",
+   "prop": "coin"
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "Who do I complain to now?",
+   "action": {
+    "see": "Who do I complain to now?",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false
+  }
+ ],
+ "demand": {
+  "based_on": [
+   "YouTube search suggest: \"cookie court\"",
+   "YouTube search suggest: \"cookie court scene\"",
+   "YouTube search suggest: \"cookie court of justice\""
+  ]
+ }
+}

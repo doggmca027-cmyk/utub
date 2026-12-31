@@ -1,0 +1,244 @@
+{
+ "id": "crumb-62",
+ "title": "Cookie Court: Who Pays for the Cake?",
+ "hook": "Who pays the bill?",
+ "background": "living_room",
+ "made_for_kids": false,
+ "hook_object": "chip",
+ "show": null,
+ "holders": [],
+ "series": "Cookie Court",
+ "series_number": 62,
+ "description": "A birthday cake and no one wants the bill. You decide.\n#cookies #animation #funny",
+ "first_comment": "Who should pay? Vote below 👇",
+ "delivery": "crumb_dialogue",
+ "card_structure": "story",
+ "card_hook_type": "action",
+ "payoff_at": 0.93,
+ "topic_group": "cookie court",
+ "goal": "Choc wants to split the bill",
+ "surprise": "The judge ate the evidence",
+ "aftermath": "Nobody gets cake",
+ "setup_beat": 3,
+ "length_group": "short",
+ "loop_bridge_end": "Who pays the bill?",
+ "family": "crumb_narrator",
+ "mix": "formula",
+ "est_sec": 35.1,
+ "formula_id": "iKZUA_VBiaI",
+ "formula_source": {
+  "video_id": "iKZUA_VBiaI",
+  "channel_id": "UCogF-tvqyTPQLA_Htaa0lGQ",
+  "views": 2743612
+ },
+ "author": "claude/session",
+ "hook_prop": "cake",
+ "cover_fit": true,
+ "beats": [
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "You ordered this giant cake!",
+   "action": {
+    "see": "You ordered this giant cake!",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "giant": "cake",
+   "giant_act": "phys_drop",
+   "prop": "cake"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "But you ate it first.",
+   "action": {
+    "see": "But you ate it first.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Cookie Court is open.",
+   "action": {
+    "see": "Cookie Court is open.",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "That cake costs one coin.",
+   "action": {
+    "see": "That cake costs one coin.",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true,
+   "giant": "coin",
+   "giant_act": "phys_roll",
+   "prop": "coin"
+  },
+  {
+   "who": "choc",
+   "emotion": "joy",
+   "say": "Then split the coin.",
+   "action": {
+    "see": "Then split the coin.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "You cannot split a coin!",
+   "action": {
+    "see": "You cannot split a coin!",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "prop": "coin"
+  },
+  {
+   "who": "choc",
+   "emotion": "sly",
+   "say": "I have no coin anyway.",
+   "action": {
+    "see": "My bag is empty anyway.",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Check the clock. You stalled all day.",
+   "action": {
+    "see": "Check the clock. You stalled all day.",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true,
+   "giant": "clock",
+   "giant_act": "wiggle",
+   "prop": "clock"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "I must taste the evidence.",
+   "action": {
+    "see": "I must taste the evidence.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "choc",
+   "emotion": "surprise",
+   "say": "Judge, not the whole cake!",
+   "action": {
+    "see": "Judge, not the whole cake!",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "giant": "cake",
+   "giant_act": "wiggle",
+   "prop": "cake"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "Delicious evidence.",
+   "action": {
+    "see": "Delicious evidence.",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "The evidence is gone!",
+   "action": {
+    "see": "The evidence is gone!",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true,
+   "effect": "debris"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "No cake, so no crime.",
+   "action": {
+    "see": "No cake, so no crime.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "choc",
+   "emotion": "joy",
+   "say": "So nobody pays?",
+   "action": {
+    "see": "So nobody pays?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "Court fee. One coin each.",
+   "action": {
+    "see": "Court fee. One coin each.",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false,
+   "giant": "coin",
+   "giant_act": "drop",
+   "prop": "coin",
+   "reveal": true
+  }
+ ],
+ "demand": {
+  "based_on": [
+   "YouTube search suggest: \"who pays the bill\"",
+   "YouTube search suggest: \"splitting the bill etiquette\"",
+   "YouTube search suggest: \"splitting the bill\""
+  ]
+ }
+}

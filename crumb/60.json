@@ -1,0 +1,253 @@
+{
+ "id": "crumb-60",
+ "title": "Rent Was One Giant Coin, Until the Tenant Sent a Fee",
+ "hook": "Rent went up again?",
+ "background": "living_room",
+ "made_for_kids": false,
+ "hook_object": "chip",
+ "show": null,
+ "holders": [],
+ "series": "Cookie Rent",
+ "series_number": 60,
+ "description": "The rent is one giant coin. The tenant has a plan.\n#cookies #animation #funny",
+ "first_comment": "Who was right: the landlord or the tenant?",
+ "delivery": "crumb_dialogue",
+ "card_structure": "story",
+ "card_hook_type": "action",
+ "payoff_at": 0.85,
+ "topic_group": "rent",
+ "goal": "Chip wants to keep the rent",
+ "surprise": "The landlord pays the giant coin back to the tenant",
+ "aftermath": "The tenant becomes the landlord",
+ "setup_beat": 3,
+ "beats": [
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Rent is one giant coin?",
+   "action": {
+    "see": "Rent is one giant coin?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "giant": "coin",
+   "giant_act": "press",
+   "prop": "coin"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sly",
+   "say": "It is due by this clock.",
+   "action": {
+    "see": "It is due by this clock.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "giant": "clock",
+   "giant_act": "wiggle",
+   "prop": "clock"
+  },
+  {
+   "who": "chip",
+   "emotion": "sweat",
+   "say": "Your clock is running fast!",
+   "action": {
+    "see": "Your clock is running fast!",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false,
+   "giant": "clock",
+   "giant_act": "drop",
+   "prop": "clock"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "joy",
+   "say": "Tips go in my jar.",
+   "action": {
+    "see": "Tips go in my jar.",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true,
+   "giant": "jar",
+   "giant_act": "drop",
+   "prop": "jar"
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "That jar is bigger than me!",
+   "action": {
+    "see": "That jar is bigger than me!",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "giant": "jar",
+   "giant_act": "wiggle",
+   "prop": "jar"
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "Not today, landlord.",
+   "action": {
+    "see": "Not today, landlord.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "biscotti",
+   "emotion": "anger",
+   "say": "Then you move out.",
+   "action": {
+    "see": "Then you move out.",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "And who pays you then?",
+   "action": {
+    "see": "And who pays you then?",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "I can stay. For a fee.",
+   "action": {
+    "see": "I can stay. For a fee.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "biscotti",
+   "emotion": "fear",
+   "say": "A fee for what?",
+   "action": {
+    "see": "A fee for what?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "For guarding your chest.",
+   "action": {
+    "see": "For guarding your chest.",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": true,
+   "giant": "chest",
+   "giant_act": "press",
+   "prop": "chest"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "surprise",
+   "say": "My chest is wide open!",
+   "action": {
+    "see": "My chest is wide open!",
+    "do": [
+     "flash"
+    ]
+   },
+   "turn": true,
+   "giant": "chest_open",
+   "giant_act": "wiggle",
+   "prop": "chest_open"
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "Empty chest. Easy to guard.",
+   "action": {
+    "see": "Empty chest. Easy to guard.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "giant": "chest_open",
+   "giant_act": "drop",
+   "prop": "chest_open"
+  },
+  {
+   "who": "biscotti",
+   "emotion": "sad",
+   "say": "Fine. Take my giant coin.",
+   "action": {
+    "see": "Fine. Take my giant coin.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "giant": "coin",
+   "giant_act": "roll",
+   "prop": "coin",
+   "reveal": true
+  },
+  {
+   "who": "chip",
+   "emotion": "joy",
+   "say": "Now I am the landlord.",
+   "action": {
+    "see": "Now I am the landlord.",
+    "do": [
+     "shake"
+    ]
+   },
+   "turn": false
+  }
+ ],
+ "length_group": "short",
+ "loop_bridge_end": "And rent is one giant coin?",
+ "family": "crumb_narrator",
+ "mix": "formula",
+ "est_sec": 35.1,
+ "formula_id": "iKZUA_VBiaI",
+ "formula_source": {
+  "video_id": "iKZUA_VBiaI",
+  "channel_id": "UCogF-tvqyTPQLA_Htaa0lGQ",
+  "views": 2743612
+ },
+ "author": "claude/session",
+ "demand": {
+  "based_on": [
+   "YouTube search suggest: \"rent went up again\"",
+   "YouTube search suggest: \"when rent is due\""
+  ]
+ },
+ "hook_prop": "coin",
+ "cover_fit": true
+}

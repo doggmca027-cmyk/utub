@@ -111,26 +111,32 @@
   {
    "who": "biscotti",
    "emotion": "anger",
-   "say": "Then you move out.",
+   "say": "Then take your umbrella.",
    "action": {
-    "see": "Then you move out.",
+    "see": "Then take your umbrella.",
     "do": [
      "shake"
     ]
    },
-   "turn": false
+   "turn": false,
+   "giant": "umbrella",
+   "giant_act": "drop",
+   "prop": "umbrella"
   },
   {
    "who": "chip",
    "emotion": "sly",
-   "say": "And who pays you then?",
+   "say": "In that rain? No way.",
    "action": {
-    "see": "And who pays you then?",
+    "see": "In that rain? No way.",
     "do": [
      "flash"
     ]
    },
-   "turn": true
+   "turn": true,
+   "giant": "cloud",
+   "giant_act": "wiggle",
+   "prop": "cloud"
   },
   {
    "who": "chip",
@@ -174,32 +180,32 @@
   {
    "who": "biscotti",
    "emotion": "surprise",
-   "say": "My chest is wide open!",
+   "say": "My chest is locked.",
    "action": {
-    "see": "My chest is wide open!",
+    "see": "My chest is locked.",
     "do": [
      "flash"
     ]
    },
    "turn": true,
-   "giant": "chest_open",
+   "giant": "chest",
    "giant_act": "wiggle",
-   "prop": "chest_open"
+   "prop": "chest"
   },
   {
    "who": "chip",
    "emotion": "sly",
-   "say": "Empty chest. Easy to guard.",
+   "say": "I have a pickaxe.",
    "action": {
-    "see": "Empty chest. Easy to guard.",
+    "see": "I have a pickaxe.",
     "do": [
      "zoom"
     ]
    },
    "turn": false,
-   "giant": "chest_open",
+   "giant": "pickaxe",
    "giant_act": "drop",
-   "prop": "chest_open"
+   "prop": "pickaxe"
   },
   {
    "who": "biscotti",
@@ -220,14 +226,17 @@
   {
    "who": "chip",
    "emotion": "joy",
-   "say": "Now I am the landlord.",
+   "say": "Your umbrella, new tenant.",
    "action": {
-    "see": "Now I am the landlord.",
+    "see": "Your umbrella, new tenant.",
     "do": [
      "shake"
     ]
    },
-   "turn": false
+   "turn": false,
+   "giant": "umbrella",
+   "giant_act": "wiggle",
+   "prop": "umbrella"
   }
  ],
  "length_group": "short",

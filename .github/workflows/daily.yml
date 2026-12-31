@@ -304,6 +304,9 @@ jobs:
           YT_REFRESH_TOKEN_US: ${{ steps.gate.outputs.mode == 'publish' && secrets.YT_REFRESH_TOKEN_US || '' }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}  # стоковые клипы в тесте на it (scripts/stock.py)
           HF_HUB_OFFLINE: "1"
+          # шлюз «только через чекер» (переменная CHECKER_GATE=1): лист кадров смотрит бесплатный Gemini; не ответил — не выпускаем
+          CHECKER_GATE: ${{ vars.CHECKER_GATE }}
+          GEMINI_API_KEY: ${{ vars.CHECKER_GATE == '1' && secrets.GEMINI_API_KEY || '' }}
         run: |
           export REMOTION_CONCURRENCY="$(nproc)"   # потоков рендера = ядер раннера
           # после 270 минут новые ролики не начинаются: остальные слоты доделает следующий прогон, ничего не обрывается на загрузке

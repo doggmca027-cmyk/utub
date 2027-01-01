@@ -178,7 +178,7 @@
    "turn": false,
    "stage": {
     "move": "jump_back",
-    "icon": "1f3e0",
+    "icon": "1f3e6",
     "zoom": 1.15,
     "flip": true
    }
@@ -286,7 +286,7 @@
    "turn": false,
    "stage": {
     "move": "push",
-    "icon": "coin",
+    "icon": "1f514",
     "zoom": 1.15,
     "flip": false
    }
@@ -322,7 +322,7 @@
    "turn": true,
    "stage": {
     "move": "jump_back",
-    "icon": "1f4b0",
+    "icon": "1f4f1",
     "zoom": 1.15,
     "flip": true
    },
@@ -341,7 +341,7 @@
    "turn": false,
    "stage": {
     "move": "walk",
-    "icon": "coin",
+    "icon": "1f517",
     "zoom": 1.0,
     "flip": false
    }

@@ -2,9 +2,16 @@ name: checker-exam
 # Экзамен чекера на облачном Claude (владелец 31.12): листы кадров из config/exam, ничего не публикует и не коммитит.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "run (экзамен) или stable (5 роликов буфера по 3 раза)"
+        type: choice
+        options: [run, stable]
+        default: run
 
 permissions:
   contents: read
+  actions: read
 
 env:
   PYTHONUTF8: "1"
@@ -65,7 +72,15 @@ jobs:
           sudo chmod +x /usr/local/bin/powershell.exe
           python3 scripts/quiet.py hook-selftest -- python3 scripts/cloud.py hook-selftest
 
+      - name: Ролики для проверки разброса
+        if: inputs.mode == 'stable'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
       - name: Экзамен (брак <= 5, хорошие в пределах ±1 от локальных)
         env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+          MODE: ${{ inputs.mode }}
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-        run: python scripts/checker_exam.py run
+        run: python scripts/checker_exam.py "$MODE"

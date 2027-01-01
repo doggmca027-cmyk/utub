@@ -1,0 +1,356 @@
+{
+ "id": "crumb-70",
+ "title": "The Only Honest Job Interview",
+ "hook": "Why this job?",
+ "background": "office",
+ "made_for_kids": false,
+ "hook_object": "chip",
+ "show": null,
+ "holders": [],
+ "series": "Cookie Office",
+ "series_number": 70,
+ "description": "The Only Honest Job Interview.\n#cookies #animation #money",
+ "first_comment": "Which answer is yours? 👇",
+ "delivery": "crumb_dialogue",
+ "card_structure": "story",
+ "card_hook_type": "question",
+ "payoff_at": 0.85,
+ "topic_group": "work",
+ "goal": "Chip answers honestly",
+ "surprise": "The seller admits it is only for money",
+ "aftermath": "The boss admits the money reason",
+ "setup_beat": 2,
+ "length_group": "short",
+ "loop_bridge_end": "So why this job?",
+ "family": "crumb_narrator",
+ "mix": "formula",
+ "est_sec": 34,
+ "formula_id": "wB8jau_Mrjw",
+ "formula_source": {
+  "video_id": "wB8jau_Mrjw",
+  "views": 3800000
+ },
+ "author": "claude/session",
+ "demand": {
+  "based_on": [
+   "docs/CRUMB_FORMULAS.md F1: wB8jau_Mrjw, 3.8M views, x1418"
+  ]
+ },
+ "hook_prop": "coin",
+ "cover_fit": true,
+ "beats": [
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "Why this job?",
+   "action": {
+    "see": "Why this job?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "walk",
+    "icon": "1f4c4",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Rent is due.",
+   "action": {
+    "see": "Rent is due.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "grab",
+    "icon": "1f3e0",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "Your hobby?",
+   "action": {
+    "see": "Your hobby?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "26bd",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "Eating pizza.",
+   "action": {
+    "see": "Eating pizza.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "lift",
+    "icon": "1f355",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "Your weakness?",
+   "action": {
+    "see": "Your weakness?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "idle",
+    "icon": "1f965",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Alarm clocks.",
+   "action": {
+    "see": "Alarm clocks.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "push",
+    "icon": "23f0",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "We have coffee.",
+   "action": {
+    "see": "We have coffee.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "2615",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Is the chair free too?",
+   "action": {
+    "see": "Is the chair free too?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "jump_back",
+    "icon": "1fa91",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "Bring your dog.",
+   "action": {
+    "see": "Bring your dog.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "stage": {
+    "move": "walk",
+    "icon": "1f415",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "He wants a salary.",
+   "action": {
+    "see": "He wants a salary.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "grab",
+    "icon": "1f4b5",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "Win our trophy.",
+   "action": {
+    "see": "Win our trophy.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f3c5",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Can the bank take it?",
+   "action": {
+    "see": "Can the bank take it?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "lift",
+    "icon": "1f3e6",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "Free parking!",
+   "action": {
+    "see": "Free parking!",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "idle",
+    "icon": "1f697",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "I take the train.",
+   "action": {
+    "see": "I take the train.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "push",
+    "icon": "1f686",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "Why did you start this?",
+   "action": {
+    "see": "Why did you start this?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f514",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sad",
+   "say": "Well... for money.",
+   "action": {
+    "see": "Well... for money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true,
+   "stage": {
+    "move": "jump_back",
+    "icon": "1f4b0",
+    "zoom": 1.15,
+    "flip": true
+   },
+   "reveal": true
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "So why this job?",
+   "action": {
+    "see": "So why this job?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "walk",
+    "icon": "1f4f1",
+    "zoom": 1.0,
+    "flip": false
+   }
+  }
+ ],
+ "sources": [],
+ "ai_disclosure": false,
+ "len_ch": [
+  30,
+  40
+ ]
+}

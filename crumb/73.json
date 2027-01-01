@@ -1,0 +1,356 @@
+{
+ "id": "crumb-73",
+ "title": "The Only Honest Gym Sale",
+ "hook": "Why join us?",
+ "background": "office",
+ "made_for_kids": false,
+ "hook_object": "chip",
+ "show": null,
+ "holders": [],
+ "series": "Cookie Office",
+ "series_number": 73,
+ "description": "The Only Honest Gym Sale.\n#cookies #animation #money",
+ "first_comment": "Which answer is yours? 👇",
+ "delivery": "crumb_dialogue",
+ "card_structure": "story",
+ "card_hook_type": "question",
+ "payoff_at": 0.85,
+ "topic_group": "work",
+ "goal": "Chip answers honestly",
+ "surprise": "The seller admits it is only for money",
+ "aftermath": "The boss admits the money reason",
+ "setup_beat": 2,
+ "length_group": "short",
+ "loop_bridge_end": "So why join us?",
+ "family": "crumb_narrator",
+ "mix": "formula",
+ "est_sec": 34,
+ "formula_id": "wB8jau_Mrjw",
+ "formula_source": {
+  "video_id": "wB8jau_Mrjw",
+  "views": 3800000
+ },
+ "author": "claude/session",
+ "demand": {
+  "based_on": [
+   "docs/CRUMB_FORMULAS.md F1: wB8jau_Mrjw, 3.8M views, x1418"
+  ]
+ },
+ "hook_prop": "coin",
+ "cover_fit": true,
+ "beats": [
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "Why join us?",
+   "action": {
+    "see": "Why join us?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "walk",
+    "icon": "1f4aa",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "My jeans got small.",
+   "action": {
+    "see": "My jeans got small.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "grab",
+    "icon": "1f4c4",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "Pay for a year.",
+   "action": {
+    "see": "Pay for a year.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f4c5",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "I will last a week.",
+   "action": {
+    "see": "I will last a week.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "lift",
+    "icon": "23f0",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "We have a pool.",
+   "action": {
+    "see": "We have a pool.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "idle",
+    "icon": "1f30a",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "I just float.",
+   "action": {
+    "see": "I just float.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "push",
+    "icon": "1f41f",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "Try boxing.",
+   "action": {
+    "see": "Try boxing.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f94a",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Who hits back?",
+   "action": {
+    "see": "Who hits back?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "jump_back",
+    "icon": "1f43b",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "Free water!",
+   "action": {
+    "see": "Free water!",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "stage": {
+    "move": "walk",
+    "icon": "2615",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "The tap does that.",
+   "action": {
+    "see": "The tap does that.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "grab",
+    "icon": "1f517",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "A bike that stays.",
+   "action": {
+    "see": "A bike that stays.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f3e0",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Mine moves for free.",
+   "action": {
+    "see": "Mine moves for free.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "lift",
+    "icon": "1f697",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sly",
+   "say": "Bring a friend.",
+   "action": {
+    "see": "Bring a friend.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "idle",
+    "icon": "1f469",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "My friend naps.",
+   "action": {
+    "see": "My friend naps.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "push",
+    "icon": "1f408",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "Why sell me a year?",
+   "action": {
+    "see": "Why sell me a year?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f3e6",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "boss",
+   "emotion": "sad",
+   "say": "Well... for money.",
+   "action": {
+    "see": "Well... for money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true,
+   "stage": {
+    "move": "jump_back",
+    "icon": "1f4b0",
+    "zoom": 1.15,
+    "flip": true
+   },
+   "reveal": true
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "So why join us?",
+   "action": {
+    "see": "So why join us?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "walk",
+    "icon": "1f4f1",
+    "zoom": 1.0,
+    "flip": false
+   }
+  }
+ ],
+ "sources": [],
+ "ai_disclosure": false,
+ "len_ch": [
+  30,
+  40
+ ]
+}

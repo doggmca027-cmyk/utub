@@ -1,0 +1,356 @@
+{
+ "id": "crumb-68",
+ "title": "The Only Honest Bank Visit",
+ "hook": "Why a loan?",
+ "background": "office",
+ "made_for_kids": false,
+ "hook_object": "chip",
+ "show": null,
+ "holders": [],
+ "series": "Cookie Office",
+ "series_number": 68,
+ "description": "The Only Honest Bank Visit.\n#cookies #animation #money",
+ "first_comment": "Which answer is yours? 👇",
+ "delivery": "crumb_dialogue",
+ "card_structure": "story",
+ "card_hook_type": "question",
+ "payoff_at": 0.85,
+ "topic_group": "work",
+ "goal": "Chip answers honestly",
+ "surprise": "The boss also does it for money",
+ "aftermath": "The boss admits it",
+ "setup_beat": 2,
+ "length_group": "short",
+ "loop_bridge_end": "So who needs who?",
+ "family": "crumb_narrator",
+ "mix": "formula",
+ "est_sec": 34,
+ "formula_id": "wB8jau_Mrjw",
+ "formula_source": {
+  "video_id": "wB8jau_Mrjw",
+  "views": 3800000
+ },
+ "author": "claude/session",
+ "demand": {
+  "based_on": [
+   "docs/CRUMB_FORMULAS.md F1: wB8jau_Mrjw, 3.8M views, x1418"
+  ]
+ },
+ "hook_prop": "coin",
+ "cover_fit": true,
+ "beats": [
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Why a loan?",
+   "action": {
+    "see": "Why a loan?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "walk",
+    "icon": "1f3e6",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "No money.",
+   "action": {
+    "see": "No money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "grab",
+    "icon": "1f4b8",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Your savings?",
+   "action": {
+    "see": "Your savings?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f4b0",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "One coin.",
+   "action": {
+    "see": "One coin.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "lift",
+    "icon": "coin",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Your plan?",
+   "action": {
+    "see": "Your plan?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "idle",
+    "icon": "1f4c4",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Find more coins.",
+   "action": {
+    "see": "Find more coins.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "push",
+    "icon": "1f4b5",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Any property?",
+   "action": {
+    "see": "Any property?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f3e0",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "A nice chair.",
+   "action": {
+    "see": "A nice chair.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "jump_back",
+    "icon": "1fa91",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Any investments?",
+   "action": {
+    "see": "Any investments?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "stage": {
+    "move": "walk",
+    "icon": "1f4f1",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "I bought pizza.",
+   "action": {
+    "see": "I bought pizza.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "grab",
+    "icon": "1f355",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "We trust you.",
+   "action": {
+    "see": "We trust you.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f512",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Then no fees?",
+   "action": {
+    "see": "Then no fees?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "lift",
+    "icon": "1f4b5",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Small fee only.",
+   "action": {
+    "see": "Small fee only.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "stage": {
+    "move": "idle",
+    "icon": "1f4b8",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "How small?",
+   "action": {
+    "see": "How small?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "push",
+    "icon": "1f4c5",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Why lend at all?",
+   "action": {
+    "see": "Why lend at all?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f4c4",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "Well... for money.",
+   "action": {
+    "see": "Well... for money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true,
+   "stage": {
+    "move": "jump_back",
+    "icon": "1f4b0",
+    "zoom": 1.15,
+    "flip": true
+   },
+   "reveal": true
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "So who needs who?",
+   "action": {
+    "see": "So who needs who?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "walk",
+    "icon": "coin",
+    "zoom": 1.0,
+    "flip": false
+   }
+  }
+ ],
+ "sources": [],
+ "ai_disclosure": false,
+ "len_ch": [
+  30,
+  40
+ ]
+}

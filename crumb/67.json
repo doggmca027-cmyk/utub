@@ -1,0 +1,356 @@
+{
+ "id": "crumb-67",
+ "title": "The Only Honest Flat Viewing",
+ "hook": "Why this flat?",
+ "background": "office",
+ "made_for_kids": false,
+ "hook_object": "chip",
+ "show": null,
+ "holders": [],
+ "series": "Cookie Office",
+ "series_number": 67,
+ "description": "The Only Honest Flat Viewing.\n#cookies #animation #money",
+ "first_comment": "Which answer is yours? 👇",
+ "delivery": "crumb_dialogue",
+ "card_structure": "story",
+ "card_hook_type": "question",
+ "payoff_at": 0.85,
+ "topic_group": "work",
+ "goal": "Chip answers honestly",
+ "surprise": "The boss also does it for money",
+ "aftermath": "The boss admits it",
+ "setup_beat": 2,
+ "length_group": "short",
+ "loop_bridge_end": "So why is it cheap?",
+ "family": "crumb_narrator",
+ "mix": "formula",
+ "est_sec": 34,
+ "formula_id": "wB8jau_Mrjw",
+ "formula_source": {
+  "video_id": "wB8jau_Mrjw",
+  "views": 3800000
+ },
+ "author": "claude/session",
+ "demand": {
+  "based_on": [
+   "docs/CRUMB_FORMULAS.md F1: wB8jau_Mrjw, 3.8M views, x1418"
+  ]
+ },
+ "hook_prop": "coin",
+ "cover_fit": true,
+ "beats": [
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Why this flat?",
+   "action": {
+    "see": "Why this flat?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "walk",
+    "icon": "1f3e0",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "It is cheap.",
+   "action": {
+    "see": "It is cheap.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "grab",
+    "icon": "1f4b5",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Love the view?",
+   "action": {
+    "see": "Love the view?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f319",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "Love the price.",
+   "action": {
+    "see": "Love the price.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "lift",
+    "icon": "coin",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Any pets?",
+   "action": {
+    "see": "Any pets?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "idle",
+    "icon": "1f415",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Only my bills.",
+   "action": {
+    "see": "Only my bills.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "push",
+    "icon": "1f4c4",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Your job?",
+   "action": {
+    "see": "Your job?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f4f1",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Paying rent.",
+   "action": {
+    "see": "Paying rent.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "jump_back",
+    "icon": "1f4b8",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "It has charm.",
+   "action": {
+    "see": "It has charm.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "stage": {
+    "move": "walk",
+    "icon": "1f33b",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "Charm pays nothing.",
+   "action": {
+    "see": "Charm pays nothing.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "grab",
+    "icon": "1f4b0",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "We share the bathroom.",
+   "action": {
+    "see": "We share the bathroom.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f6bd",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Then share the rent.",
+   "action": {
+    "see": "Then share the rent.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "lift",
+    "icon": "1f4b8",
+    "zoom": 1.15,
+    "flip": true
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Free parking!",
+   "action": {
+    "see": "Free parking!",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true,
+   "stage": {
+    "move": "idle",
+    "icon": "1f697",
+    "zoom": 1.0,
+    "flip": false
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "I walk to save.",
+   "action": {
+    "see": "I walk to save.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "push",
+    "icon": "1f9b5",
+    "zoom": 1.15,
+    "flip": false
+   }
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Why rent it out?",
+   "action": {
+    "see": "Why rent it out?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "point",
+    "icon": "1f3e6",
+    "zoom": 1.0,
+    "flip": true
+   }
+  },
+  {
+   "who": "chip",
+   "emotion": "sad",
+   "say": "Well... for money.",
+   "action": {
+    "see": "Well... for money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true,
+   "stage": {
+    "move": "jump_back",
+    "icon": "1f4b0",
+    "zoom": 1.15,
+    "flip": true
+   },
+   "reveal": true
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "So why is it cheap?",
+   "action": {
+    "see": "So why is it cheap?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "stage": {
+    "move": "walk",
+    "icon": "coin",
+    "zoom": 1.0,
+    "flip": false
+   }
+  }
+ ],
+ "sources": [],
+ "ai_disclosure": false,
+ "len_ch": [
+  30,
+  40
+ ]
+}

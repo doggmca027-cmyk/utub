@@ -110,6 +110,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
           UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          UPLOAD_CODE: ${{ vars.UPLOAD_CODE || '1' }}  # только проверки кодом, без ИИ (владелец 01.01)
           YT_DIRECT: ${{ vars.YT_DIRECT }}  # primary ставит владелец: прямая загрузка, Upload-Post запасной
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

@@ -1,0 +1,65 @@
+name: puppet_test
+# Лист кадров кукольного героя (композиция PuppetTest): только вручную, только картинка в data/puppet/. Ничего не отправляет.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  sheet:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 50
+      - name: Расшифровать репозиторий
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+      - name: Ключ шифрования файлом (коммиту нужен фильтр)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+      - name: Кадры и лист
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 \
+            libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+          cd video
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx remotion browser ensure
+          i=0
+          for f in 0 30 48 60 64 76 90 106 118 136; do
+            npx remotion still src/index.ts PuppetTest "$RUNNER_TEMP/p_$i.png" --frame="$f" --log=error
+            i=$((i + 1))
+          done
+          cd ..
+          mkdir -p data/puppet
+          ffmpeg -y -loglevel error -i "$RUNNER_TEMP/p_%d.png" -vf "scale=360:-1,tile=5x2" -frames:v 1 data/puppet/sheet.jpg
+      - name: Коммит листа
+        run: |
+          git config user.name shorts-bot
+          git config user.email shorts-bot@users.noreply.github.com
+          git add -A -- data/puppet
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Облако: лист кадров кукольного героя"
+          for i in 1 2 3 4 5; do git push && exit 0; git pull --no-rebase --autostash --no-edit; sleep 10; done
+          exit 1

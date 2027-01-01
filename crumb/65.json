@@ -1,0 +1,256 @@
+{
+ "id": "crumb-65",
+ "title": "The Only Honest Job Interview",
+ "hook": "Why this job?",
+ "background": "office",
+ "made_for_kids": false,
+ "hook_object": "chip",
+ "show": null,
+ "holders": [],
+ "series": "Cookie Office",
+ "series_number": 65,
+ "description": "One honest answer to every interview question.\n#cookies #animation #work",
+ "first_comment": "What would you answer to 'Why this job?'",
+ "delivery": "crumb_dialogue",
+ "card_structure": "story",
+ "card_hook_type": "question",
+ "payoff_at": 0.85,
+ "topic_group": "work",
+ "goal": "Chip answers honestly",
+ "surprise": "The boss also does it for money",
+ "aftermath": "The boss admits it",
+ "setup_beat": 2,
+ "length_group": "short",
+ "loop_bridge_end": "So why this job?",
+ "family": "crumb_narrator",
+ "mix": "formula",
+ "est_sec": 35.1,
+ "formula_id": "wB8jau_Mrjw",
+ "formula_source": {
+  "video_id": "wB8jau_Mrjw",
+  "views": 3800000
+ },
+ "author": "claude/session",
+ "demand": {
+  "based_on": [
+   "docs/CRUMB_FORMULAS.md F1: wB8jau_Mrjw, 3.8M views, x1418"
+  ]
+ },
+ "hook_prop": "coin",
+ "cover_fit": true,
+ "beats": [
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Why this job?",
+   "action": {
+    "see": "Why this job?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Money.",
+   "action": {
+    "see": "Money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Your biggest dream?",
+   "action": {
+    "see": "Your biggest dream?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "More money.",
+   "action": {
+    "see": "More money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "hexa",
+   "emotion": "surprise",
+   "say": "Your hobby?",
+   "action": {
+    "see": "Your hobby?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "Counting money.",
+   "action": {
+    "see": "Counting money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Your weakness?",
+   "action": {
+    "see": "Your weakness?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "No money.",
+   "action": {
+    "see": "No money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "What drives you?",
+   "action": {
+    "see": "What drives you?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Rent money.",
+   "action": {
+    "see": "Rent money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false,
+   "giant": "bag",
+   "giant_act": "phys_drop",
+   "prop": "bag"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "We are family here.",
+   "action": {
+    "see": "We are family here.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Family needs money.",
+   "action": {
+    "see": "Family needs money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "hexa",
+   "emotion": "surprise",
+   "say": "We have free pizza!",
+   "action": {
+    "see": "We have free pizza!",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Can pizza pay rent?",
+   "action": {
+    "see": "Can pizza pay rent?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "Why did you open this company?",
+   "action": {
+    "see": "Why did you open this company?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "hexa",
+   "emotion": "surprise",
+   "say": "Well... for money.",
+   "action": {
+    "see": "Well... for money.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true,
+   "giant": "coin",
+   "giant_act": "phys_roll",
+   "prop": "coin",
+   "reveal": true
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "So why am I here?",
+   "action": {
+    "see": "So why am I here?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  }
+ ],
+ "sources": [],
+ "ai_disclosure": false
+}

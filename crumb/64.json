@@ -1,0 +1,241 @@
+{
+ "id": "crumb-64",
+ "title": "Why Your Waiter Can Earn $2.13 an Hour",
+ "hook": "Pay is $2.13?",
+ "background": "living_room",
+ "made_for_kids": false,
+ "hook_object": "chip",
+ "show": null,
+ "holders": [],
+ "series": "Cookie Prices",
+ "series_number": 64,
+ "description": "US federal tipped wage: $2.13 per hour, tips must bring it to $7.25. Many states pay more.\nSource: https://www.dol.gov/agencies/whd/state/minimum-wage/tipped\n#cookies #animation #tips",
+ "first_comment": "Do you always tip? Why or why not?",
+ "delivery": "crumb_dialogue",
+ "card_structure": "story",
+ "card_hook_type": "action",
+ "payoff_at": 0.85,
+ "topic_group": "tips",
+ "goal": "Chip learns what a tip pays for",
+ "surprise": "The federal tipped wage is 2.13 dollars since 1991",
+ "aftermath": "Chip sends the coin",
+ "setup_beat": 2,
+ "length_group": "short",
+ "loop_bridge_end": "And rent is one giant coin?",
+ "family": "crumb_narrator",
+ "mix": "formula",
+ "est_sec": 35.1,
+ "formula_id": "iKZUA_VBiaI",
+ "formula_source": {
+  "video_id": "iKZUA_VBiaI",
+  "channel_id": "UCogF-tvqyTPQLA_Htaa0lGQ",
+  "views": 2743612
+ },
+ "author": "claude/session",
+ "demand": {
+  "based_on": [
+   "YouTube search suggest: \"tipped minimum wage\"",
+   "YouTube search suggest: \"should you tip on takeout\"",
+   "YouTube search suggest: \"should you tip your tattoo artist\""
+  ]
+ },
+ "hook_prop": "coin",
+ "cover_fit": true,
+ "beats": [
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Two dollars thirteen?",
+   "action": {
+    "see": "Two dollars thirteen?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Per hour. That is the tipped wage.",
+   "action": {
+    "see": "Per hour. That is the tipped wage.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Per hour? Really?",
+   "action": {
+    "see": "Per hour? Really?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "This bag is the tips.",
+   "action": {
+    "see": "This bag is the tips.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "giant": "bag",
+   "giant_act": "phys_drop",
+   "prop": "bag"
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "So tips pay the rest?",
+   "action": {
+    "see": "So tips pay the rest?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Up to seven twenty five.",
+   "action": {
+    "see": "Up to seven twenty five.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "And if tips are low?",
+   "action": {
+    "see": "And if tips are low?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "The boss must pay the gap.",
+   "action": {
+    "see": "The boss must pay the gap.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "Since when two thirteen?",
+   "action": {
+    "see": "Since when two thirteen?",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Since nineteen ninety one.",
+   "action": {
+    "see": "Since nineteen ninety one.",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "chip",
+   "emotion": "anger",
+   "say": "That long? No raise?",
+   "action": {
+    "see": "That long? No raise?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  },
+  {
+   "who": "hexa",
+   "emotion": "surprise",
+   "say": "Many states pay more.",
+   "action": {
+    "see": "Many states pay more.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true
+  },
+  {
+   "who": "chip",
+   "emotion": "sly",
+   "say": "So I fill the bag?",
+   "action": {
+    "see": "So I fill the bag?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false,
+   "giant": "bag",
+   "giant_act": "wiggle",
+   "prop": "bag"
+  },
+  {
+   "who": "hexa",
+   "emotion": "sly",
+   "say": "Here comes your coin.",
+   "action": {
+    "see": "Here comes your coin.",
+    "do": [
+     "zoom"
+    ]
+   },
+   "turn": true,
+   "giant": "coin",
+   "giant_act": "phys_roll",
+   "prop": "coin",
+   "reveal": true
+  },
+  {
+   "who": "chip",
+   "emotion": "surprise",
+   "say": "Would you still skip the tip?",
+   "action": {
+    "see": "Would you still skip the tip?",
+    "do": [
+     "close"
+    ]
+   },
+   "turn": false
+  }
+ ],
+ "sources": [
+  "https://www.dol.gov/agencies/whd/state/minimum-wage/tipped",
+  "https://www.dol.gov/agencies/whd/minimum-wage"
+ ],
+ "ai_disclosure": false
+}

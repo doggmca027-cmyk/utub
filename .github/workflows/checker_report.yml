@@ -1,0 +1,50 @@
+name: checker_report
+# Ежедневный отчёт о браке чекера (владелец 01.01): docs/reports/checker_<дата>.md. Только читает вердикты, ничего не отправляет.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: utf-8
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 50
+      - name: Расшифровать репозиторий
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: |
+          echo "REPO_CRYPT_KEY_FILE=$RUNNER_TEMP/repo_crypt.key" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/rc"
+          env -u REPO_CRYPT_KEY "$RUNNER_TEMP/rc/bin/pip" install --quiet cryptography==51.0.1
+          "$RUNNER_TEMP/rc/bin/python" scripts/repo_crypt.py unlock
+      - name: Ключ шифрования файлом (коммиту нужен фильтр)
+        env:
+          REPO_CRYPT_KEY: ${{ secrets.REPO_CRYPT_KEY }}
+        run: ( umask 077; printf '%s' "$REPO_CRYPT_KEY" > "$RUNNER_TEMP/repo_crypt.key" )
+      - name: Отчёт и коммит
+        run: |
+          python3 scripts/checker_report.py
+          git config user.name shorts-bot
+          git config user.email shorts-bot@users.noreply.github.com
+          git add -A -- docs/reports
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Облако: отчёт о браке чекера"
+          for i in 1 2 3 4 5; do git push && exit 0; git pull --no-rebase --no-edit; sleep 10; done
+          exit 1

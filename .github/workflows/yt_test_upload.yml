@@ -213,10 +213,22 @@ jobs:
           python -m pip install -r requirements.txt
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji fonts-dejavu-core
+      - name: Слепок расписания YouTube (только чтение)
+        continue-on-error: true
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_CRUMB: ${{ secrets.YT_REFRESH_TOKEN_CRUMB }}
+          YT_REFRESH_TOKEN_1: ${{ secrets.YT_REFRESH_TOKEN_1 }}
+          YT_REFRESH_TOKEN_2: ${{ secrets.YT_REFRESH_TOKEN_2 }}
+          YT_REFRESH_TOKEN_IT: ${{ secrets.YT_REFRESH_TOKEN_IT }}
+          YT_REFRESH_TOKEN_US: ${{ secrets.YT_REFRESH_TOKEN_US }}
+        run: python scripts/quiet.py ytstate -- python scripts/youtube_sync.py --from "$(date -u -d '-2 days' +%F)" --to "$(date -u -d '+10 days' +%F)" --apply-moves --state-out out/yt_state.json --report out/yt_sync_before.json
       - name: Одна загрузка
         env:
           GH_TOKEN: ${{ github.token }}
           ARTIFACT_PASSWORD: ${{ secrets.ARTIFACT_PASSWORD }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           VIDEO: ${{ inputs.video }}
           PUBLISH_AT: ${{ inputs.publish_at }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
@@ -232,7 +244,8 @@ jobs:
         if: always()
         run: |
           mkdir -p out/logs
-          git add -A -- data logs
+          git add -A -- data logs config/covers
+          git add -A -- 'published/*.json' || true
           if ! git diff --cached --quiet; then git commit -q -m "Облако: прямая загрузка"; fi
           for i in 1 2 3 4 5; do
             git pull -q --rebase --autostash origin main >> out/logs/git.log 2>&1 && git push -q origin HEAD:main >> out/logs/git.log 2>&1 && exit 0
